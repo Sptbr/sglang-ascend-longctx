@@ -4,9 +4,11 @@ import torch
 import torch_npu
 from sgl_kernel_npu.norm.fused_split_qk_norm import fused_split_qk_norm
 
+import logging
+import os
+
 import sglang.srt.layers.dcp.comm as dcp_comm
 import sglang.srt.layers.dcp.layout as dcp_layout
-import os
 
 import sglang.srt.model_executor.forward_context as forward_context
 import sglang.srt.runtime_context as runtime_context
@@ -43,8 +45,10 @@ if TYPE_CHECKING:
     from sglang.srt.model_executor.forward_batch_info import ForwardBatch
     from sglang.srt.models.deepseek_v2 import DeepseekV2AttentionMLA
     from sglang.srt.utils import BumpAllocator
+logger = logging.getLogger(__name__)
 _use_ag_after_qlora = envs.SGLANG_USE_AG_AFTER_QLORA.get()
 _is_npu_arch35 = is_npu_arch35()
+_OPT6_LOGGED_SIG = None
 
 
 def init_modelslim_mla_kv(m: "DeepseekV2AttentionMLA", prefix: str):
@@ -415,7 +419,15 @@ def _apply_interleaved_rope_with_half_output(rotary_emb, positions, q_pe, k_pe):
 
 def _npu_mla_last_layer_id() -> int:
     pool = get_token_to_kv_pool()
-    return int(getattr(pool, "start_layer", 0) + getattr(pool, "layer_num", 61) - 1)
+    pool_end = int(getattr(pool, "start_layer", 0) + getattr(pool, "layer_num", 61) - 1)
+    try:
+        if runtime_context.get_parallel().pp_size > 1:
+            num_hidden = getattr(runtime_context.get_model(), "num_hidden_layers", None)
+            if num_hidden is not None and int(num_hidden) > 0:
+                return int(num_hidden) - 1
+    except Exception:
+        pass
+    return pool_end
 
 
 def _npu_decode_skip_topk_stride() -> int:
@@ -427,7 +439,85 @@ def _npu_prefill_skip_topk_stride() -> int:
 
 
 def _npu_pyramid_prefill_topk() -> int:
-    return int(os.environ.get("SGLANG_NPU_PYRAMID_PREFILL_TOPK", "0"))
+    raw = os.environ.get("SGLANG_NPU_PYRAMID_PREFILL_TOPK", "0").strip().lower()
+    if raw == "auto":
+        return -1
+    return int(raw) if raw else 0
+
+
+def _resolve_npu_pyramid_topk(env_name: str, cur_k: int, dcp_size: int) -> int:
+    """Resolve Opt 7 target width (integer or 'auto' = ceil(cur_k/dcp_size) aligned to 64)."""
+    raw = os.environ.get(env_name, "0").strip().lower()
+    if not raw or raw == "0":
+        return 0
+    if raw == "auto":
+        if dcp_size <= 1:
+            return 0
+        k = (cur_k + dcp_size - 1) // dcp_size
+        k = ((k + 63) // 64) * 64
+        return k if k < cur_k else 0
+    return int(raw)
+
+
+def _maybe_log_opt6_config(dstride: int, dguard: int, pstride: int, pguard: int, last_layer: int) -> None:
+    global _OPT6_LOGGED_SIG
+    try:
+        disagg_mode = str(getattr(get_disagg(), "disaggregation_mode", "null"))
+    except Exception:
+        disagg_mode = "null"
+    sig = (disagg_mode, dstride, dguard, pstride, pguard, last_layer)
+    if sig == _OPT6_LOGGED_SIG:
+        return
+    _OPT6_LOGGED_SIG = sig
+    try:
+        if runtime_context.get_parallel().tp_rank != 0:
+            return
+    except Exception:
+        pass
+    if pstride > 1 and (dstride <= 1 or pstride != dstride):
+        logger.warning(
+            "[Opt6-SkipTopK] SGLANG_NPU_PREFILL_SKIP_TOPK_STRIDE=%d is DISABLED because "
+            "SGLANG_NPU_DECODE_SKIP_TOPK_STRIDE=%d does not match. In PD disaggregation, "
+            "Prefill skipping omits index_k_buffer writes, so BOTH Prefill and Decode peers "
+            "must set identical SGLANG_NPU_DECODE_SKIP_TOPK_STRIDE and SGLANG_NPU_DECODE_SKIP_GUARD.",
+            pstride,
+            dstride,
+        )
+        return
+    if dstride <= 1 or last_layer < 2 * dguard:
+        return
+    dec_layers = [
+        l for l in range(dguard, last_layer - dguard + 1) if (l - dguard) % dstride != 0
+    ]
+    pre_layers = (
+        [l for l in range(pguard, last_layer - pguard + 1) if (l - dguard) % pstride != 0]
+        if (pstride > 1 and pstride == dstride and last_layer >= 2 * pguard)
+        else []
+    )
+    logger.info(
+        "[Opt6-SkipTopK] disagg_mode=%s last_layer=%d | decode_skip=%d layers %s "
+        "(stride=%d, guard=%d) | prefill_skip=%d layers %s (stride=%d, guard=%d)",
+        disagg_mode,
+        last_layer,
+        len(dec_layers),
+        dec_layers,
+        dstride,
+        dguard,
+        len(pre_layers),
+        pre_layers,
+        pstride,
+        pguard,
+    )
+    if disagg_mode == "prefill" and pre_layers:
+        logger.warning(
+            "[Opt6-PD] Prefill node skips index_k_buffer writes on %d layers (%s); "
+            "ALL Decode peers MUST enable matching SGLANG_NPU_DECODE_SKIP_TOPK_STRIDE=%d "
+            "and SGLANG_NPU_DECODE_SKIP_GUARD=%d to prevent reading uninitialized index_k entries!",
+            len(pre_layers),
+            pre_layers,
+            dstride,
+            dguard,
+        )
 
 
 def _is_npu_skip_topk_layer(layer_id: int, is_nextn: bool, forward_batch) -> bool:
@@ -435,19 +525,21 @@ def _is_npu_skip_topk_layer(layer_id: int, is_nextn: bool, forward_batch) -> boo
     if is_nextn:
         return False
     dstride = _npu_decode_skip_topk_stride()
+    pstride = _npu_prefill_skip_topk_stride()
+    dguard = int(os.environ.get("SGLANG_NPU_DECODE_SKIP_GUARD", "4"))
+    pguard = max(dguard, int(os.environ.get("SGLANG_NPU_PREFILL_SKIP_GUARD", "8")))
+    last_layer = _npu_mla_last_layer_id()
+    if dstride > 1 or pstride > 1:
+        _maybe_log_opt6_config(dstride, dguard, pstride, pguard, last_layer)
     if dstride <= 1:
         # Prefill skipping is only safe when Decode skips at least the same layers,
         # otherwise Decode would read uninitialized index_k_buffer entries.
         return False
-    dguard = int(os.environ.get("SGLANG_NPU_DECODE_SKIP_GUARD", "4"))
-    last_layer = _npu_mla_last_layer_id()
     if last_layer < 2 * dguard:
         return False
     if forward_batch.forward_mode.is_extend_or_draft_extend_or_mixed():
-        pstride = _npu_prefill_skip_topk_stride()
         if pstride <= 1 or pstride != dstride:
             return False
-        pguard = max(dguard, int(os.environ.get("SGLANG_NPU_PREFILL_SKIP_GUARD", "8")))
         if last_layer < 2 * pguard:
             return False
         return pguard <= layer_id <= (last_layer - pguard) and ((layer_id - dguard) % pstride != 0)
@@ -615,24 +707,31 @@ def forward_dsa_prepare_npu(
         topk_indices = prev_topk_indices
         dcp_prefill_plan = get_dcp_prefill_token_shard_plan(forward_batch, backend)
 
-    _pyr_k = _npu_pyramid_prefill_topk()
     if (
-        _pyr_k > 0
-        and not m.is_nextn
-        and backend.uses_dcp_partial_attention(forward_batch)
-        and runtime_context.get_parallel().attn_dcp_size > 1
-        and forward_batch.forward_mode.is_extend()
-        and not forward_batch.forward_mode.is_target_verify()
+        not m.is_nextn
         and topk_indices is not None
-        and topk_indices.shape[-1] > _pyr_k
+        and backend.uses_dcp_partial_attention(forward_batch)
     ):
-        _last_layer = _npu_mla_last_layer_id()
-        _pyr_start = int(os.environ.get("SGLANG_NPU_PYRAMID_START_LAYER", "24"))
-        _pyr_end = int(
-            os.environ.get("SGLANG_NPU_PYRAMID_END_LAYER", str(max(0, _last_layer - 4)))
-        )
-        if _pyr_start <= m.layer_id <= _pyr_end:
-            topk_indices = topk_indices[:, :_pyr_k].contiguous()
+        _dcp_sz = runtime_context.get_parallel().attn_dcp_size
+        if _dcp_sz > 1:
+            _is_prefill_trim = (
+                forward_batch.forward_mode.is_extend()
+                and not forward_batch.forward_mode.is_target_verify()
+            )
+            _pyr_env = (
+                "SGLANG_NPU_PYRAMID_PREFILL_TOPK"
+                if _is_prefill_trim
+                else "SGLANG_NPU_PYRAMID_DECODE_TOPK"
+            )
+            _pyr_k = _resolve_npu_pyramid_topk(_pyr_env, topk_indices.shape[-1], _dcp_sz)
+            if _pyr_k > 0 and topk_indices.shape[-1] > _pyr_k:
+                _last_layer = _npu_mla_last_layer_id()
+                _pyr_start = int(os.environ.get("SGLANG_NPU_PYRAMID_START_LAYER", "24"))
+                _pyr_end = int(
+                    os.environ.get("SGLANG_NPU_PYRAMID_END_LAYER", str(max(0, _last_layer - 4)))
+                )
+                if _pyr_start <= m.layer_id <= _pyr_end:
+                    topk_indices = topk_indices[:, :_pyr_k].contiguous()
 
     if backend.uses_dcp_partial_attention(forward_batch):
         if dcp_prefill_plan is not None:

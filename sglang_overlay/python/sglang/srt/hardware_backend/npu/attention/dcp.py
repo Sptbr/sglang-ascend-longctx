@@ -7,6 +7,7 @@ import os
 import torch
 
 from sglang.srt.distributed.parallel_state import get_dcp_peer_group
+from sglang.srt.layers.attention.dsa.dsa_token_shard import dsa_token_shard_enabled
 from sglang.srt.layers.attention.dsa.dsa_token_shard_layout import (
     plan_dsa_token_shard,
 )
@@ -14,6 +15,7 @@ from sglang.srt.layers.dcp.comm import (
     cp_lse_ag_out_rs_mla_npu,
     dcp_a2a_lse_reduce,
 )
+from sglang.srt.layers.layer_boundary import get_attn_tp_context
 from sglang.srt.model_executor.forward_mode import ForwardMode
 from sglang.srt.runtime_context import get_parallel
 
@@ -42,7 +44,11 @@ def forward_mla_attention_npu(
     """
     use_dcp = backend.uses_dcp_partial_attention(forward_batch)
     dcp_prefill_plan = get_dcp_prefill_token_shard_plan(forward_batch, backend) if use_dcp else None
-    if dcp_prefill_plan is not None and module.attn_mqa_for_dsa_token_shard is not None:
+    if dcp_prefill_plan is not None:
+        if module.attn_mqa_for_dsa_token_shard is None:
+            raise RuntimeError(
+                "DCP prefill token-shard planned this forward, but attn_mqa_for_dsa_token_shard is None"
+            )
         attn = module.attn_mqa_for_dsa_token_shard
     else:
         attn = module.attn_mqa_for_dcp_decode if use_dcp else module.attn_mqa
@@ -96,12 +102,16 @@ def get_dcp_prefill_token_shard_plan(forward_batch, backend):
         return cached
     plan = None
     peer_group = get_dcp_peer_group()
+    parallel = get_parallel()
     if (
         peer_group is not None
         and peer_group.world_size > 1
+        and peer_group.world_size * backend.dcp_size == parallel.attn_tp_size
+        and dsa_token_shard_enabled()
         and backend.uses_dcp_partial_attention(forward_batch)
         and backend.use_dsa
         and not backend.is_draft_worker
+        and not get_attn_tp_context().input_scattered
         and forward_batch.forward_mode in (ForwardMode.EXTEND, ForwardMode.MIXED)
         and forward_batch.extend_seq_lens_cpu is not None
         and forward_batch.extend_prefix_lens_cpu is not None
@@ -110,12 +120,20 @@ def get_dcp_prefill_token_shard_plan(forward_batch, backend):
         prefix_lens = forward_batch.extend_prefix_lens_cpu
         total_toks = sum(extend_lens)
         if total_toks >= max(64, peer_group.world_size):
-            plan = plan_dsa_token_shard(
+            cand = plan_dsa_token_shard(
                 extend_lens,
                 [p + e for p, e in zip(prefix_lens, extend_lens)],
                 peer_group.world_size,
                 peer_group.rank_in_group,
             )
+            # Refuse batches padded past the peer-group plan (e.g. attention-DP MAX_LEN padding).
+            num_rows = (
+                forward_batch.input_ids.shape[0]
+                if getattr(forward_batch, "input_ids", None) is not None
+                else total_toks
+            )
+            if num_rows <= cand.num_tokens_pad:
+                plan = cand
     forward_batch._npu_dcp_prefill_shard_plan = plan
     return plan
 

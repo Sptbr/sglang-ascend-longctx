@@ -2281,6 +2281,18 @@ def get_dcp_peer_group() -> Optional[GroupCoordinator]:
     return _DCP_PEER
 
 
+def _build_dcp_peer_group_ranks(
+    attn_tp_group_ranks: List[List[int]],
+    decode_context_parallel_size: int,
+) -> List[List[int]]:
+    """Build orthogonal DCP peer groups strictly inside each attention-TP replica."""
+    dcp_peer_ranks: List[List[int]] = []
+    for attn_tp_group in attn_tp_group_ranks:
+        for d_idx in range(decode_context_parallel_size):
+            dcp_peer_ranks.append(attn_tp_group[d_idx::decode_context_parallel_size])
+    return dcp_peer_ranks
+
+
 _MOE_DP: Optional[GroupCoordinator] = None
 _MOE_EP: Optional[GroupCoordinator] = None
 _MOE_TP: Optional[GroupCoordinator] = None
@@ -2727,11 +2739,12 @@ def initialize_model_parallel(
     )
 
     # Build decode context-parallel groups inside each TP group only when DCP is enabled.
-    global _DCP, _DCP_PEER
+    global _DCP
     assert _DCP is None, "decode context parallel group is already initialized"
+    tp_group_ranks = group_ranks
     if decode_context_parallel_size > 1:
         dcp_group_ranks = []
-        for tp_group in group_ranks:
+        for tp_group in tp_group_ranks:
             for start in range(0, len(tp_group), decode_context_parallel_size):
                 dcp_group_ranks.append(
                     tp_group[start : start + decode_context_parallel_size]
@@ -2750,32 +2763,6 @@ def initialize_model_parallel(
             rank_offset=rank_offset,
             max_world_size=max_world_size,
         )
-        num_dcp_groups = tensor_model_parallel_size // decode_context_parallel_size
-        if (
-            num_dcp_groups > 1
-            and os.environ.get("SGLANG_NPU_DCP_PREFILL_TOKEN_SHARD", "0") == "1"
-        ):
-            dcp_peer_ranks = []
-            for tp_group in group_ranks:
-                for d_idx in range(decode_context_parallel_size):
-                    dcp_peer_ranks.append(
-                        tp_group[d_idx::decode_context_parallel_size]
-                    )
-            _DCP_PEER = init_model_parallel_group(
-                dcp_peer_ranks,
-                get_world_group().local_rank,
-                backend,
-                use_quick_allreduce=False,
-                use_message_queue_broadcaster=envs.SGLANG_USE_MESSAGE_QUEUE_BROADCASTER.get(),
-                group_name="dcp_peer",
-                recovered_rank=recovered_rank,
-                rank_offset=rank_offset,
-                max_world_size=max_world_size,
-            )
-        if _TP.rank_in_group == 0:
-            logger.info(
-                f"DCP enabled, dcp_size={decode_context_parallel_size}, tp_size={tensor_model_parallel_size}, dcp_peer_enabled={_DCP_PEER is not None}"
-            )
 
     attn_dp_size = attention_data_parallel_size
     attn_cp_size = attention_context_model_parallel_size
@@ -2828,12 +2815,13 @@ def initialize_model_parallel(
 
     from sglang.srt.layers.sampler import SYNC_TOKEN_IDS_ACROSS_TP
 
-    global _ATTN_TP
+    global _ATTN_TP, _DCP_PEER
     assert _ATTN_TP is None, (
         "attention tensor model parallel group is already initialized"
     )
     if attn_tp_size == tensor_model_parallel_size:
         _ATTN_TP = _TP
+        attn_tp_group_ranks = tp_group_ranks
     else:
         group_ranks = []
         for tp_group_idx in range(num_tensor_model_parallel_groups):
@@ -2848,6 +2836,7 @@ def initialize_model_parallel(
                 )
                 ranks = list(range(st, en))
                 group_ranks.append(ranks)
+        attn_tp_group_ranks = group_ranks
 
         _ATTN_TP = init_model_parallel_group(
             group_ranks,
@@ -2865,6 +2854,42 @@ def initialize_model_parallel(
             rank_offset=rank_offset,
             max_world_size=max_world_size,
         )
+
+    if decode_context_parallel_size > 1:
+        if attn_tp_size % decode_context_parallel_size != 0:
+            if _TP.rank_in_group == 0:
+                logger.warning(
+                    f"[DCP] attn_tp_size={attn_tp_size} is not divisible by "
+                    f"dcp_size={decode_context_parallel_size}; DCP groups cross attention-TP/DP "
+                    f"boundaries and _DCP_PEER is disabled."
+                )
+        else:
+            num_dcp_groups_per_attn_tp = attn_tp_size // decode_context_parallel_size
+            if (
+                num_dcp_groups_per_attn_tp > 1
+                and os.environ.get("SGLANG_NPU_DCP_PREFILL_TOKEN_SHARD", "0") == "1"
+            ):
+                dcp_peer_ranks = _build_dcp_peer_group_ranks(
+                    attn_tp_group_ranks, decode_context_parallel_size
+                )
+                _DCP_PEER = init_model_parallel_group(
+                    dcp_peer_ranks,
+                    get_world_group().local_rank,
+                    backend,
+                    use_quick_allreduce=False,
+                    use_message_queue_broadcaster=envs.SGLANG_USE_MESSAGE_QUEUE_BROADCASTER.get(),
+                    group_name="dcp_peer",
+                    recovered_rank=recovered_rank,
+                    rank_offset=rank_offset,
+                    max_world_size=max_world_size,
+                )
+        if _TP.rank_in_group == 0:
+            logger.info(
+                f"DCP enabled, dcp_size={decode_context_parallel_size}, "
+                f"tp_size={tensor_model_parallel_size}, attn_tp_size={attn_tp_size}, "
+                f"dcp_peer_enabled={_DCP_PEER is not None}, "
+                f"dcp_peer_size={_DCP_PEER.world_size if _DCP_PEER is not None else 0}"
+            )
 
     global _SHARED_EXPERTS_TP
     assert _SHARED_EXPERTS_TP is None, "shared-expert TP group already initialized"

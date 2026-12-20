@@ -28,16 +28,19 @@
 sglang-ascend-longctx/
 ├── README.md                                  # 完整安装、环境变量开关、部署预设与实测文档
 ├── patches/
-│   └── sglang_v1.0.0_ascend_longctx.patch     # 针对官方 SGLang v1.0.0 的干净标准 unified diff（8 文件, +501/-11 行）
+│   └── sglang_v1.0.0_ascend_longctx.patch     # 针对官方 SGLang v1.0.0 的干净标准 unified diff（8 文件, +685/-15 行，含四机 PD/DPA 适配）
 ├── sglang_overlay/                            # 全部 8 个修改后完整 Python 源码（按 SGLang 原目录存放，便于直接审阅）
 │   └── python/sglang/srt/...
 ├── scripts/
 │   ├── install.sh                             # 一键安装 / 克隆 / 还原脚本（含零冲突检查与语法校验）
-│   ├── launch_deepseek_v32_lossless.sh        # 预设 1：DeepSeek-V3.2 100% 数学无损档（优化一 ~ 五）
-│   ├── launch_deepseek_v32_fullstack.sh       # 预设 2：DeepSeek-V3.2 全栈极限档（优化一 ~ 七）
-│   └── launch_generic_wave.sh                 # 预设 3：任意模型零改动开启 Wave Prefill（Qwen3/Qwen4/Llama/V2）
+│   ├── launch_deepseek_v32_lossless.sh        # 预设 1：单机 DeepSeek-V3.2 100% 数学无损档（优化一 ~ 五）
+│   ├── launch_deepseek_v32_fullstack.sh       # 预设 2：单机 DeepSeek-V3.2 全栈极限档（优化一 ~ 七）
+│   ├── launch_generic_wave.sh                 # 预设 3：任意模型零改动开启 Wave Prefill（Qwen3/Qwen4/Llama/V2）
+│   ├── launch_4node_2p2d_official_opt.sh      # 预设 4：四机 2P2D 官方拓扑适配（P=Prefill-CP32, D=DPA8+attn_tp4）
+│   └── launch_4node_2p2d_dcp_opt.sh           # 预设 5：四机 PD + DCP 高并发长文部署（支持 2P2D / 1P3D, D 侧 DCP=2/4）
 └── tests/
-    └── test_isolation_and_ops.py              # NPU/CPU 跨模型隔离守卫、Triton 比特等价性与安全不变量单元测试
+    ├── test_isolation_and_ops.py              # NPU/CPU 跨模型隔离守卫、Triton 比特等价性与安全不变量单元测试
+    └── test_4node_pd_compat.py                # 四机 PD 分离、DPA+DCP 建组、非整除 Verify 分摊与 PP 兼容性测试
 ```
 
 ---
@@ -53,6 +56,7 @@ git clone https://github.com/Sptbr/sglang-ascend-longctx.git
 cd sglang-ascend-longctx
 bash scripts/install.sh                     # 默认自动打补丁到 /sgl-workspace/sglang 并做编译检查
 python3 tests/test_isolation_and_ops.py     # 运行 NPU & 跨模型安全隔离自检
+python3 tests/test_4node_pd_compat.py       # 运行四机 PD 分离 & DPA+DCP 兼容性自检
 ```
 
 ### 方式 B：从零克隆官方 SGLang v1.0.0 并自动集成优化
@@ -78,11 +82,11 @@ bash scripts/install.sh --revert /sgl-workspace/sglang
 | :---: | :--- | :--- | :---: | :---: | :---: | :--- |
 | **优化一** | Ascend Triton 融合 DCP 稀疏索引重排 + 原生 `aclnnSort` | `SGLANG_NPU_FAST_DCP_REMAP` | `0` | `1` | **100% 无损** | DeepSeek-V3.2 / DSA + `dcp_size > 1` |
 | **优化二** | FP32-LSE 位打包单次 BF16 跨卡通信 | `SGLANG_NPU_BITPACK_LSE`<br>`SGLANG_NPU_BITPACK_LSE_MIN_BS` | `0`<br>`64` | `1`<br>`64` | **100% 无损**<br>(0-bit LSE 误差) | **任意开启 CP/DCP 的模型**（DeepSeek / Qwen3 / Llama-3 / GLM-4 / Gemma-2） |
-| **优化三** | DCP=2 正交横向小组 Prefill 按 Token 切分 | `SGLANG_NPU_DCP_PREFILL_TOKEN_SHARD` | `0` | `1` | **100% 无损** | 每词独立稀疏索引 MLA（DeepSeek-V3.2 / DSA + `dcp_size > 1`） |
-| **优化四** | Target Verify 16 卡闪电索引器按行分摊 | `SGLANG_NPU_VERIFY_INDEXER_SHARD` | `0` | `1` | **100% 无损** | DSA + MTP/EAGLE 多词投机校验（`tp_size > 1`） |
-| **优化五** | 波次预填充（Wave Prefill · 单机时分 PD 隔离） | `SGLANG_WAVE_PREFILL_SIZE`<br>`SGLANG_WAVE_TTFT_BUDGET_MS` *(可选)* | `0`<br>`0` | `2` / `3` / `4`<br>`0` (不限) | **100% 无损** | **全模型架构通用**（DeepSeek / Qwen3 / Qwen4 / Llama / GLM 等） |
-| **优化六** | 全生命周期跨层稀疏索引复用（6A Decode + 6B Prefill） | `SGLANG_NPU_DECODE_SKIP_TOPK_STRIDE`<br>`SGLANG_NPU_DECODE_SKIP_GUARD`<br>`SGLANG_NPU_PREFILL_SKIP_TOPK_STRIDE`<br>`SGLANG_NPU_PREFILL_SKIP_GUARD` | `0`<br>`4`<br>`0`<br>`8` | `2`<br>`4`<br>`2` *(64k 建议 `0`)*<br>`8` | **轻量近似**<br>(48k 20题 20/20, `对→错=0`) | DeepSeek-V3.2 / 带独立索引器的 DSA 模型 |
-| **优化七** | 昇腾 DCP 稀疏张量尾部 `-1` 金字塔宽度裁剪 | `SGLANG_NPU_PYRAMID_PREFILL_TOPK`<br>`SGLANG_NPU_PYRAMID_START_LAYER`<br>`SGLANG_NPU_PYRAMID_END_LAYER` | `0`<br>`24`<br>`last-4` (`56`) | `1024`<br>`24`<br>`56` (61L 自动) | **轻量近似**<br>(截断仅 2.33%, 48k 19/20) | 昇腾 NPU + DSA + `dcp_size=2`（必须保留前 24 层 + 末 4 层） |
+| **优化三** | DCP 正交横向小组 Prefill 按 Token 切分（支持 DPA 内建组） | `SGLANG_NPU_DCP_PREFILL_TOKEN_SHARD` | `0` | `1` | **100% 无损** | 每词独立稀疏索引 MLA（DeepSeek-V3.2 / DSA + `dcp_size > 1` 且 `attn_tp_size / dcp_size > 1`） |
+| **优化四** | Target Verify 闪电索引器按行分摊（支持任意 `bs ≥ 2`） | `SGLANG_NPU_VERIFY_INDEXER_SHARD` | `0` | `1` | **100% 无损** | DSA + MTP/EAGLE 多词投机校验（`attn_tp_size > 1`，兼容单机与四机 PD-Decode） |
+| **优化五** | 波次预填充（Wave Prefill · 单机时分 PD 隔离） | `SGLANG_WAVE_PREFILL_SIZE`<br>`SGLANG_WAVE_TTFT_BUDGET_MS` *(可选)*<br>`SGLANG_WAVE_PREFILL_ALLOW_DP` *(可选)* | `0`<br>`0`<br>`0` | `2` / `3` / `4`<br>`0` (不限)<br>`0` | **100% 无损** | **全模型架构通用**（混部专用；PD 分离下自动强制关闭，DPA 下默认关闭） |
+| **优化六** | 全生命周期跨层稀疏索引复用（6A Decode + 6B Prefill） | `SGLANG_NPU_DECODE_SKIP_TOPK_STRIDE`<br>`SGLANG_NPU_DECODE_SKIP_GUARD`<br>`SGLANG_NPU_PREFILL_SKIP_TOPK_STRIDE`<br>`SGLANG_NPU_PREFILL_SKIP_GUARD` | `0`<br>`4`<br>`0`<br>`8` | `2`<br>`4`<br>`2` *(64k 建议 `0`)*<br>`8` | **轻量近似**<br>(48k 20题 20/20, `对→错=0`) | DeepSeek-V3.2 / 带独立索引器的 DSA 模型（PD 分离下若开 6B 需 P/D 对齐 stride/guard） |
+| **优化七** | 昇腾 DCP 稀疏张量尾部 `-1` 金字塔宽度裁剪 | `SGLANG_NPU_PYRAMID_PREFILL_TOPK`<br>`SGLANG_NPU_PYRAMID_DECODE_TOPK` *(可选)*<br>`SGLANG_NPU_PYRAMID_START_LAYER`<br>`SGLANG_NPU_PYRAMID_END_LAYER` | `0`<br>`0`<br>`24`<br>`last-4` (`56`) | `auto` / `1024`<br>`0` *(或 `auto`)*<br>`24`<br>`56` (61L 自动) | **轻量近似**<br>(截断仅 2.33%, 48k 19/20) | 昇腾 NPU + DSA + `dcp_size > 1`（`auto` 按 `ceil(K/dcp_size)` 64 对齐自动缩宽） |
 
 > **如何设置 `SGLANG_WAVE_PREFILL_SIZE`（波次上限 `W`）？**
 > - `W` 是**单波最大并发上限**，不是死等下限：当在线请求数 `c < W` 且等待队列为空时，调度器 **0 ms 立即发车**；
@@ -135,7 +139,32 @@ MODEL_PATH=/data/DeepSeek-V2-Lite-Chat TP_SIZE=2 WAVE_SIZE=3 CTX_LEN=131072 \
   bash scripts/launch_generic_wave.sh
 ```
 
-### 4. 部署任意其他模型且保持 100% 原版行为
+### 4. 四机（64 Die A3）PD 分离部署（`feat/4node-pd-disagg` 分支新增）
+
+本分支已对 7 项优化完成四机 PD 分离与 Attention-DP (`--attn-dp-size > 1`) 适配：
+- **Opt 3 (`_DCP_PEER`)**：严格限制在单个 `_ATTN_TP`（单个 DP 副本）内建组，并补齐 `input_scattered` / Attention-DP `MAX_LEN` padding 安全门禁，消除跨 DP 死锁与头数错配；
+- **Opt 4 (`VERIFY_INDEXER_SHARD`)**：支持任意 `bs ≥ 2`（非整除通过静态尾行 clamp 兼容 ACLGraph，整除走零开销快路径），在 `attn_tp=4/8/16` 下任意并发均生效；
+- **Opt 5 (`Wave Prefill`)**：PD 分离模式自动禁用并告警（杜绝与 `disaggregation/prefill.py` overlap 状态机冲突），DPA 混部默认禁用；
+- **Opt 6 (`SKIP_TOPK`)**：支持 `pp_size > 1` 全局层数，并打印跳过层号与 PD 跨节点对齐告警；
+- **Opt 7 (`PYRAMID_TOPK`)**：支持 `auto` 按 `dcp_size` 自动缩宽（`DCP=2→1024, DCP=4→512, DCP=8→256`）及可选 `SGLANG_NPU_PYRAMID_DECODE_TOPK`。
+
+```bash
+# 方案 A（推荐首跑，贴合官方 2P2D：P=2机 TP32+Prefill-CP32, D=2机 TP32+EP32+DPA8）
+export P_IPS="10.0.0.1 10.0.0.2" D_IPS="10.0.0.3 10.0.0.4" NET_IFNAME="eth0"
+export MODEL_PATH="/models/DeepSeek-V3.2-W8A8"
+export OPT_PROFILE="decode_opt6"   # baseline | lossless | decode_opt6 | full_pd_opt6
+bash scripts/launch_4node_2p2d_official_opt.sh prefill 0   # P 节点 0 / 1
+bash scripts/launch_4node_2p2d_official_opt.sh decode  0   # D 节点 0 / 1
+bash scripts/launch_4node_2p2d_official_opt.sh router      # Router 节点
+
+# 方案 B（128k 高并发扩显存：D 侧开 DCP=2/4，内置 attn_tp % dcp == 0 与 P/D DCP 拓扑校验）
+export OPT_PROFILE="decode_opt6"   # baseline | lossless | decode_opt6 | full
+bash scripts/launch_4node_2p2d_dcp_opt.sh prefill 0
+bash scripts/launch_4node_2p2d_dcp_opt.sh decode  0
+bash scripts/launch_4node_2p2d_dcp_opt.sh router
+```
+
+### 5. 部署任意其他模型且保持 100% 原版行为
 
 **不设置任何本仓库环境变量**，直接按官方 SGLang v1.0.0 命令启动即可。
 
@@ -174,18 +203,18 @@ MODEL_PATH=/data/DeepSeek-V2-Lite-Chat TP_SIZE=2 WAVE_SIZE=3 CTX_LEN=131072 \
 
 ---
 
-## 八、修改源码文件清单（共 8 文件 · 501 行新增）
+## 八、修改源码文件清单（共 8 文件 · 685 行新增）
 
 | 源码路径（相对 SGLang 根目录） | 优化项 | 改动摘要 |
 | :--- | :---: | :--- |
 | `python/sglang/srt/layers/dcp/layout.py` | 优化一 | Ascend Triton `_remap_dcp_fp32_kernel` + `torch.sort(fp32, desc=True)`，带 `device.type == "npu"` 降级 |
 | `python/sglang/srt/layers/dcp/comm.py` | 优化二 | `cp_lse_ag_out_rs_mla_npu` 新增 `SGLANG_NPU_BITPACK_LSE` 0-bit 误差 FP32-LSE 位打包通信 |
-| `python/sglang/srt/distributed/parallel_state.py` | 优化三 | 仅当 `SGLANG_NPU_DCP_PREFILL_TOKEN_SHARD=1` 时按需创建 `_DCP_PEER` 通信组并规范销毁 |
+| `python/sglang/srt/distributed/parallel_state.py` | 优化三 | 在 `_ATTN_TP` 内按需创建 DPA 安全的 `_DCP_PEER` 通信组并规范销毁 |
 | `python/sglang/srt/hardware_backend/npu/attention/ascend_backend.py` | 优化三 | Prefill Token 切分下注入分片后的累积 query 长度元数据 |
-| `python/sglang/srt/hardware_backend/npu/attention/dcp.py` | 优化三 | 横向 Token 切分规划、融合 `q_nope + q_pe` 重分配与输出还原 |
-| `python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py` | 优化四 | Target Verify 16 卡按行分摊闪电索引器 + 128 KB `All-Gather` |
-| `python/sglang/srt/managers/scheduler.py` | 优化五 | Wave Prefill 三态时分 PD 隔离调度状态机（全模型通用） |
-| `python/sglang/srt/hardware_backend/npu/modules/deepseek_v2_attention_mla_npu.py` | 优化三/六/七 | 动态层数全周期奇偶对齐复用（强制 `S_prefill ⊆ S_decode`）与 DCP=2 金字塔尾部 `-1` 宽度裁剪 |
+| `python/sglang/srt/hardware_backend/npu/attention/dcp.py` | 优化三 | 横向 Token 切分规划（含 `input_scattered` / DPA `MAX_LEN` 门禁）、融合 `q_nope + q_pe` 重分配与输出还原 |
+| `python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py` | 优化四 | Target Verify 闪电索引器按行分摊 + `All-Gather`（支持任意 `bs ≥ 2` 静态尾行对齐） |
+| `python/sglang/srt/managers/scheduler.py` | 优化五 | Wave Prefill 三态时分 PD 隔离调度状态机（PD 分离自动禁用、DPA 默认禁用） |
+| `python/sglang/srt/hardware_backend/npu/modules/deepseek_v2_attention_mla_npu.py` | 优化三/六/七 | 动态全局层数全周期复用（含 PD 跨节点对齐告警、`PP > 1` 适配）与 DCP 金字塔 `auto`/Decode 尾部 `-1` 宽度裁剪 |
 
 ---
 

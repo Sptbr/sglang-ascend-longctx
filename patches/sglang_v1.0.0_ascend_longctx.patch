@@ -1,5 +1,5 @@
 diff --git a/python/sglang/srt/distributed/parallel_state.py b/python/sglang/srt/distributed/parallel_state.py
-index db0c452..1528559 100644
+index db0c4520e5..7a7c6a8033 100644
 --- a/python/sglang/srt/distributed/parallel_state.py
 +++ b/python/sglang/srt/distributed/parallel_state.py
 @@ -2250,6 +2250,7 @@ _ATTN_TP: Optional[GroupCoordinator] = None
@@ -10,7 +10,7 @@ index db0c452..1528559 100644
  
  
  def get_tp_group() -> GroupCoordinator:
-@@ -2276,6 +2277,10 @@ def get_dcp_group() -> GroupCoordinator:
+@@ -2276,6 +2277,22 @@ def get_dcp_group() -> GroupCoordinator:
      return get_parallel().dcp_group
  
  
@@ -18,52 +18,111 @@ index db0c452..1528559 100644
 +    return _DCP_PEER
 +
 +
++def _build_dcp_peer_group_ranks(
++    attn_tp_group_ranks: List[List[int]],
++    decode_context_parallel_size: int,
++) -> List[List[int]]:
++    """Build orthogonal DCP peer groups strictly inside each attention-TP replica."""
++    dcp_peer_ranks: List[List[int]] = []
++    for attn_tp_group in attn_tp_group_ranks:
++        for d_idx in range(decode_context_parallel_size):
++            dcp_peer_ranks.append(attn_tp_group[d_idx::decode_context_parallel_size])
++    return dcp_peer_ranks
++
++
  _MOE_DP: Optional[GroupCoordinator] = None
  _MOE_EP: Optional[GroupCoordinator] = None
  _MOE_TP: Optional[GroupCoordinator] = None
-@@ -2722,7 +2727,7 @@ def initialize_model_parallel(
-     )
- 
+@@ -2724,9 +2741,10 @@ def initialize_model_parallel(
      # Build decode context-parallel groups inside each TP group only when DCP is enabled.
--    global _DCP
-+    global _DCP, _DCP_PEER
+     global _DCP
      assert _DCP is None, "decode context parallel group is already initialized"
++    tp_group_ranks = group_ranks
      if decode_context_parallel_size > 1:
          dcp_group_ranks = []
-@@ -2745,9 +2750,31 @@ def initialize_model_parallel(
+-        for tp_group in group_ranks:
++        for tp_group in tp_group_ranks:
+             for start in range(0, len(tp_group), decode_context_parallel_size):
+                 dcp_group_ranks.append(
+                     tp_group[start : start + decode_context_parallel_size]
+@@ -2745,10 +2763,6 @@ def initialize_model_parallel(
              rank_offset=rank_offset,
              max_world_size=max_world_size,
          )
-+        num_dcp_groups = tensor_model_parallel_size // decode_context_parallel_size
-+        if (
-+            num_dcp_groups > 1
-+            and os.environ.get("SGLANG_NPU_DCP_PREFILL_TOKEN_SHARD", "0") == "1"
-+        ):
-+            dcp_peer_ranks = []
-+            for tp_group in group_ranks:
-+                for d_idx in range(decode_context_parallel_size):
-+                    dcp_peer_ranks.append(
-+                        tp_group[d_idx::decode_context_parallel_size]
-+                    )
-+            _DCP_PEER = init_model_parallel_group(
-+                dcp_peer_ranks,
-+                get_world_group().local_rank,
-+                backend,
-+                use_quick_allreduce=False,
-+                use_message_queue_broadcaster=envs.SGLANG_USE_MESSAGE_QUEUE_BROADCASTER.get(),
-+                group_name="dcp_peer",
-+                recovered_rank=recovered_rank,
-+                rank_offset=rank_offset,
-+                max_world_size=max_world_size,
-+            )
-         if _TP.rank_in_group == 0:
-             logger.info(
+-        if _TP.rank_in_group == 0:
+-            logger.info(
 -                f"DCP enabled, dcp_size={decode_context_parallel_size}, tp_size={tensor_model_parallel_size}"
-+                f"DCP enabled, dcp_size={decode_context_parallel_size}, tp_size={tensor_model_parallel_size}, dcp_peer_enabled={_DCP_PEER is not None}"
-             )
+-            )
  
      attn_dp_size = attention_data_parallel_size
-@@ -3312,6 +3339,11 @@ def destroy_model_parallel():
+     attn_cp_size = attention_context_model_parallel_size
+@@ -2801,12 +2815,13 @@ def initialize_model_parallel(
+ 
+     from sglang.srt.layers.sampler import SYNC_TOKEN_IDS_ACROSS_TP
+ 
+-    global _ATTN_TP
++    global _ATTN_TP, _DCP_PEER
+     assert _ATTN_TP is None, (
+         "attention tensor model parallel group is already initialized"
+     )
+     if attn_tp_size == tensor_model_parallel_size:
+         _ATTN_TP = _TP
++        attn_tp_group_ranks = tp_group_ranks
+     else:
+         group_ranks = []
+         for tp_group_idx in range(num_tensor_model_parallel_groups):
+@@ -2821,6 +2836,7 @@ def initialize_model_parallel(
+                 )
+                 ranks = list(range(st, en))
+                 group_ranks.append(ranks)
++        attn_tp_group_ranks = group_ranks
+ 
+         _ATTN_TP = init_model_parallel_group(
+             group_ranks,
+@@ -2839,6 +2855,42 @@ def initialize_model_parallel(
+             max_world_size=max_world_size,
+         )
+ 
++    if decode_context_parallel_size > 1:
++        if attn_tp_size % decode_context_parallel_size != 0:
++            if _TP.rank_in_group == 0:
++                logger.warning(
++                    f"[DCP] attn_tp_size={attn_tp_size} is not divisible by "
++                    f"dcp_size={decode_context_parallel_size}; DCP groups cross attention-TP/DP "
++                    f"boundaries and _DCP_PEER is disabled."
++                )
++        else:
++            num_dcp_groups_per_attn_tp = attn_tp_size // decode_context_parallel_size
++            if (
++                num_dcp_groups_per_attn_tp > 1
++                and os.environ.get("SGLANG_NPU_DCP_PREFILL_TOKEN_SHARD", "0") == "1"
++            ):
++                dcp_peer_ranks = _build_dcp_peer_group_ranks(
++                    attn_tp_group_ranks, decode_context_parallel_size
++                )
++                _DCP_PEER = init_model_parallel_group(
++                    dcp_peer_ranks,
++                    get_world_group().local_rank,
++                    backend,
++                    use_quick_allreduce=False,
++                    use_message_queue_broadcaster=envs.SGLANG_USE_MESSAGE_QUEUE_BROADCASTER.get(),
++                    group_name="dcp_peer",
++                    recovered_rank=recovered_rank,
++                    rank_offset=rank_offset,
++                    max_world_size=max_world_size,
++                )
++        if _TP.rank_in_group == 0:
++            logger.info(
++                f"DCP enabled, dcp_size={decode_context_parallel_size}, "
++                f"tp_size={tensor_model_parallel_size}, attn_tp_size={attn_tp_size}, "
++                f"dcp_peer_enabled={_DCP_PEER is not None}, "
++                f"dcp_peer_size={_DCP_PEER.world_size if _DCP_PEER is not None else 0}"
++            )
++
+     global _SHARED_EXPERTS_TP
+     assert _SHARED_EXPERTS_TP is None, "shared-expert TP group already initialized"
+     if (
+@@ -3312,6 +3364,11 @@ def destroy_model_parallel():
          _DCP.destroy()
      _DCP = None
  
@@ -76,7 +135,7 @@ index db0c452..1528559 100644
      if _MOE_EP:
          _MOE_EP.destroy()
 diff --git a/python/sglang/srt/hardware_backend/npu/attention/ascend_backend.py b/python/sglang/srt/hardware_backend/npu/attention/ascend_backend.py
-index f39ec27..b026304 100644
+index f39ec27e35..b026304cf6 100644
 --- a/python/sglang/srt/hardware_backend/npu/attention/ascend_backend.py
 +++ b/python/sglang/srt/hardware_backend/npu/attention/ascend_backend.py
 @@ -2083,9 +2083,21 @@ class AscendAttnBackend(AttentionBackend):
@@ -102,10 +161,10 @@ index f39ec27..b026304 100644
                  actual_seq_qlen = self.forward_metadata.actual_seq_lengths_q
              else:
 diff --git a/python/sglang/srt/hardware_backend/npu/attention/dcp.py b/python/sglang/srt/hardware_backend/npu/attention/dcp.py
-index e43e33a..a4e51c1 100644
+index e43e33a566..87e08a5603 100644
 --- a/python/sglang/srt/hardware_backend/npu/attention/dcp.py
 +++ b/python/sglang/srt/hardware_backend/npu/attention/dcp.py
-@@ -2,12 +2,23 @@
+@@ -2,12 +2,25 @@
  
  from __future__ import annotations
  
@@ -114,6 +173,7 @@ index e43e33a..a4e51c1 100644
 +import torch
 +
 +from sglang.srt.distributed.parallel_state import get_dcp_peer_group
++from sglang.srt.layers.attention.dsa.dsa_token_shard import dsa_token_shard_enabled
 +from sglang.srt.layers.attention.dsa.dsa_token_shard_layout import (
 +    plan_dsa_token_shard,
 +)
@@ -121,6 +181,7 @@ index e43e33a..a4e51c1 100644
      cp_lse_ag_out_rs_mla_npu,
      dcp_a2a_lse_reduce,
  )
++from sglang.srt.layers.layer_boundary import get_attn_tp_context
 +from sglang.srt.model_executor.forward_mode import ForwardMode
  from sglang.srt.runtime_context import get_parallel
  
@@ -129,20 +190,24 @@ index e43e33a..a4e51c1 100644
  
  def get_mla_dcp_backend(backend):
      """Find the full-attention backend behind TBO and hybrid dispatchers."""
-@@ -30,7 +41,11 @@ def forward_mla_attention_npu(
+@@ -30,7 +43,15 @@ def forward_mla_attention_npu(
      attention-update merge; dense MLA retains the compact Triton A2A merge.
      """
      use_dcp = backend.uses_dcp_partial_attention(forward_batch)
 -    attn = module.attn_mqa_for_dcp_decode if use_dcp else module.attn_mqa
 +    dcp_prefill_plan = get_dcp_prefill_token_shard_plan(forward_batch, backend) if use_dcp else None
-+    if dcp_prefill_plan is not None and module.attn_mqa_for_dsa_token_shard is not None:
++    if dcp_prefill_plan is not None:
++        if module.attn_mqa_for_dsa_token_shard is None:
++            raise RuntimeError(
++                "DCP prefill token-shard planned this forward, but attn_mqa_for_dsa_token_shard is None"
++            )
 +        attn = module.attn_mqa_for_dsa_token_shard
 +    else:
 +        attn = module.attn_mqa_for_dcp_decode if use_dcp else module.attn_mqa
      if use_dcp:
          attn_kwargs["return_softmax_lse"] = True
      attn_output = attn(
-@@ -44,9 +59,14 @@ def forward_mla_attention_npu(
+@@ -44,9 +65,14 @@ def forward_mla_attention_npu(
      )
      if use_dcp:
          attn_output, lse = attn_output
@@ -158,7 +223,7 @@ index e43e33a..a4e51c1 100644
              module.kv_lora_rank,
          )
          if backend.use_dsa:
-@@ -61,4 +81,96 @@ def forward_mla_attention_npu(
+@@ -61,4 +87,108 @@ def forward_mla_attention_npu(
                  is_lse_base_on_e=True,
                  comm_backend="a2a",
              )
@@ -177,12 +242,16 @@ index e43e33a..a4e51c1 100644
 +        return cached
 +    plan = None
 +    peer_group = get_dcp_peer_group()
++    parallel = get_parallel()
 +    if (
 +        peer_group is not None
 +        and peer_group.world_size > 1
++        and peer_group.world_size * backend.dcp_size == parallel.attn_tp_size
++        and dsa_token_shard_enabled()
 +        and backend.uses_dcp_partial_attention(forward_batch)
 +        and backend.use_dsa
 +        and not backend.is_draft_worker
++        and not get_attn_tp_context().input_scattered
 +        and forward_batch.forward_mode in (ForwardMode.EXTEND, ForwardMode.MIXED)
 +        and forward_batch.extend_seq_lens_cpu is not None
 +        and forward_batch.extend_prefix_lens_cpu is not None
@@ -191,12 +260,20 @@ index e43e33a..a4e51c1 100644
 +        prefix_lens = forward_batch.extend_prefix_lens_cpu
 +        total_toks = sum(extend_lens)
 +        if total_toks >= max(64, peer_group.world_size):
-+            plan = plan_dsa_token_shard(
++            cand = plan_dsa_token_shard(
 +                extend_lens,
 +                [p + e for p, e in zip(prefix_lens, extend_lens)],
 +                peer_group.world_size,
 +                peer_group.rank_in_group,
 +            )
++            # Refuse batches padded past the peer-group plan (e.g. attention-DP MAX_LEN padding).
++            num_rows = (
++                forward_batch.input_ids.shape[0]
++                if getattr(forward_batch, "input_ids", None) is not None
++                else total_toks
++            )
++            if num_rows <= cand.num_tokens_pad:
++                plan = cand
 +    forward_batch._npu_dcp_prefill_shard_plan = plan
 +    return plan
 +
@@ -256,14 +333,18 @@ index e43e33a..a4e51c1 100644
 +    out_nope, out_pe = recv.split([d_nope, d_pe], dim=-1)
 +    return out_nope, out_pe
 diff --git a/python/sglang/srt/hardware_backend/npu/modules/deepseek_v2_attention_mla_npu.py b/python/sglang/srt/hardware_backend/npu/modules/deepseek_v2_attention_mla_npu.py
-index 3dc358c..5e221ed 100644
+index 3dc358ca72..2be96573a5 100644
 --- a/python/sglang/srt/hardware_backend/npu/modules/deepseek_v2_attention_mla_npu.py
 +++ b/python/sglang/srt/hardware_backend/npu/modules/deepseek_v2_attention_mla_npu.py
-@@ -6,11 +6,16 @@ from sgl_kernel_npu.norm.fused_split_qk_norm import fused_split_qk_norm
+@@ -4,13 +4,20 @@ import torch
+ import torch_npu
+ from sgl_kernel_npu.norm.fused_split_qk_norm import fused_split_qk_norm
  
++import logging
++import os
++
  import sglang.srt.layers.dcp.comm as dcp_comm
  import sglang.srt.layers.dcp.layout as dcp_layout
-+import os
 +
  import sglang.srt.model_executor.forward_context as forward_context
  import sglang.srt.runtime_context as runtime_context
@@ -276,14 +357,33 @@ index 3dc358c..5e221ed 100644
      get_mla_dcp_backend,
  )
  from sglang.srt.hardware_backend.npu.attention.mla_preprocess import (
-@@ -407,6 +412,47 @@ def _apply_interleaved_rope_with_half_output(rotary_emb, positions, q_pe, k_pe):
+@@ -38,8 +45,10 @@ if TYPE_CHECKING:
+     from sglang.srt.model_executor.forward_batch_info import ForwardBatch
+     from sglang.srt.models.deepseek_v2 import DeepseekV2AttentionMLA
+     from sglang.srt.utils import BumpAllocator
++logger = logging.getLogger(__name__)
+ _use_ag_after_qlora = envs.SGLANG_USE_AG_AFTER_QLORA.get()
+ _is_npu_arch35 = is_npu_arch35()
++_OPT6_LOGGED_SIG = None
+ 
+ 
+ def init_modelslim_mla_kv(m: "DeepseekV2AttentionMLA", prefix: str):
+@@ -407,6 +416,135 @@ def _apply_interleaved_rope_with_half_output(rotary_emb, positions, q_pe, k_pe):
      return q_pe, k_pe
  
  
 +
 +def _npu_mla_last_layer_id() -> int:
 +    pool = get_token_to_kv_pool()
-+    return int(getattr(pool, "start_layer", 0) + getattr(pool, "layer_num", 61) - 1)
++    pool_end = int(getattr(pool, "start_layer", 0) + getattr(pool, "layer_num", 61) - 1)
++    try:
++        if runtime_context.get_parallel().pp_size > 1:
++            num_hidden = getattr(runtime_context.get_model(), "num_hidden_layers", None)
++            if num_hidden is not None and int(num_hidden) > 0:
++                return int(num_hidden) - 1
++    except Exception:
++        pass
++    return pool_end
 +
 +
 +def _npu_decode_skip_topk_stride() -> int:
@@ -295,7 +395,85 @@ index 3dc358c..5e221ed 100644
 +
 +
 +def _npu_pyramid_prefill_topk() -> int:
-+    return int(os.environ.get("SGLANG_NPU_PYRAMID_PREFILL_TOPK", "0"))
++    raw = os.environ.get("SGLANG_NPU_PYRAMID_PREFILL_TOPK", "0").strip().lower()
++    if raw == "auto":
++        return -1
++    return int(raw) if raw else 0
++
++
++def _resolve_npu_pyramid_topk(env_name: str, cur_k: int, dcp_size: int) -> int:
++    """Resolve Opt 7 target width (integer or 'auto' = ceil(cur_k/dcp_size) aligned to 64)."""
++    raw = os.environ.get(env_name, "0").strip().lower()
++    if not raw or raw == "0":
++        return 0
++    if raw == "auto":
++        if dcp_size <= 1:
++            return 0
++        k = (cur_k + dcp_size - 1) // dcp_size
++        k = ((k + 63) // 64) * 64
++        return k if k < cur_k else 0
++    return int(raw)
++
++
++def _maybe_log_opt6_config(dstride: int, dguard: int, pstride: int, pguard: int, last_layer: int) -> None:
++    global _OPT6_LOGGED_SIG
++    try:
++        disagg_mode = str(getattr(get_disagg(), "disaggregation_mode", "null"))
++    except Exception:
++        disagg_mode = "null"
++    sig = (disagg_mode, dstride, dguard, pstride, pguard, last_layer)
++    if sig == _OPT6_LOGGED_SIG:
++        return
++    _OPT6_LOGGED_SIG = sig
++    try:
++        if runtime_context.get_parallel().tp_rank != 0:
++            return
++    except Exception:
++        pass
++    if pstride > 1 and (dstride <= 1 or pstride != dstride):
++        logger.warning(
++            "[Opt6-SkipTopK] SGLANG_NPU_PREFILL_SKIP_TOPK_STRIDE=%d is DISABLED because "
++            "SGLANG_NPU_DECODE_SKIP_TOPK_STRIDE=%d does not match. In PD disaggregation, "
++            "Prefill skipping omits index_k_buffer writes, so BOTH Prefill and Decode peers "
++            "must set identical SGLANG_NPU_DECODE_SKIP_TOPK_STRIDE and SGLANG_NPU_DECODE_SKIP_GUARD.",
++            pstride,
++            dstride,
++        )
++        return
++    if dstride <= 1 or last_layer < 2 * dguard:
++        return
++    dec_layers = [
++        l for l in range(dguard, last_layer - dguard + 1) if (l - dguard) % dstride != 0
++    ]
++    pre_layers = (
++        [l for l in range(pguard, last_layer - pguard + 1) if (l - dguard) % pstride != 0]
++        if (pstride > 1 and pstride == dstride and last_layer >= 2 * pguard)
++        else []
++    )
++    logger.info(
++        "[Opt6-SkipTopK] disagg_mode=%s last_layer=%d | decode_skip=%d layers %s "
++        "(stride=%d, guard=%d) | prefill_skip=%d layers %s (stride=%d, guard=%d)",
++        disagg_mode,
++        last_layer,
++        len(dec_layers),
++        dec_layers,
++        dstride,
++        dguard,
++        len(pre_layers),
++        pre_layers,
++        pstride,
++        pguard,
++    )
++    if disagg_mode == "prefill" and pre_layers:
++        logger.warning(
++            "[Opt6-PD] Prefill node skips index_k_buffer writes on %d layers (%s); "
++            "ALL Decode peers MUST enable matching SGLANG_NPU_DECODE_SKIP_TOPK_STRIDE=%d "
++            "and SGLANG_NPU_DECODE_SKIP_GUARD=%d to prevent reading uninitialized index_k entries!",
++            len(pre_layers),
++            pre_layers,
++            dstride,
++            dguard,
++        )
 +
 +
 +def _is_npu_skip_topk_layer(layer_id: int, is_nextn: bool, forward_batch) -> bool:
@@ -303,19 +481,21 @@ index 3dc358c..5e221ed 100644
 +    if is_nextn:
 +        return False
 +    dstride = _npu_decode_skip_topk_stride()
++    pstride = _npu_prefill_skip_topk_stride()
++    dguard = int(os.environ.get("SGLANG_NPU_DECODE_SKIP_GUARD", "4"))
++    pguard = max(dguard, int(os.environ.get("SGLANG_NPU_PREFILL_SKIP_GUARD", "8")))
++    last_layer = _npu_mla_last_layer_id()
++    if dstride > 1 or pstride > 1:
++        _maybe_log_opt6_config(dstride, dguard, pstride, pguard, last_layer)
 +    if dstride <= 1:
 +        # Prefill skipping is only safe when Decode skips at least the same layers,
 +        # otherwise Decode would read uninitialized index_k_buffer entries.
 +        return False
-+    dguard = int(os.environ.get("SGLANG_NPU_DECODE_SKIP_GUARD", "4"))
-+    last_layer = _npu_mla_last_layer_id()
 +    if last_layer < 2 * dguard:
 +        return False
 +    if forward_batch.forward_mode.is_extend_or_draft_extend_or_mixed():
-+        pstride = _npu_prefill_skip_topk_stride()
 +        if pstride <= 1 or pstride != dstride:
 +            return False
-+        pguard = max(dguard, int(os.environ.get("SGLANG_NPU_PREFILL_SKIP_GUARD", "8")))
 +        if last_layer < 2 * pguard:
 +            return False
 +        return pguard <= layer_id <= (last_layer - pguard) and ((layer_id - dguard) % pstride != 0)
@@ -324,7 +504,7 @@ index 3dc358c..5e221ed 100644
  def forward_dsa_prepare_npu(
      m: "DeepseekV2AttentionMLA",
      positions: torch.Tensor,
-@@ -537,7 +583,11 @@ def forward_dsa_prepare_npu(
+@@ -537,7 +675,11 @@ def forward_dsa_prepare_npu(
              )
  
      backend = get_mla_dcp_backend(forward_context.get_attn_backend())
@@ -337,7 +517,7 @@ index 3dc358c..5e221ed 100644
          topk_indices = m.indexer(
              hidden_states,
              q_lora,
-@@ -550,8 +600,11 @@ def forward_dsa_prepare_npu(
+@@ -550,8 +692,11 @@ def forward_dsa_prepare_npu(
          # DSA layers that skip the indexer reuse ``prev_topk_indices``. Remap
          # only when a fresh global top-k is produced so shared-index layers do
          # not repeat the same DCP partitioning work.
@@ -349,30 +529,37 @@ index 3dc358c..5e221ed 100644
              topk_indices = dcp_layout.remap_dcp_sparse_indices(
                  topk_indices,
                  parallel.attn_dcp_size,
-@@ -560,8 +613,31 @@ def forward_dsa_prepare_npu(
+@@ -560,8 +705,38 @@ def forward_dsa_prepare_npu(
              )
      else:
          topk_indices = prev_topk_indices
 +        dcp_prefill_plan = get_dcp_prefill_token_shard_plan(forward_batch, backend)
 +
-+    _pyr_k = _npu_pyramid_prefill_topk()
 +    if (
-+        _pyr_k > 0
-+        and not m.is_nextn
-+        and backend.uses_dcp_partial_attention(forward_batch)
-+        and runtime_context.get_parallel().attn_dcp_size > 1
-+        and forward_batch.forward_mode.is_extend()
-+        and not forward_batch.forward_mode.is_target_verify()
++        not m.is_nextn
 +        and topk_indices is not None
-+        and topk_indices.shape[-1] > _pyr_k
++        and backend.uses_dcp_partial_attention(forward_batch)
 +    ):
-+        _last_layer = _npu_mla_last_layer_id()
-+        _pyr_start = int(os.environ.get("SGLANG_NPU_PYRAMID_START_LAYER", "24"))
-+        _pyr_end = int(
-+            os.environ.get("SGLANG_NPU_PYRAMID_END_LAYER", str(max(0, _last_layer - 4)))
-+        )
-+        if _pyr_start <= m.layer_id <= _pyr_end:
-+            topk_indices = topk_indices[:, :_pyr_k].contiguous()
++        _dcp_sz = runtime_context.get_parallel().attn_dcp_size
++        if _dcp_sz > 1:
++            _is_prefill_trim = (
++                forward_batch.forward_mode.is_extend()
++                and not forward_batch.forward_mode.is_target_verify()
++            )
++            _pyr_env = (
++                "SGLANG_NPU_PYRAMID_PREFILL_TOPK"
++                if _is_prefill_trim
++                else "SGLANG_NPU_PYRAMID_DECODE_TOPK"
++            )
++            _pyr_k = _resolve_npu_pyramid_topk(_pyr_env, topk_indices.shape[-1], _dcp_sz)
++            if _pyr_k > 0 and topk_indices.shape[-1] > _pyr_k:
++                _last_layer = _npu_mla_last_layer_id()
++                _pyr_start = int(os.environ.get("SGLANG_NPU_PYRAMID_START_LAYER", "24"))
++                _pyr_end = int(
++                    os.environ.get("SGLANG_NPU_PYRAMID_END_LAYER", str(max(0, _last_layer - 4)))
++                )
++                if _pyr_start <= m.layer_id <= _pyr_end:
++                    topk_indices = topk_indices[:, :_pyr_k].contiguous()
  
      if backend.uses_dcp_partial_attention(forward_batch):
 +        if dcp_prefill_plan is not None:
@@ -381,7 +568,7 @@ index 3dc358c..5e221ed 100644
          q_nope_out, q_pe = dcp_comm.all_gather_q_for_mla_decode(q_nope_out, q_pe)
  
      topk_indices = maybe_capture_indexer_topk(m.layer_id, topk_indices)
-@@ -695,7 +771,8 @@ def forward_dsa_core_npu(
+@@ -695,7 +870,8 @@ def forward_dsa_core_npu(
      if gate is not None:
          attn_bmm_output = m._apply_gated(attn_bmm_output, gate)
      output, _ = m.o_proj(attn_bmm_output)
@@ -392,7 +579,7 @@ index 3dc358c..5e221ed 100644
      else:
          return output, topk_indices
 diff --git a/python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py b/python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py
-index 6bf138d..4b2db0f 100644
+index 6bf138d625..4a2282ecb0 100644
 --- a/python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py
 +++ b/python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py
 @@ -1,5 +1,6 @@
@@ -402,7 +589,7 @@ index 6bf138d..4b2db0f 100644
  from functools import lru_cache
  from typing import List, NamedTuple, Optional
  
-@@ -301,6 +302,33 @@ class DSANPUIndexerMixin:
+@@ -301,6 +302,34 @@ class DSANPUIndexerMixin:
              if is_prefill and not uses_prefill_cp
              else None
          )
@@ -425,18 +612,19 @@ index 6bf138d..4b2db0f 100644
 +                _par.attn_tp_size > 1
 +                and _num_draft is not None
 +                and _num_draft > 0
-+                and bs >= _par.attn_tp_size
-+                and bs % _par.attn_tp_size == 0
++                and bs >= 2
 +                and bs % _num_draft == 0
 +            ):
-+                verify_shard_active = True
-+                verify_tp_size = _par.attn_tp_size
-+                verify_tp_rank = _par.attn_tp_rank
-+                verify_local_rows = bs // verify_tp_size
++                _local_rows = (bs + _par.attn_tp_size - 1) // _par.attn_tp_size
++                if _local_rows < bs:
++                    verify_shard_active = True
++                    verify_tp_size = _par.attn_tp_size
++                    verify_tp_rank = _par.attn_tp_rank
++                    verify_local_rows = _local_rows
          q_sliced_early = shard is not None and self.rotary_emb.is_neox_style
          if q_sliced_early:
              if dynamic_scale is not None:
-@@ -576,6 +604,23 @@ class DSANPUIndexerMixin:
+@@ -576,6 +605,31 @@ class DSANPUIndexerMixin:
                  weights = shard.take(weights)
                  actual_seq_lengths_q = shard.actual_seq_lengths_q
                  actual_seq_lengths_kv = shard.actual_seq_lengths_kv
@@ -445,22 +633,30 @@ index 6bf138d..4b2db0f 100644
 +                _num_reqs = bs // _num_draft
 +                _vstart = verify_tp_rank * verify_local_rows
 +                _vend = _vstart + verify_local_rows
-+                query = query[_vstart:_vend].contiguous()
-+                weights = weights[_vstart:_vend].contiguous()
 +                _kv_dev = actual_seq_lengths_kv.to(device=k.device, dtype=torch.int32)[:_num_reqs]
 +                _offsets = torch.arange(
 +                    _num_draft - 1, -1, -1, dtype=torch.int32, device=k.device
 +                ).repeat(_num_reqs)
 +                _kv_exp = (_kv_dev.repeat_interleave(_num_draft) - _offsets).clamp(min=1)
-+                actual_seq_lengths_kv = _kv_exp[_vstart:_vend].contiguous()
-+                block_table = block_table[:_num_reqs].repeat_interleave(_num_draft, dim=0)[_vstart:_vend].contiguous()
++                _bt_exp = block_table[:_num_reqs].repeat_interleave(_num_draft, dim=0)
++                if _vend <= bs:
++                    query = query[_vstart:_vend].contiguous()
++                    weights = weights[_vstart:_vend].contiguous()
++                    actual_seq_lengths_kv = _kv_exp[_vstart:_vend].contiguous()
++                    block_table = _bt_exp[_vstart:_vend].contiguous()
++                else:
++                    _row_idx = torch.arange(_vstart, _vend, device=k.device).clamp(max=bs - 1)
++                    query = query.index_select(0, _row_idx).contiguous()
++                    weights = weights.index_select(0, _row_idx).contiguous()
++                    actual_seq_lengths_kv = _kv_exp.index_select(0, _row_idx).contiguous()
++                    block_table = _bt_exp.index_select(0, _row_idx).contiguous()
 +                actual_seq_lengths_q = torch.arange(
 +                    1, verify_local_rows + 1, dtype=torch.int32, device=k.device
 +                )
  
              if use_quant_indexer:
                  query, query_scale = _quantize_npu_indexer_activation(
-@@ -631,6 +676,13 @@ class DSANPUIndexerMixin:
+@@ -631,6 +685,17 @@ class DSANPUIndexerMixin:
                  topk_indices = shard.resolve(
                      topk_indices, num_query_tokens, forward_batch
                  )
@@ -469,13 +665,17 @@ index 6bf138d..4b2db0f 100644
 +                    (verify_local_rows * verify_tp_size, topk_indices.shape[-1])
 +                )
 +                attn_tp_all_gather_into_tensor(_gathered_topk, topk_indices.contiguous())
-+                topk_indices = _gathered_topk
++                topk_indices = (
++                    _gathered_topk[:bs]
++                    if verify_local_rows * verify_tp_size > bs
++                    else _gathered_topk
++                )
 +                forward_batch.npu_indexer_topk_is_local = False
              else:
                  forward_batch.npu_indexer_topk_is_local = False
              # Keep DSA top-k as [T, K]; NPU attention expands it when needed.
 diff --git a/python/sglang/srt/layers/dcp/comm.py b/python/sglang/srt/layers/dcp/comm.py
-index c73590d..ef914d3 100644
+index c73590dc6e..ef914d3280 100644
 --- a/python/sglang/srt/layers/dcp/comm.py
 +++ b/python/sglang/srt/layers/dcp/comm.py
 @@ -133,16 +133,53 @@ def cp_lse_ag_out_rs_mla_npu(
@@ -542,7 +742,7 @@ index c73590d..ef914d3 100644
      parallel = get_parallel()
      dcp_world_size = parallel.dcp_size
 diff --git a/python/sglang/srt/layers/dcp/layout.py b/python/sglang/srt/layers/dcp/layout.py
-index 2c2ecbc..77e7429 100644
+index 2c2ecbc41b..77e7429d3a 100644
 --- a/python/sglang/srt/layers/dcp/layout.py
 +++ b/python/sglang/srt/layers/dcp/layout.py
 @@ -15,6 +15,7 @@
@@ -626,22 +826,43 @@ index 2c2ecbc..77e7429 100644
 +    )
 +    return torch.sort(out_fp32, dim=-1, descending=True).values.to(topk_indices.dtype)
 diff --git a/python/sglang/srt/managers/scheduler.py b/python/sglang/srt/managers/scheduler.py
-index 7239a84..ca64cf5 100644
+index 7239a840e6..aae43f158a 100644
 --- a/python/sglang/srt/managers/scheduler.py
 +++ b/python/sglang/srt/managers/scheduler.py
-@@ -1461,6 +1461,11 @@ class Scheduler(
+@@ -1461,6 +1461,32 @@ class Scheduler(
          elif self.chunked_prefill_size is not None and self.chunked_prefill_size <= 0:
              self.chunked_prefill_size = None
          self.chunked_reqs = IndexedReqList(ListKind.CHUNKED, abort=self._abort_chunked)
 +        self._wave_prefill_size = int(os.environ.get("SGLANG_WAVE_PREFILL_SIZE", "0"))
 +        self._wave_ttft_budget_ms = float(os.environ.get("SGLANG_WAVE_TTFT_BUDGET_MS", "0"))
 +        self._wave_prefill_tok_per_s = float(os.environ.get("SGLANG_WAVE_PREFILL_TOK_PER_S", "5200"))
++        if self._wave_prefill_size > 1:
++            _init_disagg_mode = DisaggregationMode(get_disagg().disaggregation_mode)
++            if _init_disagg_mode != DisaggregationMode.NULL:
++                if getattr(self, "gpu_id", 0) == 0:
++                    logger.warning(
++                        f"[WavePrefill] Automatically disabled in PD disaggregation mode "
++                        f"({_init_disagg_mode.value}) to avoid stalling KV transfer and "
++                        f"conflicting with disagg chunked-prefill state."
++                    )
++                self._wave_prefill_size = 0
++            elif (
++                get_parallel().attn_dp_size > 1
++                and os.environ.get("SGLANG_WAVE_PREFILL_ALLOW_DP", "0") != "1"
++            ):
++                if getattr(self, "gpu_id", 0) == 0:
++                    logger.warning(
++                        f"[WavePrefill] Automatically disabled when attn_dp_size="
++                        f"{get_parallel().attn_dp_size} > 1 to avoid cross-DP phase stalls "
++                        f"(set SGLANG_WAVE_PREFILL_ALLOW_DP=1 to override)."
++                    )
++                self._wave_prefill_size = 0
 +        self._wave_staged_reqs: List[Req] = []
 +        self._wave_staged_set: set = set()
          self._pending_chunked_abort_req = None
          self.is_mixed_chunk = (
              self.chunked_prefill_size is not None and get_schedule().enable_mixed_chunk
-@@ -4196,6 +4201,11 @@ class Scheduler(
+@@ -4196,6 +4222,11 @@ class Scheduler(
      @property
      def chunked_req(self) -> Optional[Req]:
          """The request between two chunks of its prefill, or None."""
@@ -653,7 +874,7 @@ index 7239a84..ca64cf5 100644
          return next(iter(self.chunked_reqs), None)
  
      def stash_chunked_request(self, req: Req):
-@@ -4579,12 +4589,24 @@ class Scheduler(
+@@ -4579,12 +4610,28 @@ class Scheduler(
              # request clears the flag elsewhere, so admission would stay shut.
              running_batch.batch_is_full = False
  
@@ -669,8 +890,12 @@ index 7239a84..ca64cf5 100644
              return None, running_batch
  
          running_bs = len(running_batch.reqs)
-+        if (
++        wave_active = (
 +            self._wave_prefill_size > 1
++            and self.disaggregation_mode == DisaggregationMode.NULL
++        )
++        if (
++            wave_active
 +            and running_bs > 0
 +            and self.chunked_req is None
 +            and not has_wave_work
@@ -679,7 +904,7 @@ index 7239a84..ca64cf5 100644
          # Skipped during a chunked prefill: that pass must proceed regardless.
          if (
              self.min_free_slots_delayer is not None
-@@ -4680,10 +4702,77 @@ class Scheduler(
+@@ -4680,10 +4727,77 @@ class Scheduler(
              kv_awaiting_transfer=bool(self.disagg_prefill_transfer_queue),
          )
  
@@ -687,7 +912,7 @@ index 7239a84..ca64cf5 100644
 +        wave_body_mode = False
 +        wave_tail_reserve = 0
 +        if (
-+            self._wave_prefill_size > 1
++            wave_active
 +            and self.chunked_prefill_size is not None
 +            and self.chunked_prefill_size > 0
 +            and running_bs == 0
@@ -758,7 +983,7 @@ index 7239a84..ca64cf5 100644
              adder.chunked_req_limit = self.policy.shortest_prefill_chunk_limit(
                  resumed_req,
                  self.waiting_queue,
-@@ -4691,6 +4780,14 @@ class Scheduler(
+@@ -4691,6 +4805,14 @@ class Scheduler(
                  self.page_size,
                  processed_tokens=self.processed_tokens_counter,
              )
@@ -773,7 +998,7 @@ index 7239a84..ca64cf5 100644
              if adder.add_chunked_req(resumed_req) is None:
                  # Its last chunk is in this batch.
                  move([resumed_req], self.prefill_launched_reqs)
-@@ -4738,6 +4835,16 @@ class Scheduler(
+@@ -4738,6 +4860,16 @@ class Scheduler(
              if bounded_active
              else self.waiting_queue
          )
@@ -790,7 +1015,7 @@ index 7239a84..ca64cf5 100644
          for req in candidates:
              if bounded_active and not self.policy.allows_admission(req):
                  break
-@@ -4896,7 +5003,7 @@ class Scheduler(
+@@ -4896,7 +5028,7 @@ class Scheduler(
              for req in can_run_list:
                  retries.cancel(req.rid)
          # Every other request of the batch comes from the waiting queue.

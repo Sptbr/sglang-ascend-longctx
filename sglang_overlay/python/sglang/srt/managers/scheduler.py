@@ -1464,6 +1464,27 @@ class Scheduler(
         self._wave_prefill_size = int(os.environ.get("SGLANG_WAVE_PREFILL_SIZE", "0"))
         self._wave_ttft_budget_ms = float(os.environ.get("SGLANG_WAVE_TTFT_BUDGET_MS", "0"))
         self._wave_prefill_tok_per_s = float(os.environ.get("SGLANG_WAVE_PREFILL_TOK_PER_S", "5200"))
+        if self._wave_prefill_size > 1:
+            _init_disagg_mode = DisaggregationMode(get_disagg().disaggregation_mode)
+            if _init_disagg_mode != DisaggregationMode.NULL:
+                if getattr(self, "gpu_id", 0) == 0:
+                    logger.warning(
+                        f"[WavePrefill] Automatically disabled in PD disaggregation mode "
+                        f"({_init_disagg_mode.value}) to avoid stalling KV transfer and "
+                        f"conflicting with disagg chunked-prefill state."
+                    )
+                self._wave_prefill_size = 0
+            elif (
+                get_parallel().attn_dp_size > 1
+                and os.environ.get("SGLANG_WAVE_PREFILL_ALLOW_DP", "0") != "1"
+            ):
+                if getattr(self, "gpu_id", 0) == 0:
+                    logger.warning(
+                        f"[WavePrefill] Automatically disabled when attn_dp_size="
+                        f"{get_parallel().attn_dp_size} > 1 to avoid cross-DP phase stalls "
+                        f"(set SGLANG_WAVE_PREFILL_ALLOW_DP=1 to override)."
+                    )
+                self._wave_prefill_size = 0
         self._wave_staged_reqs: List[Req] = []
         self._wave_staged_set: set = set()
         self._pending_chunked_abort_req = None
@@ -4600,8 +4621,12 @@ class Scheduler(
             return None, running_batch
 
         running_bs = len(running_batch.reqs)
-        if (
+        wave_active = (
             self._wave_prefill_size > 1
+            and self.disaggregation_mode == DisaggregationMode.NULL
+        )
+        if (
+            wave_active
             and running_bs > 0
             and self.chunked_req is None
             and not has_wave_work
@@ -4706,7 +4731,7 @@ class Scheduler(
         wave_body_mode = False
         wave_tail_reserve = 0
         if (
-            self._wave_prefill_size > 1
+            wave_active
             and self.chunked_prefill_size is not None
             and self.chunked_prefill_size > 0
             and running_bs == 0

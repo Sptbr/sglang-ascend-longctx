@@ -321,14 +321,15 @@ class DSANPUIndexerMixin:
                 _par.attn_tp_size > 1
                 and _num_draft is not None
                 and _num_draft > 0
-                and bs >= _par.attn_tp_size
-                and bs % _par.attn_tp_size == 0
+                and bs >= 2
                 and bs % _num_draft == 0
             ):
-                verify_shard_active = True
-                verify_tp_size = _par.attn_tp_size
-                verify_tp_rank = _par.attn_tp_rank
-                verify_local_rows = bs // verify_tp_size
+                _local_rows = (bs + _par.attn_tp_size - 1) // _par.attn_tp_size
+                if _local_rows < bs:
+                    verify_shard_active = True
+                    verify_tp_size = _par.attn_tp_size
+                    verify_tp_rank = _par.attn_tp_rank
+                    verify_local_rows = _local_rows
         q_sliced_early = shard is not None and self.rotary_emb.is_neox_style
         if q_sliced_early:
             if dynamic_scale is not None:
@@ -609,15 +610,23 @@ class DSANPUIndexerMixin:
                 _num_reqs = bs // _num_draft
                 _vstart = verify_tp_rank * verify_local_rows
                 _vend = _vstart + verify_local_rows
-                query = query[_vstart:_vend].contiguous()
-                weights = weights[_vstart:_vend].contiguous()
                 _kv_dev = actual_seq_lengths_kv.to(device=k.device, dtype=torch.int32)[:_num_reqs]
                 _offsets = torch.arange(
                     _num_draft - 1, -1, -1, dtype=torch.int32, device=k.device
                 ).repeat(_num_reqs)
                 _kv_exp = (_kv_dev.repeat_interleave(_num_draft) - _offsets).clamp(min=1)
-                actual_seq_lengths_kv = _kv_exp[_vstart:_vend].contiguous()
-                block_table = block_table[:_num_reqs].repeat_interleave(_num_draft, dim=0)[_vstart:_vend].contiguous()
+                _bt_exp = block_table[:_num_reqs].repeat_interleave(_num_draft, dim=0)
+                if _vend <= bs:
+                    query = query[_vstart:_vend].contiguous()
+                    weights = weights[_vstart:_vend].contiguous()
+                    actual_seq_lengths_kv = _kv_exp[_vstart:_vend].contiguous()
+                    block_table = _bt_exp[_vstart:_vend].contiguous()
+                else:
+                    _row_idx = torch.arange(_vstart, _vend, device=k.device).clamp(max=bs - 1)
+                    query = query.index_select(0, _row_idx).contiguous()
+                    weights = weights.index_select(0, _row_idx).contiguous()
+                    actual_seq_lengths_kv = _kv_exp.index_select(0, _row_idx).contiguous()
+                    block_table = _bt_exp.index_select(0, _row_idx).contiguous()
                 actual_seq_lengths_q = torch.arange(
                     1, verify_local_rows + 1, dtype=torch.int32, device=k.device
                 )
@@ -681,7 +690,11 @@ class DSANPUIndexerMixin:
                     (verify_local_rows * verify_tp_size, topk_indices.shape[-1])
                 )
                 attn_tp_all_gather_into_tensor(_gathered_topk, topk_indices.contiguous())
-                topk_indices = _gathered_topk
+                topk_indices = (
+                    _gathered_topk[:bs]
+                    if verify_local_rows * verify_tp_size > bs
+                    else _gathered_topk
+                )
                 forward_batch.npu_indexer_topk_is_local = False
             else:
                 forward_batch.npu_indexer_topk_is_local = False
