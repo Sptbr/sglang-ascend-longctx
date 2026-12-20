@@ -37,7 +37,9 @@ sglang-ascend-longctx/
 │   ├── launch_deepseek_v32_fullstack.sh       # 预设 2：单机 DeepSeek-V3.2 全栈极限档（优化一 ~ 七）
 │   ├── launch_generic_wave.sh                 # 预设 3：任意模型零改动开启 Wave Prefill（Qwen3/Qwen4/Llama/V2）
 │   ├── launch_4node_2p2d_official_opt.sh      # 预设 4：四机 2P2D 官方拓扑适配（P=Prefill-CP32, D=DPA8+attn_tp4）
-│   └── launch_4node_2p2d_dcp_opt.sh           # 预设 5：四机 PD + DCP 高并发长文部署（支持 2P2D / 1P3D, D 侧 DCP=2/4）
+│   ├── launch_4node_2p2d_dcp_opt.sh           # 预设 5：四机 PD + DCP 高并发长文部署（支持 2P2D / 1P3D, D 侧 DCP=2/4）
+│   ├── verify_4node_pd.sh                     # 安装后一键验收与压测脚本（preflight / health / smoke / accuracy / bench / compare）
+│   └── eval_4node_pd.py                       # 配合 verify_4node_pd.sh 的健康、冒烟、长文大海捞针精度与汇总对比工具
 └── tests/
     ├── test_isolation_and_ops.py              # NPU/CPU 跨模型隔离守卫、Triton 比特等价性与安全不变量单元测试
     └── test_4node_pd_compat.py                # 四机 PD 分离、DPA+DCP 建组、非整除 Verify 分摊与 PP 兼容性测试
@@ -162,6 +164,12 @@ export OPT_PROFILE="decode_opt6"   # baseline | lossless | decode_opt6 | full
 bash scripts/launch_4node_2p2d_dcp_opt.sh prefill 0
 bash scripts/launch_4node_2p2d_dcp_opt.sh decode  0
 bash scripts/launch_4node_2p2d_dcp_opt.sh router
+
+# 安装后节点自检 & 服务启动后一键验收/压测/对比
+bash scripts/verify_4node_pd.sh preflight                                        # 启动前（各机容器内）
+ROUTER_URL=http://127.0.0.1:6688 P0_URL=http://10.0.0.1:8000 D0_URL=http://10.0.0.3:8001 \
+  bash scripts/verify_4node_pd.sh all --tag decode_opt6                          # 启动后全流程验收+压测
+bash scripts/verify_4node_pd.sh compare ./results_4node_pd                       # 多档位相对 baseline 自动对比
 ```
 
 ### 5. 部署任意其他模型且保持 100% 原版行为
