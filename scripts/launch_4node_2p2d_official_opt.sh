@@ -4,7 +4,7 @@
 # Aligned with SGLang v1.0.0 Ascend A3 official best practice + 4-node adaptations.
 #
 # Topology:
-#   - Prefill (2 nodes = 32 dies): TP=32, Prefill-CP=32 (zigzag), DCP=1, NEXTN=1
+#   - Prefill (2 nodes = 32 dies): TP=32, Prefill-CP=32 (interleave), DCP=1, NEXTN=1
 #   - Decode  (2 nodes = 32 dies): TP=32, EP=32, Attn-DP=8 (attn_tp=4), DCP=1, NEXTN=3
 #   - Router  (1 process on master/client): sgl-router
 #
@@ -139,7 +139,7 @@ if [[ "$ROLE" == "prefill" ]]; then
     --disable-decode-cuda-graph --disable-prefill-cuda-graph \
     --moe-dense-tp-size 1 \
     --enable-prefill-cp \
-    --cp-strategy zigzag \
+    --cp-strategy interleave \
     --attn-cp-size 32 \
     --speculative-algorithm NEXTN \
     --speculative-num-steps 1 \
