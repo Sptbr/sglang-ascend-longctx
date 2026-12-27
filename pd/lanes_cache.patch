@@ -1,0 +1,24 @@
+diff --git a/python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py b/python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py
+--- a/python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py
++++ b/python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py
+@@ -800,7 +800,7 @@
+     width = meta._pair_width
+     size = get_parallel().attn_cp_size
+     loc = batch.out_cache_loc
+-    if (size != 32 or local.shape[0] != 2 * width
++    if (size not in (8, 16, 32) or local.shape[0] != 2 * width
+             or loc.numel() != size * 2 * width or meta.bs != 1):
+         raise RuntimeError("Mismatched direct scatter geometry")
+     entry = getattr(meta, "_pd_slots", None)
+diff --git a/python/sglang/srt/hardware_backend/npu/modules/deepseek_v2_attention_mla_npu.py b/python/sglang/srt/hardware_backend/npu/modules/deepseek_v2_attention_mla_npu.py
+--- a/python/sglang/srt/hardware_backend/npu/modules/deepseek_v2_attention_mla_npu.py
++++ b/python/sglang/srt/hardware_backend/npu/modules/deepseek_v2_attention_mla_npu.py
+@@ -417,7 +417,7 @@
+     meta = batch.attn_cp_metadata
+     parallel = runtime_context.get_parallel()
+     return (
+-        not parallel.dcp_enabled and parallel.attn_cp_size == 32
++        not parallel.dcp_enabled and parallel.attn_cp_size in (8, 16, 32)
+         and not _is_npu_arch35 and not pool.dsa_kv_cache_store_fp8
+         and pool.dtype == torch.bfloat16 and m.kv_lora_rank == 512
+         and m.qk_rope_head_dim == 64 and m.indexer.index_topk == 2048

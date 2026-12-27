@@ -7,6 +7,12 @@ test "$(git rev-parse HEAD)" = 168f85b3a1d85935da845cef2dd7fdd777329db1
 git diff --quiet HEAD -- python/sglang
 export PYTHONPATH="$work/copy/python:$PWD/python:${PYTHONPATH:-}"
 export PD_CP_PEERS=1
+export PD_P_DP="${PD_P_DP:-1}"
+dp_flags=()
+if [[ "$PD_P_DP" != 1 ]]; then
+  [[ "${PD_PROFILE:-fr2}" = direct && "$PD_P_DP" =~ ^(2|4)$ ]] || exit 2
+  dp_flags=(--attn-dp-size "$PD_P_DP" --enable-dp-lm-head)
+fi
 : "${P_IPS:?two prefill IPs, space separated}" "${D_IPS:?two decode IPs, space separated}"
 : "${MODEL_PATH:?absolute model path}" "${NET_IFNAME:?interface for distributed jobs}"
 export P_IPS D_IPS MODEL_PATH NET_IFNAME
@@ -60,7 +66,7 @@ if [[ "$ROLE" == "prefill" ]]; then
     [[ "$reuse" == 0 || "$reuse" == 1 ]] || exit 2
     chunk="${PD_P_CHUNK:-49152}"
     case "$chunk" in
-      65536) extra=(--max-total-tokens 132608) ;;
+      65536) if [[ "$PD_P_DP" = 1 ]]; then extra=(--max-total-tokens 132608); fi ;;
       49152) ;;
       *) echo 'Expected PD_P_CHUNK of 49152 or 65536' >&2; exit 2 ;;
     esac
@@ -91,7 +97,7 @@ if [[ "$ROLE" == "prefill" ]]; then
     --disable-radix-cache \
     --chunked-prefill-size "$chunk" \
     --max-prefill-tokens 68000 \
-    --max-running-requests 1 \
+    --max-running-requests "$PD_P_DP" \
     --moe-a2a-backend deepep \
     --deepep-mode normal \
     --quantization modelslim \
@@ -100,7 +106,7 @@ if [[ "$ROLE" == "prefill" ]]; then
     --moe-dense-tp-size 1 \
     --enable-prefill-cp \
     --cp-strategy interleave \
-    --attn-cp-size 32 \
+    --attn-cp-size "$((32 / PD_P_DP))" "${dp_flags[@]}" \
     --speculative-algorithm NEXTN \
     --speculative-num-steps 1 \
     --speculative-eagle-topk 1 \

@@ -1,0 +1,44 @@
+diff --git a/python/sglang/srt/disaggregation/ascend/conn.py b/python/sglang/srt/disaggregation/ascend/conn.py
+--- a/python/sglang/srt/disaggregation/ascend/conn.py
++++ b/python/sglang/srt/disaggregation/ascend/conn.py
+@@ -109,7 +109,16 @@
+ 
+     # Only for the tested topology. All CP replicas have materialized
+     # identical, globally ordered KV, index keys and auxiliary state.
+-    _pd_peers = (0, 8, 16, 24) if os.getenv("PD_CP_PEERS") == "1" else ()
++    # Sender CP indices are local to the attention DP replica assigned
++    # by the scheduler. The four receivers still need one full copy each.
++    _pd_p_dp = int(os.getenv("PD_P_DP", "1"))
++    if _pd_p_dp not in (1, 2, 4):
++        raise ValueError("PD_P_DP must be 1, 2 or 4")
++    _pd_p_cp = 32 // _pd_p_dp
++    _pd_peers = (
++        tuple(range(0, _pd_p_cp, _pd_p_cp // 4))
++        if os.getenv("PD_CP_PEERS") == "1" else ()
++    )
+ 
+     def _check_pd_peers(self):
+         p = get_parallel()
+@@ -122,8 +131,10 @@
+     def register_to_bootstrap(self):
+         if self._pd_peers:
+             self._check_pd_peers()
+-            if (self.attn_tp_size, self.attn_cp_size, self.attn_dp_size) != (1, 32, 1):
+-                raise ValueError("PD_CP_PEERS expects P attention TP1 CP32 DP1")
++            if (self.attn_tp_size, self.attn_cp_size, self.attn_dp_size) != (
++                1, self._pd_p_cp, self._pd_p_dp
++            ):
++                raise ValueError("PD_CP_PEERS does not match prefill topology")
+             self.is_dummy_cp_rank = self.attn_cp_rank not in self._pd_peers
+             if not self.is_dummy_cp_rank:
+                 print(f"PD_PEER sender cp={self.attn_cp_rank}", flush=True)
+@@ -133,7 +144,8 @@
+         super()._resolve_rank_mapping(info)
+         if self._pd_peers:
+             self._check_pd_peers()
+-            if ((info.attn_tp_size, info.attn_cp_size, info.pp_size) != (1, 32, 1)
++            if ((info.attn_tp_size, info.attn_cp_size, info.pp_size) != (1, self._pd_p_cp, 1)
++                    or info.dp_size != self._pd_p_dp
+                     or info.enable_kv_cache_sharding or info.enable_dsa_cache_layer_split
+                     or (self.attn_tp_size, self.attn_cp_size, self.attn_dp_size) != (4, 1, 8)
+                     or info.target_cp_ranks != [0] or info.required_dst_info_num != 4

@@ -81,6 +81,22 @@ direct-write implementation as the controls. Run `check_direct.py`
 with the same clean source argument as `check.py` to compare cache
 contents on the CPU, including discontiguous pages.
 
+### Experimental prefill attention groups
+
+Start from the exact arm and set `PD_P_DP=2` on all four hosts for
+the two-group trial. The default of 1 leaves the patches disabled.
+With 2, the prefill TP32 instance uses two attention groups of CP16,
+one request slot per group and DP LM head. With an aggregate chunk
+budget of 49152, the parallel hook assigns 24576 tokens per group.
+Expert dispatch still spans both hosts. Each group registers local CP
+ranks 0, 4, 8 and 12 for the four receivers. The handoff checks both
+DP and CP sizes. The cache permutation uses 2 × CP pieces per group.
+The optional four-group geometry (CP8) is for offline testing.
+
+`check.py` exercises sender registration and receiver mapping with
+a mock transport. Test real handoffs and uneven prompt lengths on
+the cluster before any deployment. These flags are experimental.
+
 ### Paired quality study
 
 Keep all data and output directories outside this checkout. Use the

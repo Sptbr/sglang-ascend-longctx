@@ -30,6 +30,15 @@ if [[ "$1" = prefill && ( "$PD_PROFILE" = stage || "$PD_PROFILE" = direct ) ]]; 
     git apply ../direct.patch
   fi
 fi
+if [[ "${PD_P_DP:-1}" != 1 ]]; then
+  [[ "$PD_PROFILE" = direct && "${PD_P_DP}" =~ ^(2|4)$ ]] || exit 2
+  git apply --check ../lanes.patch
+  git apply ../lanes.patch
+  if [[ "$1" = prefill ]]; then
+    git apply --check ../lanes_cache.patch
+    git apply ../lanes_cache.patch
+  fi
+fi
 if [ "$1" = decode ]; then
  git apply --check ../rope.patch
  git apply ../rope.patch
