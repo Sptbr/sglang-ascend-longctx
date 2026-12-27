@@ -24,6 +24,29 @@ def write(folder, filename, rows):
         writer.writerows(rows)
 
 
+def slowest(x, name):
+    """Decompose the longest request, keeping both phases on the same row."""
+    count = x["completed"]
+    ttfts, intervals = x["ttfts"], x["itls"]
+    require(len(ttfts) == len(intervals) == count and count > 0,
+            f"Missing request timing details in {name}")
+    rows = []
+    for first, gaps in zip(ttfts, intervals):
+        # Speculative responses can stream several tokens per event.
+        require(math.isfinite(first) and first > 0 and gaps
+                and all(math.isfinite(t) and t >= 0 for t in gaps),
+                f"Invalid request timing details in {name}")
+        rest = math.fsum(gaps)
+        rows.append((first + rest, first, rest))
+    for i, metric in enumerate(("mean_e2e_latency_ms", "mean_ttft_ms")):
+        # A short interval after the final streaming event may be included
+        # in the client measurement but absent in the reconstructed E2E.
+        mean = math.fsum(t[i] for t in rows) / count
+        require(abs(mean - x[metric] / 1000) < .01, f"Inconsistent {metric} in {name}")
+    longest, first, rest = max(rows)
+    return dict(longest_e2e_s=longest, longest_ttft_s=first, longest_after_first_s=rest)
+
+
 def read(folder):
     script = (folder / "bench.sh").read_text(encoding="utf-8")
     spec = [tuple(map(int, line.split()[1:])) for line in script.splitlines()
@@ -59,6 +82,7 @@ def read(folder):
         # Equal output lengths are essential for this check on means.
         residual = row["e2e_s"] - row["ttft_s"] - (out-1)*row["tpot_ms"]/1000
         require(abs(residual) < .01, f"Inconsistent latency decomposition in {name}")
+        row.update(slowest(x, name))
         rows[key] = row
     require(not files, f"Unmatched files or records in {folder}")
     return rows
@@ -75,6 +99,11 @@ def compare(ref, candidate):
             pair.update({label+"_"+k: row[k] for k in row if k not in KEY})
         pair["gain_pct"] = 100*(b["rate"]/a["rate"]-1)
         pair["pass30"] = int(pair["gain_pct"] >= 30 and b["tpot_ms"] <= 30)
+        # Holding the paired baseline and token count fixed, how many
+        # seconds can this batch lose before it misses the throughput goal?
+        pair["limit30_s"] = a["seconds"] / 1.30
+        pair["slack30_s"] = pair["limit30_s"] - b["seconds"]
+        pair["slack30_pct"] = 100 * pair["slack30_s"] / b["seconds"]
         pairs.append(pair)
         by_shape[key[:-1]].append(pair)
     groups = []

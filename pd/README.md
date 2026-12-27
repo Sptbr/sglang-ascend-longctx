@@ -101,3 +101,11 @@ It pools token rates by wall time, averages per-request latencies and
 reports the worst individual batch P95. The three input seeds are not
 independent deployment restarts. The accuracy script pairs requests by
 hash. Some checks overlap, in particular the 128K and 24-question sets.
+
+In `pairs.csv`, `limit30_s` is the baseline batch duration divided by
+1.30. Subtract the measured candidate duration to get `slack30_s`.
+A negative value means that the batch missed the throughput target.
+This measures sensitivity at a fixed baseline, not the probability of
+passing a future run. For each side, `longest_*` reconstructs the
+longest request using its own TTFT and the sum of its streaming
+intervals. The longest request need not finish last when N exceeds C.
