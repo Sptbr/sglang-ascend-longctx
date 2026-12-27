@@ -14,11 +14,23 @@ from urllib.request import Request, urlopen
 SEED = 588317
 
 
+def prepare_choice(row, ids):
+    # Move five tokens from the instruction to an assistant answer cue.
+    # Keep all document/option tokens and the original CP-aligned length.
+    if row["task"] == "lb":
+        if ids[2:11] != [8158,270,2502,3022,305,3287,270,3417,339] or ids[-3:] != [128804,128799,271]:
+            raise ValueError("Unexpected choice template or tokenizer")
+        ids[2:11] = [8158,270,3022,339]  # Read the material.
+        ids.extend([671,2455,3287,344,343])  # The best answer is (
+        row["cap"] = 8
+
+
 def score(row, text, limited):
     clean = text.strip().replace("**", "")
     if row["task"]=="lb":
-        m=re.fullmatch(r"(?:the answer is\s*|answer\s*[:=]\s*)?(?:\\boxed\s*\{)?\(?([A-D])\)?[.}\s]*",
-                       clean, re.I)
+        # The request ends with an open parenthesis. Require an unambiguous
+        # first choice, terminated by a close parenthesis or end of string.
+        m=re.match(r"^\(?([A-D])\s*(?:\)|[.。]?$)", clean, re.I)
         pred=m[1].upper() if m else None
     else:
         clean = clean.replace(",", "")
@@ -32,6 +44,7 @@ def score(row, text, limited):
 def request(line, url, order):
     row=json.loads(line)
     ids=row.pop("ids")
+    prepare_choice(row, ids)
     body=json.dumps(dict(input_ids=ids, stream=True,
                          sampling_params=dict(temperature=0, max_new_tokens=row["cap"])),
                     separators=(",",":")).encode()

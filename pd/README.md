@@ -104,6 +104,12 @@ at request submission. TPOT excludes single-token responses.
 
 The multiple-choice subset keeps whole documents that fit between
 8K and 128K input tokens and adds up to 63 newline tokens for CP.
+For these items the runner moves five instruction tokens to a fixed
+answer cue ending in an open parenthesis. Score only an unambiguous
+initial letter followed by a closing parenthesis or the end. A valid
+letter still counts when later explanation reaches the 8-token cap.
+For the two integer tasks allow up to 512 tokens. At that limit
+require a boxed integer and never parse an unfinished calculation.
 The arithmetic variant embeds a held-out math question in unrelated
 numbered questions. Synthetic linked records test retrieval and
 calculation. Report these tasks separately. These prompts and scores
