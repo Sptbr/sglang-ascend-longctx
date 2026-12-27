@@ -127,4 +127,3 @@ else
   echo "ERROR: Unknown ROLE=$ROLE (expected prefill|decode|router)" >&2
   exit 1
 fi
-

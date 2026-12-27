@@ -11,6 +11,20 @@ runs on two 16-device hosts. Use the same profile on all four hosts.
   optional candidate reuse in 22 middle P layers, adaptive 3/7-step
   verification and FuseEP. Reusing selections is an approximation.
   Every layer still writes index keys and the target verifies proposals.
+* `stage` adds `pipeline.patch` on top of fr2 prefill only. After the first
+  layer, it launches the Lightning Indexer kernel on a side stream while
+  the main stream computes the query transform, RoPE and the MLA KV gather.
+  Both CP collectives stay on the main stream. The consumer joins before
+  sparse attention. A valid reuse hit computes only the rotated key,
+  gathers and writes it, then returns the preceding layer's candidate IDs.
+  If the layer, location object or row count changes it falls back to
+  scoring. D uses exactly the fr2 patches, including the RoPE refresh.
+
+For stage, `PD_P_CHUNK=65536` caps the P cache at 132608 tokens to leave
+more space for transient allocations. Set `PD_P_CHUNK=49152` for the fr2
+memory policy. `PD_P_MIDDLE_K` defaults to 2048. Lower settings (1024 or
+1536) change candidate selection in P layers 8 through 51 and should only
+be used for explicit accuracy experiments. Both P hosts must agree.
 
 ## Running
 

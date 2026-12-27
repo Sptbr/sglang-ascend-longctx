@@ -46,4 +46,3 @@ def probe(i):
                           ok=t==goal,tokens=v["meta_info"]["completion_tokens"])),flush=True)
 with concurrent.futures.ThreadPoolExecutor(4) as e:
     list(e.map(probe,range(12)))
-

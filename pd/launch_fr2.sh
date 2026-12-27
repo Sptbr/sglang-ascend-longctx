@@ -46,6 +46,17 @@ export HCCL_SOCKET_IFNAME="$NET_IFNAME"
 export ASCEND_MF_STORE_URL="tcp://${P_IP[0]}:${MF_STORE_PORT}"
 
 if [[ "$ROLE" == "prefill" ]]; then
+  chunk=49152
+  extra=()
+  if [[ "${PD_PROFILE:-fr2}" == stage ]]; then
+    export PD_P_PIPELINE=1 PD_P_MIDDLE_K="${PD_P_MIDDLE_K:-2048}"
+    chunk="${PD_P_CHUNK:-65536}"
+    case "$chunk" in
+      65536) extra=(--max-total-tokens 132608) ;;
+      49152) ;;
+      *) echo 'Expected PD_P_CHUNK of 49152 or 65536' >&2; exit 2 ;;
+    esac
+  fi
   export PD_CP_PAIR_BLOCKS=1 PD_P_REUSE=1
   export DEEPEP_HCCL_BUFFSIZE=1200
   export DEEP_NORMAL_MODE_USE_INT8_QUANT=1
@@ -63,10 +74,10 @@ if [[ "$ROLE" == "prefill" ]]; then
     --nnodes 2 \
     --tp 32 \
     --watchdog-timeout 9000 \
-    --mem-fraction-static 0.84 \
+    --mem-fraction-static 0.84 "${extra[@]}" \
     --context-length 163840 \
     --disable-radix-cache \
-    --chunked-prefill-size 49152 \
+    --chunked-prefill-size "$chunk" \
     --max-prefill-tokens 68000 \
     --max-running-requests 1 \
     --moe-a2a-backend deepep \
@@ -132,4 +143,3 @@ else
   echo "ERROR: Unknown ROLE=$ROLE (expected prefill|decode|router)" >&2
   exit 1
 fi
-
