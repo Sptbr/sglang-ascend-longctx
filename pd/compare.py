@@ -30,13 +30,16 @@ def read(folder):
             if line.startswith("probe ")]
     require(spec and "--random-range-ratio 1" in script and "--warmup-requests 1" in script,
             f"Unknown test plan in {folder}")
-    files = set(folder.glob("c*_n*_o*_x*.jsonl"))
+    # SGLang appends records. Older runs used one basename for two 128K
+    # shapes with different N. Consume in launch order and check every N.
+    files = {p: p.read_bytes().splitlines() for p in folder.glob("c*_n*_o*_x*.jsonl")}
     rows = {}
     for length, cap, count, seed, out, run in spec:
         name = folder / f"c{cap}_n{length}_o{out}_x{run}.jsonl"
-        require(name in files, f"Missing or reused result {name}")
-        files.remove(name)
-        x = json.loads(name.read_bytes())
+        require(files.get(name), f"Missing or reused result {name}")
+        x = json.loads(files[name].pop(0))
+        if not files[name]:
+            del files[name]
         key = (length // 1024, out, cap, count, seed)
         require(length % 1024 == 0 and key not in rows, f"Duplicate or invalid shape {key}")
         require(x["completed"] == count and x["max_concurrency"] == cap
@@ -57,7 +60,7 @@ def read(folder):
         residual = row["e2e_s"] - row["ttft_s"] - (out-1)*row["tpot_ms"]/1000
         require(abs(residual) < .01, f"Inconsistent latency decomposition in {name}")
         rows[key] = row
-    require(not files, f"Unmatched files in {folder}")
+    require(not files, f"Unmatched files or records in {folder}")
     return rows
 
 
