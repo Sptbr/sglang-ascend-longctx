@@ -50,12 +50,16 @@ if [[ "$ROLE" == "prefill" ]]; then
   extra=()
   if [[ "${PD_PROFILE:-fr2}" == stage ]]; then
     export PD_P_PIPELINE=1 PD_P_MIDDLE_K="${PD_P_MIDDLE_K:-2048}"
-    chunk="${PD_P_CHUNK:-65536}"
+    chunk="${PD_P_CHUNK:-49152}"
     case "$chunk" in
       65536) extra=(--max-total-tokens 132608) ;;
       49152) ;;
       *) echo 'Expected PD_P_CHUNK of 49152 or 65536' >&2; exit 2 ;;
     esac
+    if [[ "${PD_P_SPREAD:-0}" = 1 ]]; then
+      python3 "$work/expert_map.py" "$MODEL_PATH/config.json" "$work/placement.json"
+      extra+=(--init-expert-location "$work/placement.json" --ep-dispatch-algorithm static)
+    fi
   fi
   export PD_CP_PAIR_BLOCKS=1 PD_P_REUSE=1
   export DEEPEP_HCCL_BUFFSIZE=1200

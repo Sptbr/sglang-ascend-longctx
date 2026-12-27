@@ -20,11 +20,18 @@ runs on two 16-device hosts. Use the same profile on all four hosts.
   If the layer, location object or row count changes it falls back to
   scoring. D uses exactly the fr2 patches, including the RoPE refresh.
 
-For stage, `PD_P_CHUNK=65536` caps the P cache at 132608 tokens to leave
-more space for transient allocations. Set `PD_P_CHUNK=49152` for the fr2
-memory policy. `PD_P_MIDDLE_K` defaults to 2048. Lower settings (1024 or
+For stage, `PD_P_CHUNK=49152` is the default. The experimental value
+65536 caps the P cache at 132608 tokens but still ran out of memory in
+the prefill MoE down projection during a 128K batch. Avoid it for service.
+`PD_P_MIDDLE_K` defaults to 2048. Lower settings (1024 or
 1536) change candidate selection in P layers 8 through 51 and should only
 be used for explicit accuracy experiments. Both P hosts must agree.
+
+Optional stage experiment `PD_P_SPREAD=1` constructs a static EP32
+placement using SGLang's native expert loader and dispatcher. Each P rank
+gets one logical expert from each routing group. It is intended to reduce
+the concentration of selected experts, without changing the logical
+routes. It may increase communication fanout. Test it separately.
 
 ## Running
 

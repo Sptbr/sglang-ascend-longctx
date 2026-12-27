@@ -4,3 +4,4 @@ __pycache__/
 *.jsonl
 *.csv
 *.env
+placement.json
