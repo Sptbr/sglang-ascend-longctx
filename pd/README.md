@@ -52,6 +52,70 @@ and check natural completions, including truncation, before adopting
 this setting. Fixed-length token throughput alone cannot establish
 the rate of correct answers.
 
+### Direct paged writes and per-layer selection
+
+Use `PD_PROFILE=direct` to apply `direct.patch` after both prefill
+patches. Keep `PD_P_CHUNK=49152` and `PD_P_SPREAD=0`. An eligible
+paired chunk contains 64 equal pieces on 32 CP ranks. Rank r gathers
+pieces r and 63-r. Compute the corresponding permutation of the cache
+slots once per chunk and scatter rank-ordered index keys and MLA KV
+to those slots. This avoids restoring full token order in two large
+tensors per layer. Project the query while the indexer scores, write
+the cache before the stream join and skip the second cache write in
+sparse attention. The ordinary CP path handles unsupported layouts.
+
+Use identical direct workers for all four arms. Set these options on
+both prefill hosts before launching each arm.
+
+| Arm | PD_P_REUSE | PD_P_MIDDLE_K |
+|---|---|---|
+| exact | 0 | 2048 |
+| reuse | 1 | 2048 |
+| half | 0 | 1024 |
+| both | 1 | 1024 |
+
+Only the first arm computes every layer's full selection. Its label
+describes the algorithm, without promising bitwise repeatability.
+The last arm uses the two approximations of compact on the same
+direct-write implementation as the controls. Run `check_direct.py`
+with the same clean source argument as `check.py` to compare cache
+contents on the CPU, including discontiguous pages.
+
+### Paired quality study
+
+Keep all data and output directories outside this checkout. Use the
+matching model tokenizer, [LongBench v2](https://huggingface.co/datasets/zai-org/LongBench-v2)
+data.json and [GSM8K](https://github.com/openai/grade-school-math)
+test.jsonl. Name the files tokenizer.json, longbench-v2.json and
+gsm8k.jsonl under INPUT. The builder checks their SHA-256 values.
+
+    python3 scale_cases.py INPUT STUDY/packed
+    python3 scale_run.py STUDY/packed STUDY/fv/scale.jsonl
+    python3 scale_run.py STUDY/packed STUDY/fv/repeat.jsonl --limit 128
+    python3 scale_run.py STUDY/packed STUDY/exact/scale.jsonl
+    python3 scale_stats.py STUDY LOCAL_SUMMARY --groups fv repeat exact
+
+Run each command against the corresponding deployment. Save the
+driver's stdout in that arm's run.log, appending an EXIT 0 line only
+after success. For the other arms change the output directory. After
+all runs, omit `--groups` to include all paired comparisons. The
+runner uses four clients and greedy streaming requests. TTFT starts
+at request submission. TPOT excludes single-token responses.
+
+The multiple-choice subset keeps whole documents that fit between
+8K and 128K input tokens and adds up to 63 newline tokens for CP.
+The arithmetic variant embeds a held-out math question in unrelated
+numbered questions. Synthetic linked records test retrieval and
+calculation. Report these tasks separately. These prompts and scores
+are specific to this experiment and cannot be substituted for an
+official leaderboard result. Count missing answers as errors.
+
+Pair by input digest and item ID. The comparison reports both
+directions of correctness change, exact two-sided McNemar tests and
+95% paired, task-stratified bootstrap intervals. Apply Holm correction
+across the three primary contrasts of exact against reuse, half and
+both. The repeat arm measures the same deployment on a subset.
+
 ## Running
 
 Copy this directory to a **fresh local directory outside a Git checkout**

@@ -66,19 +66,21 @@ def test_guards(tree):
 
 
 def main(source):
-    for profile in ("fv", "fr2", "stage"):
+    for profile in ("fv", "fr2", "stage", "direct"):
         for role in ("prefill", "decode"):
             patches = [HERE / (role + ".patch")] if profile != "fv" else []
             if role == "decode":
                 patches.append(HERE / "rope.patch")
-            elif profile == "stage":
+            elif profile in ("stage","direct"):
                 patches.append(HERE / "pipeline.patch")
+                if profile == "direct":
+                    patches.append(HERE / "direct.patch")
             with tempfile.TemporaryDirectory() as temp:
                 dst = Path(temp)
                 apply(source, dst, patches)
                 if role == "decode":
                     assert hashlib.sha256((dst / INDEX).read_bytes()).hexdigest() == FIXED
-                elif profile == "stage":
+                elif profile in ("stage","direct"):
                     test_guards(dst)
                 print(profile, role, "OK")
 

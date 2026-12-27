@@ -48,8 +48,16 @@ export ASCEND_MF_STORE_URL="tcp://${P_IP[0]}:${MF_STORE_PORT}"
 if [[ "$ROLE" == "prefill" ]]; then
   chunk=49152
   extra=()
-  if [[ "${PD_PROFILE:-fr2}" == stage ]]; then
+  reuse=1
+  if [[ "${PD_PROFILE:-fr2}" == stage || "${PD_PROFILE:-fr2}" == direct ]]; then
     export PD_P_PIPELINE=1 PD_P_MIDDLE_K="${PD_P_MIDDLE_K:-2048}"
+    if [[ "$PD_PROFILE" == direct ]]; then
+      export PD_P_DIRECT=1
+      reuse="${PD_P_REUSE:-0}"
+    else
+      reuse="${PD_P_REUSE:-1}"
+    fi
+    [[ "$reuse" == 0 || "$reuse" == 1 ]] || exit 2
     chunk="${PD_P_CHUNK:-49152}"
     case "$chunk" in
       65536) extra=(--max-total-tokens 132608) ;;
@@ -61,7 +69,7 @@ if [[ "$ROLE" == "prefill" ]]; then
       extra+=(--init-expert-location "$work/placement.json" --ep-dispatch-algorithm static)
     fi
   fi
-  export PD_CP_PAIR_BLOCKS=1 PD_P_REUSE=1
+  export PD_CP_PAIR_BLOCKS=1 PD_P_REUSE="$reuse"
   export DEEPEP_HCCL_BUFFSIZE=1200
   export DEEP_NORMAL_MODE_USE_INT8_QUANT=1
   export TASK_QUEUE_ENABLE=2

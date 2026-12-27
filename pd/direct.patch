@@ -1,0 +1,206 @@
+diff --git a/python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py b/python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py
+--- a/python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py
++++ b/python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py
+@@ -341,11 +341,15 @@
+                     pe = torch.ops.npu.npu_rotary_mul(
+                         pe.view(bs, 1, 1, self.rope_head_dim), cos, sin
+                     ).view(bs, self.rope_head_dim)
+-                    full = cp_gather_full_sequence_states(
+-                        torch.cat((pe, base), dim=-1), forward_batch,
+-                        torch.npu.current_stream(),
+-                    )
+-                    get_token_to_kv_pool().set_index_k_buffer(layer_id, loc, full)
++                    key = torch.cat((pe, base), dim=-1)
++                    if getattr(meta, "_pd_direct_layer", None) == layer_id:
++                        full, write_loc = pd_packed_cache(key, forward_batch)
++                    else:
++                        full = cp_gather_full_sequence_states(
++                            key, forward_batch, torch.npu.current_stream(),
++                        )
++                        write_loc = loc
++                    get_token_to_kv_pool().set_index_k_buffer(layer_id, write_loc, full)
+                     if layer_id == 9 and get_parallel().attn_cp_rank == 0:
+                         print(f"PD_KEY_ONLY rows={bs} k={entry[2].shape[-1]}", flush=True)
+                     return entry[2]
+@@ -471,11 +475,17 @@
+             and self.dsa_enable_prefill_cp
+             and forward_batch.attn_cp_metadata is not None
+         ):
+-            k = cp_gather_full_sequence_states(
+-                k.contiguous().view(-1, self.head_dim),
+-                forward_batch,
+-                torch.npu.current_stream(),
+-            )
++            if getattr(forward_batch.attn_cp_metadata, "_pd_direct_layer", None) == layer_id:
++                k, packed_loc = pd_packed_cache(k.view(-1, self.head_dim), forward_batch)
++            else:
++                k = cp_gather_full_sequence_states(
++                    k.contiguous().view(-1, self.head_dim),
++                    forward_batch,
++                    torch.npu.current_stream(),
++                )
++                packed_loc = None
++        else:
++            packed_loc = None
+ 
+         indexer_cache_loc = forward_batch.out_cache_loc
+         parallel = get_parallel()
+@@ -509,7 +519,9 @@
+                 pool.index_k_scale_dtype,
+             )
+             pool.set_index_k_scale_buffer(layer_id, indexer_cache_loc, k_scale)
+-        pool.set_index_k_buffer(layer_id, indexer_cache_loc, k)
++        pool.set_index_k_buffer(
++            layer_id, indexer_cache_loc if packed_loc is None else packed_loc, k
++        )
+         if is_prefill:
+             if (
+                 self.dsa_enable_prefill_cp
+@@ -772,3 +784,27 @@
+ @lru_cache(maxsize=1)
+ def _pd_score_stream():
+     return torch.npu.Stream()
++
++
++def _pd_packed_slots(loc, width, size):
++    # Gather order is [front0, back0, front1, back1, ...]. Scatter each
++    # row directly to its own paged slot, even across non-contiguous pages.
++    first, last = loc.reshape(2, size, width).unbind(0)
++    return torch.stack((first, last.flip(0)), dim=1).reshape(-1)
++
++
++def pd_packed_cache(local, batch):
++    from sglang.srt.layers.cp.interleave import attn_cp_interleave_gather
++
++    meta = batch.attn_cp_metadata
++    width = meta._pair_width
++    size = get_parallel().attn_cp_size
++    loc = batch.out_cache_loc
++    if (size != 32 or local.shape[0] != 2 * width
++            or loc.numel() != size * 2 * width or meta.bs != 1):
++        raise RuntimeError("Mismatched direct scatter geometry")
++    entry = getattr(meta, "_pd_slots", None)
++    if entry is None or entry[0] is not loc or entry[1] != width:
++        entry = (loc, width, _pd_packed_slots(loc, width, size))
++        meta._pd_slots = entry
++    return attn_cp_interleave_gather(local.contiguous()), entry[2]
+diff --git a/python/sglang/srt/hardware_backend/npu/modules/deepseek_v2_attention_mla_npu.py b/python/sglang/srt/hardware_backend/npu/modules/deepseek_v2_attention_mla_npu.py
+--- a/python/sglang/srt/hardware_backend/npu/modules/deepseek_v2_attention_mla_npu.py
++++ b/python/sglang/srt/hardware_backend/npu/modules/deepseek_v2_attention_mla_npu.py
+@@ -409,6 +409,23 @@
+ 
+ 
+ _PD_P_PIPELINE = os.getenv("PD_P_PIPELINE", "0") == "1"
++_PD_DIRECT = os.getenv("PD_P_DIRECT", "0") == "1"
++
++
++def _pd_can_direct(m, batch, rows):
++    pool = get_token_to_kv_pool()
++    meta = batch.attn_cp_metadata
++    parallel = runtime_context.get_parallel()
++    return (
++        not parallel.dcp_enabled and parallel.attn_cp_size == 32
++        and not _is_npu_arch35 and not pool.dsa_kv_cache_store_fp8
++        and pool.dtype == torch.bfloat16 and m.kv_lora_rank == 512
++        and m.qk_rope_head_dim == 64 and m.indexer.index_topk == 2048
++        and meta.bs == 1 and meta._pair_width * 2 == rows
++        and batch.out_cache_loc.numel() == rows * parallel.attn_cp_size
++        and get_dsa_token_shard_plan(batch) is None
++        and not m.indexer.num_init_tokens and not m.indexer.num_local_tokens
++    )
+ 
+ 
+ def _pd_can_stage(m, batch, sliced):
+@@ -441,6 +458,9 @@
+ ):
+     dynamic_scale = None
+     staged = None
++    direct = False
++    delayed_query = None
++    delayed_proj = False
+     # Resolved here so the core can read the cached plan back.
+     get_dsa_token_shard_plan(forward_batch)
+     mla_preprocess_used = (
+@@ -492,9 +512,13 @@
+                 [m.kv_lora_rank, m.qk_rope_head_dim], dim=-1
+             )
+             k_nope = m.kv_a_layernorm(k_nope)
+-            # main stream waits for the completion of the event on the alt stream to ensure data dependency is complete
++            # Indexing depends on q_lora, not q_b_proj. The cache write
++            # and scoring may start before this query projection finishes.
+             if q_event is not None:
+-                torch.npu.current_stream().wait_event(q_event)
++                if _PD_DIRECT and _pd_can_stage(m, forward_batch, input_on_attn_tp_slices):
++                    delayed_query = q_event
++                else:
++                    torch.npu.current_stream().wait_event(q_event)
+         else:
+             if (
+                 fused_qkv_a_proj_out.shape[0] < 65535
+@@ -524,10 +548,18 @@
+                     [m.kv_lora_rank, m.qk_rope_head_dim], dim=-1
+                 )
+                 k_nope = m.kv_a_layernorm(k_nope)
+-            q = m.q_b_proj(q_lora)[0].view(-1, m.num_local_heads, m.qk_head_dim)
++            # Interleaved RoPE uses the regular projection. Issue it on
++            # the main stream after staging the independent indexer work.
++            delayed_proj = _PD_DIRECT and _pd_can_stage(
++                m, forward_batch, input_on_attn_tp_slices
++            )
++            if not delayed_proj:
++                q = m.q_b_proj(q_lora)[0].view(-1, m.num_local_heads, m.qk_head_dim)
+ 
+         if _pd_can_stage(m, forward_batch, input_on_attn_tp_slices):
+             meta = forward_batch.attn_cp_metadata
++            direct = _PD_DIRECT and _pd_can_direct(m, forward_batch, q_lora.shape[0])
++            meta._pd_direct_layer = m.layer_id if direct else None
+             meta._pd_stage_layer = m.layer_id
+             try:
+                 staged = m.indexer(
+@@ -536,6 +568,11 @@
+                 )
+             finally:
+                 meta._pd_stage_layer = None
++                meta._pd_direct_layer = None
++        if delayed_proj:
++            q = m.q_b_proj(q_lora)[0].view(-1, m.num_local_heads, m.qk_head_dim)
++        if delayed_query is not None:
++            torch.npu.current_stream().wait_event(delayed_query)
+ 
+         q_nope, q_pe = q.split([m.qk_nope_head_dim, m.qk_rope_head_dim], dim=-1)
+ 
+@@ -564,7 +601,24 @@
+                     )
+                 q_pe, k_pe = m.rotary_emb(positions, q_pe, k_pe)
+ 
+-        if dsa_use_prefill_cp(forward_batch):
++        if direct:
++            from sglang.srt.layers.attention.dsa.dsa_npu_indexer import pd_packed_cache
++
++            # Prewrite latent KV before waiting for the Lightning Indexer.
++            # Keep the ordinary sparse attention consumer, disabling only
++            # its redundant cache write. Forward returns the local K views.
++            packed, slots = pd_packed_cache(
++                torch.cat((k_nope.reshape(-1, 512), k_pe.reshape(-1, 64)), dim=-1),
++                forward_batch,
++            )
++            body, rope = packed.split((512, 64), dim=-1)
++            get_token_to_kv_pool().set_kv_buffer(
++                m.attn_mqa, slots, body.contiguous().view(-1, 1, 512),
++                rope.contiguous().view(-1, 1, 64),
++            )
++            if m.layer_id == 8 and runtime_context.get_parallel().attn_cp_rank == 0:
++                print(f"PD_DIRECT rows={slots.numel()} width={meta._pair_width}", flush=True)
++        elif dsa_use_prefill_cp(forward_batch):
+             # support allgather+rerrange
+             k_nope, k_pe = m.rebuild_cp_kv_cache(
+                 latent_cache, forward_batch, k_nope, k_pe
+@@ -619,7 +673,7 @@
+         forward_batch,
+         zero_allocator,
+         positions,
+-        mla_preprocess_used,
++        mla_preprocess_used or direct,
+     )
+ 
+ 
