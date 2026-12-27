@@ -51,3 +51,27 @@ are finite runs. Match lengths, C, N and seed before taking throughput
 ratios. Report request E2E and TTFT in seconds and TPOT in ms alongside
 output tokens per wall second. Synthetic repeated prompts can make
 speculative decoding easier. Score natural answers separately.
+
+## Checks and paired comparisons
+
+Use `python3 check.py /path/to/stock/sglang` for patch, syntax and guard
+checks. `python3 check_keys.py /path/to/stock/sglang` needs CPU PyTorch
+and checks key layout and reuse fallbacks. These checks do not simulate
+NPU concurrency or network transfers.
+
+For each profile keep a separate local directory with the executed
+`bench.sh`, result JSONL files and a phase log. To reproduce the quality
+timing in `run.log`, write a line `qa <unix seconds>`, then the elapsed
+seconds printed by qa.py on stderr, then `performance <unix seconds>`.
+Name the four quality files fresh.jsonl, answers.jsonl, prefix.jsonl
+and holdout.jsonl in test order.
+
+    python3 compare.py BASE_DIRECTORY TEST_DIRECTORY LOCAL_OUTPUT
+    python3 quality.py BASE_DIRECTORY TEST_DIRECTORY LOCAL_OUTPUT
+
+The performance script checks the exact length of every response,
+verification status, matched request plans and the mean latency identity.
+It pools token rates by wall time, averages per-request latencies and
+reports the worst individual batch P95. The three input seeds are not
+independent deployment restarts. The accuracy script pairs requests by
+hash. Some checks overlap, in particular the 128K and 24-question sets.
