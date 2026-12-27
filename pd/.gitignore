@@ -1,0 +1,6 @@
+/copy/
+__pycache__/
+*.log
+*.jsonl
+*.csv
+*.env

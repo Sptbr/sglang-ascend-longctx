@@ -1,0 +1,310 @@
+diff --git a/python/sglang/srt/disaggregation/ascend/conn.py b/python/sglang/srt/disaggregation/ascend/conn.py
+index cba0c36df0..c5dab44440 100644
+--- a/python/sglang/srt/disaggregation/ascend/conn.py
++++ b/python/sglang/srt/disaggregation/ascend/conn.py
+@@ -1,6 +1,7 @@
+ import concurrent.futures
+ import enum
+ import logging
++import os
+ from typing import List, Optional, Tuple
+ 
+ import numpy as np
+@@ -106,6 +107,51 @@ class AscendKVManager(MooncakeKVManager):
+         )
+         super().__init__(args, disaggregation_mode, server_args, is_mla_backend)
+ 
++    # Only for the tested topology. All CP replicas have materialized
++    # identical, globally ordered KV, index keys and auxiliary state.
++    _pd_peers = (0, 8, 16, 24) if os.getenv("PD_CP_PEERS") == "1" else ()
++
++    def _check_pd_peers(self):
++        p = get_parallel()
++        if (not self.is_mla_backend or self.is_hybrid_mla_backend
++                or self.enable_all_cp_ranks_for_transfer or self.pp_size != 1
++                or self.dcp_size != 1 or p.enable_cp_tp_group_sharing
++                or p.enable_dsa_cache_layer_split or p.enable_kv_cache_sharding):
++            raise ValueError("PD_CP_PEERS requires unsharded replicated MLA KV")
++
++    def register_to_bootstrap(self):
++        if self._pd_peers:
++            self._check_pd_peers()
++            if (self.attn_tp_size, self.attn_cp_size, self.attn_dp_size) != (1, 32, 1):
++                raise ValueError("PD_CP_PEERS expects P attention TP1 CP32 DP1")
++            self.is_dummy_cp_rank = self.attn_cp_rank not in self._pd_peers
++            if not self.is_dummy_cp_rank:
++                print(f"PD_PEER sender cp={self.attn_cp_rank}", flush=True)
++        return super().register_to_bootstrap()
++
++    def _resolve_rank_mapping(self, info):
++        super()._resolve_rank_mapping(info)
++        if self._pd_peers:
++            self._check_pd_peers()
++            if ((info.attn_tp_size, info.attn_cp_size, info.pp_size) != (1, 32, 1)
++                    or info.enable_kv_cache_sharding or info.enable_dsa_cache_layer_split
++                    or (self.attn_tp_size, self.attn_cp_size, self.attn_dp_size) != (4, 1, 8)
++                    or info.target_cp_ranks != [0] or info.required_dst_info_num != 4
++                    or info.required_prefill_response_num != 1):
++                raise ValueError("PD_CP_PEERS incompatible transfer topology")
++            # Each TP lane gets one complete copy, from one distinct CP sender.
++            # Each sender expects exactly one receiver per bootstrap room.
++            source = self._pd_peers[self.attn_tp_rank]
++            info.target_cp_ranks = [source]
++            info.required_dst_info_num = 1
++            print(f"PD_PEER dp={self.attn_dp_rank} tp={self.attn_tp_rank} cp={source}", flush=True)
++
++    def _should_skip_cp_replicated_state_transfer(self):
++        if self._pd_peers and self.attn_cp_rank in self._pd_peers:
++            # A non-zero sender is the only writer to its own destination.
++            return False
++        return super()._should_skip_cp_replicated_state_transfer()
++
+     def _uses_page_interleaved_dcp(self) -> bool:
+         return (
+             getattr(self.kv_args, "kv_buf_groups", 1) in (2, 3)
+diff --git a/python/sglang/srt/speculative/eagle_worker_v2.py b/python/sglang/srt/speculative/eagle_worker_v2.py
+index 73bf40d65a..13823f0bb7 100644
+--- a/python/sglang/srt/speculative/eagle_worker_v2.py
++++ b/python/sglang/srt/speculative/eagle_worker_v2.py
+@@ -1,4 +1,5 @@
+ import contextlib
++import os
+ import logging
+ import time
+ from typing import Callable, List, Optional
+@@ -173,6 +174,20 @@ def _qsa_index_share_requested(hf_config) -> bool:
+     )
+ 
+ 
++
++def _pd_short_draft(worker):
++    # Uniform across the whole EP group, even on ranks without a request.
++    # Never branch on per-replica match hits, host lengths or sampling state.
++    return (
++        _is_npu
++        and os.getenv("PD_SHORT_DRAFT", "0") == "1"
++        and worker.topk == 1
++        and worker.speculative_num_steps == 7
++        and worker.speculative_num_draft_tokens == 8
++        and not get_spec().speculative_use_rejection_sampling
++        and not worker.draft_runner.model_config.model_is_mrope
++    )
++
+ class EagleDraftWorker(EagleDraftWorkerBase):
+     # Always-present draft dispatch. init_attention_backends resolves it before
+     # graph capture; the class default keeps __new__-based test harnesses on stock.
+@@ -765,6 +780,12 @@ class EagleDraftWorker(EagleDraftWorkerBase):
+                     self.draft_forward(forward_batch)
+                 )
+ 
++        if _is_npu and not with_topology:
++            from sglang.srt.speculative.pd_suffix import refine
++            draft_tokens = refine(
++                batch, draft_input, draft_tokens, draft_probs,
++                self.topk, self.speculative_num_steps,
++            )
+         verify_input = build_eagle_verify_input(
+             batch,
+             draft_input,
+@@ -893,6 +914,13 @@ class EagleDraftWorker(EagleDraftWorkerBase):
+                     break
+ 
+                 forward_batch.input_ids = input_ids
++                if i >= 2 and _pd_short_draft(self):
++                    # Repeat the last proposal until suffix lookup can supply
++                    # the tail. These are candidates, never accepted directly.
++                    # The graph runner restores positions by subtracting 6.
++                    if i == 2:
++                        forward_batch.positions.add_(4)
++                    continue
+                 forward_batch.out_cache_loc = out_cache_loc[i]
+                 spec_info.hidden_states = hidden_states
+ 
+@@ -1034,7 +1062,8 @@ class EagleDraftWorker(EagleDraftWorkerBase):
+         # ModelRunner pads and unpads the empty batch on every call. Avoid the
+         # normal tree/cache-layout path: idle outputs are discarded when the
+         # verify input is built, but every rank must still enter each forward.
+-        for i in range(self.speculative_num_steps - 1):
++        rounds = 2 if _pd_short_draft(self) else self.speculative_num_steps - 1
++        for i in range(rounds):
+             forward_batch.input_ids = input_ids
+             forward_batch.out_cache_loc = out_cache_loc
+             spec_info.hidden_states = hidden_states
+@@ -1461,7 +1490,13 @@ class EAGLEWorkerV2(BaseSpecWorker):
+ 
+         # Adaptive speculative
+         self.adaptive_controller: Optional[AdaptiveController] = None
+-        if get_spec().speculative_adaptive and self._hosts_draft:
++        self.pd_policy = None
++        if _is_npu and os.getenv("PD_SYNC_TIERS") == "1" and self._hosts_draft:
++            from sglang.srt.speculative.pd_window import PDPolicy
++            assert self.speculative_num_steps == 7 and self.topk == 1
++            self.pd_policy = PDPolicy()
++            self.adaptive_controller = AdaptiveController(self, self.pd_policy)
++        elif get_spec().speculative_adaptive and self._hosts_draft:
+             self.adaptive_controller = AdaptiveController(
+                 self,
+                 AdaptiveSpeculativeParams(
+@@ -1587,6 +1622,8 @@ class EAGLEWorkerV2(BaseSpecWorker):
+                         batch, plan, on_publish, grammar_barrier, pp_proxy_tensors
+                     )
+         else:
++            if self.pd_policy is not None:
++                self.pd_policy.observe(batch)
+             self.activate_step_by_batch(batch.seq_lens.shape[0])
+ 
+             if batch.spec_info is None:
+diff --git a/python/sglang/srt/speculative/pd_suffix.py b/python/sglang/srt/speculative/pd_suffix.py
+new file mode 100644
+index 0000000000..59f2cbf17f
+--- /dev/null
++++ b/python/sglang/srt/speculative/pd_suffix.py
+@@ -0,0 +1,80 @@
++"""Bounded speculative proposals for low-concurrency disaggregated decode.
++
++No access to future output, other requests or prompt replays. The target
++verification kernel, KV commit, sequence lengths and MTP extend stay stock.
++"""
++import os
++import logging
++from array import array
++
++log = logging.getLogger(__name__)
++
++ENABLED = os.getenv("PD_SUFFIX_PROPOSALS", "0") == "1"
++
++
++def propose(ids, lag, width, *, context=256, min_match=6):
++    # Host-side output_ids can lag by a whole verify window in overlap mode.
++    # Include the current bonus token at index zero to check alignment on device.
++    if not 0 <= lag <= width + 1 or len(ids) < min_match + 1:
++        return None
++    history = ids[-context:]
++    n = len(history)
++    for length in (32, 24, 16, 12, 8, min_match):
++        if n <= length:
++            continue
++        key = history[-length:]
++        for i in range(n - length - 1, -1, -1):
++            if history[i:i+length] != key:
++                continue
++            period = n - length - i
++            # Only extrapolate a cycle when two full periods match.
++            if length < 2 * period and period < width + lag:
++                continue
++            return [history[n-period+(lag-1+j) % period] if lag or j
++                    else history[-1] for j in range(width+1)]
++    return None
++
++
++def candidate(req, lag, width):
++    """Search only the current request. Bound cost independently of context."""
++    ids = req.output_ids
++    if lag < 0 or lag > width + 1 or len(ids) < 6:
++        return None
++    tail = ids[-256:]
++    # This suffix lookup uses the prompt already present on the Decode node.
++    # The overlap window may still be on device. Skip over it, never sync it.
++    buf = array("I", req.origin_input_ids[-4096:] + tail).tobytes()
++    for size in (32, 16, 8):
++        if size > len(tail):
++            continue
++        end = len(buf) - 4*(lag+width)
++        pos = buf.rfind(buf[-4*size:], 0, end)
++        if pos >= 0 and pos % 4 == 0:
++            start = pos + (size+lag-1)*4
++            return list(array("I",buf[start:start+(width+1)*4]))
++    return propose(tail, lag, width)
++
++
++def refine(batch, draft_input, tokens, probs, topk, steps):
++    if (not ENABLED or topk != 1 or probs is not None or steps < 2
++            or batch.forward_mode.is_idle() or not batch.forward_mode.is_decode()
++            or len(batch.reqs) != 1 or tokens.shape != (1, steps)
++            or not batch.sampling_info.is_all_greedy
++            or batch.seq_lens_cpu is None or batch.seq_lens_cpu.device.type != 'cpu'):
++        return tokens
++    req = batch.reqs[0]
++    lag = int(batch.seq_lens_cpu[0]) + 1 - len(req.origin_input_ids) - len(req.output_ids)
++    guess = candidate(req, lag, steps)
++    req._pd_proposed = guess is not None
++    if guess is not None and not getattr(req, "_pd_suffix_seen", False):
++        log.info("PD suffix proposal available, width=%s lag=%s", steps, lag)
++        req._pd_suffix_seen = True
++    if guess is None:
++        return tokens
++    import torch
++    proposal = torch.tensor(guess, dtype=tokens.dtype, device='cpu').to(
++        tokens.device, non_blocking=True)
++    # No D2H fences. A stale match falls back to MTP. Never modify graph storage.
++    same = proposal[:1] == draft_input.bonus_tokens.view(-1)
++    return torch.where(same.view(1, 1), proposal[1:].view(1, steps), tokens)
++
+diff --git a/python/sglang/srt/speculative/pd_window.py b/python/sglang/srt/speculative/pd_window.py
+new file mode 100644
+index 0000000000..a7b1dbdd41
+--- /dev/null
++++ b/python/sglang/srt/speculative/pd_window.py
+@@ -0,0 +1,62 @@
++import logging
++import torch
++from sglang.srt.distributed.parallel_state import get_tp_group
++
++log = logging.getLogger(__name__)
++
++def decide(current, tokens, rounds, hits):
++    if rounds < 4:
++        return current
++    if current == 7 and tokens < 3.25 * rounds:
++        return 3
++    if current == 3 and tokens >= 3.3 * rounds and hits >= rounds * .375:
++        return 7
++    return current
++
++
++class PDPolicy:
++    candidate_steps = [3, 7]
++
++    def __init__(self):
++        self.current = 7
++        self.stats = [0, 0, 0]
++        self.tick = 0
++        self.tp = get_tp_group()
++        assert self.tp.world_size == 32
++
++    def set_cuda_graph_bs(self, bs):
++        pass
++
++    def cuda_graph_bs_for_step(self, step):
++        return None
++
++    def on_verify_complete(self, num_correct_drafts_per_req, batch_size):
++        return None
++
++    def get_steps_for_batch(self, batch_size):
++        return self.current
++
++    def observe(self, batch):
++        # Executed also by idle DP replicas. Only use already committed tokens.
++        if len(batch.reqs) == 1 and not batch.forward_mode.is_idle():
++            req = batch.reqs[0]
++            n = len(req.output_ids)
++            prev = getattr(req, "_pd_previous_length", None)
++            if prev is not None and 0 < n-prev <= 8:
++                self.stats[0] += n-prev
++                self.stats[1] += 1
++                self.stats[2] += int(getattr(req,"_pd_proposed",False))
++            req._pd_previous_length = n
++        self.tick += 1
++        if self.tick % 8:
++            return
++        scores = torch.tensor(self.stats, dtype=torch.int32, device="cpu")
++        torch.distributed.all_reduce(scores, group=self.tp.cpu_group)
++        # Each attention replica has four identical TP participants.
++        tokens, rounds, hits = [int(v)//4 for v in scores.tolist()]
++        nxt = decide(self.current, tokens, rounds, hits)
++        if self.tp.rank_in_group == 0:
++            log.info("PD_WINDOW tick=%d width=%d tokens=%d rounds=%d hits=%d next=%d",
++                     self.tick, self.current+1, tokens, rounds, hits, nxt+1)
++        self.current = nxt
++        self.stats = [0,0,0]
