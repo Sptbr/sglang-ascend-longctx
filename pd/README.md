@@ -33,6 +33,25 @@ gets one logical expert from each routing group. It is intended to reduce
 the concentration of selected experts, without changing the logical
 routes. It may increase communication fanout. Test it separately.
 
+### Reproducing the compact experiment
+
+For the baseline, export `PD_PROFILE=fv` on all four hosts. For a second
+run in fresh directories, use the following settings on all four hosts
+before invoking the workers and router. The experiment name **compact**
+refers to this combination of stage options.
+
+    export PD_PROFILE=stage
+    export PD_P_CHUNK=49152
+    export PD_P_MIDDLE_K=1024
+    export PD_P_SPREAD=0
+
+Only prefill uses the three `PD_P_*` options. Decode still uses the fr2
+implementation with the graph RoPE fix. The lower candidate cap and
+cross-layer reuse can change answers. Keep the baseline for rollback
+and check natural completions, including truncation, before adopting
+this setting. Fixed-length token throughput alone cannot establish
+the rate of correct answers.
+
 ## Running
 
 Copy this directory to a **fresh local directory outside a Git checkout**
