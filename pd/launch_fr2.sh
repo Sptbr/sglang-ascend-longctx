@@ -124,11 +124,12 @@ if [[ "$ROLE" == "prefill" ]]; then
 
 elif [[ "$ROLE" == "decode" ]]; then
   steps=7
+  export DEEPEP_HCCL_BUFFSIZE=400
   if [[ "${PD_D_WIDE:-0}" = 1 ]]; then
     [[ "${PD_PROFILE:-fr2}" = direct ]] || exit 2
     steps=15
+    export DEEPEP_HCCL_BUFFSIZE=512
   fi
-  export DEEPEP_HCCL_BUFFSIZE=400
   export PD_SUFFIX_PROPOSALS=1 PD_SHORT_DRAFT=1 PD_SYNC_TIERS=1
   export SGLANG_DEEPEP_NUM_MAX_DISPATCH_TOKENS_PER_RANK=$((DECODE_MAX_BS * (steps + 1)))
   export SGLANG_ENABLE_OVERLAP_PLAN_STREAM=1

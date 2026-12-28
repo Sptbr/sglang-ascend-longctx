@@ -118,6 +118,10 @@ aligned. Each sequence looks up its own history and validates its own
 bonus token before replacing proposals. Only target verification can
 commit them. Greedy, top-k 1 only. No extra index pruning is enabled.
 
+With 64 dispatch slots on A3 the FuseEP tiling diagnostic requested at
+least 449 MB of HCCL buffers. This experiment raises the decode buffer
+from 400 to 512 MB. The smaller window retains its prior setting.
+
 This is a hypothesis about repetitive workloads. Unpredictable text may
 make the larger window slower. Check quality separately, including on
 natural answers. Run `python3 check_wide.py /path/to/stock/sglang` with
