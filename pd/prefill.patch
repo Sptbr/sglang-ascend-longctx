@@ -1,0 +1,214 @@
+diff --git a/python/sglang/srt/disaggregation/ascend/conn.py b/python/sglang/srt/disaggregation/ascend/conn.py
+index cba0c36df0..c5dab44440 100644
+--- a/python/sglang/srt/disaggregation/ascend/conn.py
++++ b/python/sglang/srt/disaggregation/ascend/conn.py
+@@ -1,6 +1,7 @@
+ import concurrent.futures
+ import enum
+ import logging
++import os
+ from typing import List, Optional, Tuple
+ 
+ import numpy as np
+@@ -106,6 +107,51 @@ class AscendKVManager(MooncakeKVManager):
+         )
+         super().__init__(args, disaggregation_mode, server_args, is_mla_backend)
+ 
++    # Only for the tested topology. All CP replicas have materialized
++    # identical, globally ordered KV, index keys and auxiliary state.
++    _pd_peers = (0, 8, 16, 24) if os.getenv("PD_CP_PEERS") == "1" else ()
++
++    def _check_pd_peers(self):
++        p = get_parallel()
++        if (not self.is_mla_backend or self.is_hybrid_mla_backend
++                or self.enable_all_cp_ranks_for_transfer or self.pp_size != 1
++                or self.dcp_size != 1 or p.enable_cp_tp_group_sharing
++                or p.enable_dsa_cache_layer_split or p.enable_kv_cache_sharding):
++            raise ValueError("PD_CP_PEERS requires unsharded replicated MLA KV")
++
++    def register_to_bootstrap(self):
++        if self._pd_peers:
++            self._check_pd_peers()
++            if (self.attn_tp_size, self.attn_cp_size, self.attn_dp_size) != (1, 32, 1):
++                raise ValueError("PD_CP_PEERS expects P attention TP1 CP32 DP1")
++            self.is_dummy_cp_rank = self.attn_cp_rank not in self._pd_peers
++            if not self.is_dummy_cp_rank:
++                print(f"PD_PEER sender cp={self.attn_cp_rank}", flush=True)
++        return super().register_to_bootstrap()
++
++    def _resolve_rank_mapping(self, info):
++        super()._resolve_rank_mapping(info)
++        if self._pd_peers:
++            self._check_pd_peers()
++            if ((info.attn_tp_size, info.attn_cp_size, info.pp_size) != (1, 32, 1)
++                    or info.enable_kv_cache_sharding or info.enable_dsa_cache_layer_split
++                    or (self.attn_tp_size, self.attn_cp_size, self.attn_dp_size) != (4, 1, 8)
++                    or info.target_cp_ranks != [0] or info.required_dst_info_num != 4
++                    or info.required_prefill_response_num != 1):
++                raise ValueError("PD_CP_PEERS incompatible transfer topology")
++            # Each TP lane gets one complete copy, from one distinct CP sender.
++            # Each sender expects exactly one receiver per bootstrap room.
++            source = self._pd_peers[self.attn_tp_rank]
++            info.target_cp_ranks = [source]
++            info.required_dst_info_num = 1
++            print(f"PD_PEER dp={self.attn_dp_rank} tp={self.attn_tp_rank} cp={source}", flush=True)
++
++    def _should_skip_cp_replicated_state_transfer(self):
++        if self._pd_peers and self.attn_cp_rank in self._pd_peers:
++            # A non-zero sender is the only writer to its own destination.
++            return False
++        return super()._should_skip_cp_replicated_state_transfer()
++
+     def _uses_page_interleaved_dcp(self) -> bool:
+         return (
+             getattr(self.kv_args, "kv_buf_groups", 1) in (2, 3)
+diff --git a/python/sglang/srt/hardware_backend/npu/attention/ascend_backend.py b/python/sglang/srt/hardware_backend/npu/attention/ascend_backend.py
+index f39ec27e35..192d31333d 100644
+--- a/python/sglang/srt/hardware_backend/npu/attention/ascend_backend.py
++++ b/python/sglang/srt/hardware_backend/npu/attention/ascend_backend.py
+@@ -1875,6 +1875,20 @@ class AscendAttnBackend(AttentionBackend):
+             torch.ones_like(local_positions, dtype=torch.int32),
+         ).clamp(min=1)
+ 
++        # TND sparse_mode=3 is bottom-right causal inside each contiguous
++        # segment. Use global KV ends including the previously cached prefix.
++        width = getattr(forward_batch.attn_cp_metadata, "_pair_width", None)
++        if width is not None:
++            if not (len(extend_lens) == 1 and local_t == 2 * width
++                    and real_num_tokens == local_t * strategy.cp_size and pad_rows == 0):
++                raise RuntimeError("Unexpected paired prefill geometry")
++            ends = slice(width - 1, None, width)
++            fm.actual_seq_lengths_q = fm.actual_seq_lengths_q[ends].contiguous()
++            fm.actual_seq_lengths_kv = fm.actual_seq_lengths_kv[ends].contiguous()
++            fm.block_tables = fm.block_tables[ends].contiguous()
++            if strategy.cp_rank == 0:
++                print(f"PD_CP_PAIR tokens={real_num_tokens} width={width}", flush=True)
++
+         forward_batch.dsa_cp_local_positions = local_positions
+         # Keep forward_batch.positions aligned with the rank-local shard so any
+         # downstream reader sees the local rows (parity with the model hook).
+diff --git a/python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py b/python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py
+index 6bf138d625..e32c5e430a 100644
+--- a/python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py
++++ b/python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py
+@@ -550,6 +550,22 @@ class DSANPUIndexerMixin:
+                 raise RuntimeError(
+                     "DSANPUIndexerMixin.do_npu_cp_balance_indexer is not implemented for quantized indexer cache"
+                 )
++
++            # Runs only for BF16 CP prefill after this layer's index K was
++            # written. Never omit KV needed by the exact D-side indexer.
++            meta = forward_batch.attn_cp_metadata
++            reuse = (
++                _PD_REUSE and getattr(meta, "_pair_width", None) is not None
++                and 8 <= layer_id < 53 and self.index_topk == 2048
++            )
++            cached = getattr(meta, "_pd_even_indices", None)
++            if reuse and layer_id % 2 == 1 and cached is not None:
++                last, loc, indices = cached
++                meta._pd_even_indices = None
++                if last + 1 == layer_id and loc is indexer_cache_loc and indices.shape[0] == bs:
++                    if layer_id == 9 and parallel.attn_cp_rank == 0:
++                        print(f"PD_P_REUSE after K write, rows={bs}", flush=True)
++                    return indices
+             topk_indices = self.do_npu_cp_balance_indexer(
+                 q.view(-1, self.n_heads, self.head_dim),
+                 past_key_states,
+@@ -558,6 +574,8 @@ class DSANPUIndexerMixin:
+                 actual_seq_lengths_kv,
+                 block_table,
+             )
++            if reuse and layer_id % 2 == 0 and layer_id < 52:
++                meta._pd_even_indices = (layer_id, indexer_cache_loc, topk_indices)
+             return topk_indices
+         else:
+             if is_prefill and uses_prefill_cp:
+@@ -683,3 +701,7 @@ def scattered_to_tp_attn_full(
+     )
+     attn_tp_all_gather_into_tensor(hidden_states, local_hidden_states.contiguous())
+     return hidden_states
++
++
++import os as _pd_os
++_PD_REUSE = _pd_os.getenv("PD_P_REUSE", "0") == "1"
+diff --git a/python/sglang/srt/layers/cp/interleave.py b/python/sglang/srt/layers/cp/interleave.py
+index 878f2f0243..128576b54f 100644
+--- a/python/sglang/srt/layers/cp/interleave.py
++++ b/python/sglang/srt/layers/cp/interleave.py
+@@ -28,6 +28,7 @@ After all-gather, tokens are restored to the original order:
+ 
+ from __future__ import annotations
+ 
++import os
+ from dataclasses import dataclass
+ from typing import Any, List, Optional
+ 
+@@ -160,6 +161,31 @@ def cp_sequence_to_interleave_order(hidden_states, forward_batch, gathered_rows)
+     )
+ 
+ 
++_PAIR_BLOCKS = os.getenv("PD_CP_PAIR_BLOCKS", "0") == "1"
++
++
++def _paired_index(meta, size, rank, device):
++    """Single, unpadded A3 prefill. One early and one late block per rank."""
++    if not _PAIR_BLOCKS or device.type != "npu" or meta.bs != 1:
++        return None
++    n = int(meta.total_seq_lens)
++    if n < size * 256 or n % (2 * size) or max(meta.per_rank_actual_token) != n // size:
++        return None
++    if hasattr(meta, "_pair_index"):
++        return meta._pair_index
++    if meta.gather_index is not None or meta.graph_num_tokens is not None:
++        return None
++    width = n // (2 * size)
++    ids = torch.arange(n, device=device, dtype=torch.long)
++    tiles = ids.view(2 * size, width)
++    meta._pair_index = torch.cat([tiles[rank], tiles[2 * size - 1 - rank]])
++    # All-gather writes [front0, back0, front1, back1, ...].
++    packed = ids.view(size, 2, width)
++    meta.gather_index = torch.cat([packed[:, 0], packed[:, 1].flip(0)]).reshape(-1)
++    meta._pair_width = width
++    return meta._pair_index
++
++
+ class InterleaveCPStrategy(ContextParallelStrategy):
+     name = "interleave"
+     kind = ContextParallelStrategyKind.INTERLEAVE
+@@ -216,14 +242,21 @@ class InterleaveCPStrategy(ContextParallelStrategy):
+ 
+     def shard_hidden_states(self, x: Any, forward_batch) -> Any:
+         metadata = forward_batch.attn_cp_metadata
+-        local_x = self._interleave_shard(x[: metadata.total_seq_lens])
++        local_x = self._shard_pd(x, metadata)
+         return pad_local_rows(local_x, metadata, dim=0)
+ 
+     def shard_position_ids(self, positions: Any, forward_batch) -> Any:
+         metadata = forward_batch.attn_cp_metadata
+-        local_positions = self._interleave_shard(positions[: metadata.total_seq_lens])
++        local_positions = self._shard_pd(positions, metadata)
+         return pad_local_rows(local_positions, metadata, dim=0)
+ 
++    def _shard_pd(self, x, meta):
++        if _PAIR_BLOCKS and isinstance(x, torch.Tensor):
++            idx = _paired_index(meta, self.cp_size, self.cp_rank, x.device)
++            if idx is not None:
++                return x.index_select(0, idx)
++        return self._interleave_shard(x[: meta.total_seq_lens])
++
+     def _interleave_shard(self, input_: Any) -> Any:
+         cp_size = self.cp_size
+         cp_rank = self.cp_rank
+@@ -245,6 +278,12 @@ class InterleaveCPStrategy(ContextParallelStrategy):
+         device = getattr(getattr(forward_batch, "input_ids", None), "device", None)
+         if device is None:
+             device = torch.device("cpu")
++        if _PAIR_BLOCKS:
++            idx = _paired_index(
++                forward_batch.attn_cp_metadata, self.cp_size, self.cp_rank, device
++            )
++            if idx is not None:
++                return idx
+         return torch.arange(
+             self.cp_rank, int(num_tokens), self.cp_size, device=device, dtype=torch.long
+         )

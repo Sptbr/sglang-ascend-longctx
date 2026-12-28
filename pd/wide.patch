@@ -1,0 +1,127 @@
+diff --git a/python/sglang/srt/speculative/eagle_worker_v2.py b/python/sglang/srt/speculative/eagle_worker_v2.py
+--- a/python/sglang/srt/speculative/eagle_worker_v2.py
++++ b/python/sglang/srt/speculative/eagle_worker_v2.py
+@@ -182,8 +182,8 @@
+         _is_npu
+         and os.getenv("PD_SHORT_DRAFT", "0") == "1"
+         and worker.topk == 1
+-        and worker.speculative_num_steps == 7
+-        and worker.speculative_num_draft_tokens == 8
++        and worker.speculative_num_steps == 15
++        and worker.speculative_num_draft_tokens == 16
+         and not get_spec().speculative_use_rejection_sampling
+         and not worker.draft_runner.model_config.model_is_mrope
+     )
+@@ -917,9 +917,9 @@
+                 if i >= 2 and _pd_short_draft(self):
+                     # Repeat the last proposal until suffix lookup can supply
+                     # the tail. These are candidates, never accepted directly.
+-                    # The graph runner restores positions by subtracting 6.
++                    # The graph runner restores positions by subtracting 14.
+                     if i == 2:
+-                        forward_batch.positions.add_(4)
++                        forward_batch.positions.add_(12)
+                     continue
+                 forward_batch.out_cache_loc = out_cache_loc[i]
+                 spec_info.hidden_states = hidden_states
+@@ -1493,7 +1493,7 @@
+         self.pd_policy = None
+         if _is_npu and os.getenv("PD_SYNC_TIERS") == "1" and self._hosts_draft:
+             from sglang.srt.speculative.pd_window import PDPolicy
+-            assert self.speculative_num_steps == 7 and self.topk == 1
++            assert self.speculative_num_steps == 15 and self.topk == 1
+             self.pd_policy = PDPolicy()
+             self.adaptive_controller = AdaptiveController(self, self.pd_policy)
+         elif get_spec().speculative_adaptive and self._hosts_draft:
+diff --git a/python/sglang/srt/speculative/pd_suffix.py b/python/sglang/srt/speculative/pd_suffix.py
+--- a/python/sglang/srt/speculative/pd_suffix.py
++++ b/python/sglang/srt/speculative/pd_suffix.py
+@@ -58,22 +58,31 @@
+ def refine(batch, draft_input, tokens, probs, topk, steps):
+     if (not ENABLED or topk != 1 or probs is not None or steps < 2
+             or batch.forward_mode.is_idle() or not batch.forward_mode.is_decode()
+-            or len(batch.reqs) != 1 or tokens.shape != (1, steps)
++            or not batch.reqs or tokens.shape != (len(batch.reqs), steps)
+             or not batch.sampling_info.is_all_greedy
+             or batch.seq_lens_cpu is None or batch.seq_lens_cpu.device.type != 'cpu'):
+         return tokens
+-    req = batch.reqs[0]
+-    lag = int(batch.seq_lens_cpu[0]) + 1 - len(req.origin_input_ids) - len(req.output_ids)
+-    guess = candidate(req, lag, steps)
+-    req._pd_proposed = guess is not None
+-    if guess is not None and not getattr(req, "_pd_suffix_seen", False):
+-        log.info("PD suffix proposal available, width=%s lag=%s", steps, lag)
+-        req._pd_suffix_seen = True
+-    if guess is None:
++    if batch.seq_lens_cpu.numel() < len(batch.reqs):
++        return tokens
++    # An independent guess per request, including a sentinel for misses.
++    # Compare every anchor against its own device-side bonus token.
++    guesses = []
++    any_match = False
++    for i, req in enumerate(batch.reqs):
++        lag = int(batch.seq_lens_cpu[i]) + 1 - len(req.origin_input_ids) - len(req.output_ids)
++        guess = candidate(req, lag, steps)
++        req._pd_proposed = guess is not None
++        if guess is not None:
++            any_match = True
++            if not getattr(req, "_pd_suffix_seen", False):
++                log.info("PD suffix proposal available, width=%s lag=%s", steps, lag)
++                req._pd_suffix_seen = True
++        guesses.append(guess if guess is not None else [-1] * (steps + 1))
++    if not any_match or draft_input.bonus_tokens.numel() != len(guesses):
+         return tokens
+     import torch
+-    proposal = torch.tensor(guess, dtype=tokens.dtype, device='cpu').to(
++    proposal = torch.tensor(guesses, dtype=tokens.dtype, device="cpu").to(
+         tokens.device, non_blocking=True)
+-    # No D2H fences. A stale match falls back to MTP. Never modify graph storage.
+-    same = proposal[:1] == draft_input.bonus_tokens.view(-1)
+-    return torch.where(same.view(1, 1), proposal[1:].view(1, steps), tokens)
++    anchors = proposal[:, 0]
++    valid = (anchors >= 0) & (anchors == draft_input.bonus_tokens.view(-1))
++    return torch.where(valid.view(-1, 1), proposal[:, 1:], tokens)
+diff --git a/python/sglang/srt/speculative/pd_window.py b/python/sglang/srt/speculative/pd_window.py
+--- a/python/sglang/srt/speculative/pd_window.py
++++ b/python/sglang/srt/speculative/pd_window.py
+@@ -7,18 +7,18 @@
+ def decide(current, tokens, rounds, hits):
+     if rounds < 4:
+         return current
+-    if current == 7 and tokens < 3.25 * rounds:
++    if current == 15 and tokens < 4.0 * rounds:
+         return 3
+     if current == 3 and tokens >= 3.3 * rounds and hits >= rounds * .375:
+-        return 7
++        return 15
+     return current
+ 
+ 
+ class PDPolicy:
+-    candidate_steps = [3, 7]
++    candidate_steps = [3, 15]
+ 
+     def __init__(self):
+-        self.current = 7
++        self.current = 15
+         self.stats = [0, 0, 0]
+         self.tick = 0
+         self.tp = get_tp_group()
+@@ -38,11 +38,14 @@
+ 
+     def observe(self, batch):
+         # Executed also by idle DP replicas. Only use already committed tokens.
+-        if len(batch.reqs) == 1 and not batch.forward_mode.is_idle():
+-            req = batch.reqs[0]
++        if batch.forward_mode.is_idle():
++            requests = ()
++        else:
++            requests = batch.reqs
++        for req in requests:
+             n = len(req.output_ids)
+             prev = getattr(req, "_pd_previous_length", None)
+-            if prev is not None and 0 < n-prev <= 8:
++            if prev is not None and 0 < n-prev <= 16:
+                 self.stats[0] += n-prev
+                 self.stats[1] += 1
+                 self.stats[2] += int(getattr(req,"_pd_proposed",False))

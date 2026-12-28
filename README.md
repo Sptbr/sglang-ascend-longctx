@@ -5,7 +5,11 @@
 
 ---
 
-## 一、核心成果总览
+## 四机 P/D 分离实验
+
+DeepSeek-V3.2 W8A8 满 61 层的四机实验使用两台 Prefill 和两台 Decode。请从干净的 SGLang v1.0.0 开始，按 [P/D 部署与复现指南](pd/README.md) 单独应用补丁，避免叠加下方单机方案。可在[实验归档](https://github.com/Sptbr/sglang-ascend-longctx/tree/archive/pd-experiments-20261228)查阅分负载吞吐、E2E、TTFT、TPOT 和逐题精度对照。
+
+## 一、单机核心成果总览
 
 在 **单机 16 卡华为昇腾 910 A3（16 × 64 GiB = 1,024 GiB HBM）** 上针对超长上下文（**48k / 64k / 128k**）推理实现了 **7 项正交协同的系统优化**（5 项 100% 数学无损 + 2 项带严格保护的轻量近似）：
 
@@ -27,6 +31,7 @@
 ```text
 sglang-ascend-longctx/
 ├── README.md                                  # 完整安装、环境变量开关、部署预设与实测文档
+├── pd/                                       # 四机 P/D 独立补丁、启动脚本、性能与精度复现工具
 ├── patches/
 │   └── sglang_v1.0.0_ascend_longctx.patch     # 针对官方 SGLang v1.0.0 的干净标准 unified diff（8 文件, +501/-11 行）
 ├── sglang_overlay/                            # 全部 8 个修改后完整 Python 源码（按 SGLang 原目录存放，便于直接审阅）
