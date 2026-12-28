@@ -1,0 +1,13 @@
+id,n,position,old_ok,new_ok
+0,49152,3926,True,True
+1,49152,20614,True,True
+2,49152,35339,True,True
+3,49152,46628,True,True
+4,65536,5237,True,True
+5,65536,27496,True,True
+6,65536,47136,True,True
+7,65536,62193,True,True
+8,131072,10480,False,False
+9,131072,55021,False,False
+10,131072,94322,False,False
+11,131072,124452,False,False

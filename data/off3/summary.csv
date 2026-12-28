@@ -1,0 +1,4 @@
+random_input_len,random_output_len,max_concurrency,completed,total_input_tokens,total_output_tokens,mean_ttft_ms,mean_tpot_ms,mean_e2e_latency_ms,output_throughput,median_ttft_ms,median_tpot_ms,median_e2e_latency_ms
+49152,512,1,3,147456,1536,10907.8017,18.0333,20122.8152,25.4022,11505.6334,17.8419,20640.4102
+65536,512,1,3,196608,1536,12830.1088,23.6733,24927.1681,20.512,12743.7794,24.0607,25038.7958
+131072,512,1,3,393216,1536,11625.5742,26.7385,25288.9498,20.2176,11511.8439,27.6751,25653.8055

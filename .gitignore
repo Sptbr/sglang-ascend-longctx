@@ -1,0 +1,6 @@
+*.key
+__pycache__/
+*.pyc
+.pd-venv/
+pd-recovered/
+~$*

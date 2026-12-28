@@ -1,0 +1,18 @@
+{
+  "all.patch": {
+    "recorded": "a48506155cf3cded045e85373b4eed4de4401b9d706b9ad3ef64d7c4620f833f",
+    "stored": "a48506155cf3cded045e85373b4eed4de4401b9d706b9ad3ef64d7c4620f833f"
+  },
+  "decode.patch": {
+    "recorded": "3feac10ae758f16b93bd7fbcf43a6d6fe00b7185f927a78360c1d0ffe4b374bf",
+    "stored": "3feac10ae758f16b93bd7fbcf43a6d6fe00b7185f927a78360c1d0ffe4b374bf"
+  },
+  "rope.patch": {
+    "recorded": "a4a5df25859b850e0c3be9e86da901331604a461425a60a4bb6db66a301a9fa5",
+    "stored": "a4a5df25859b850e0c3be9e86da901331604a461425a60a4bb6db66a301a9fa5"
+  },
+  "launch.sh": {
+    "recorded": "7f057ed0c808e4d5c10a4daec82f6f50c82b471cf750a8c7deb48e3173a7b7c8",
+    "stored": "613c93a381f04640a0430f4cd248eeb08b636b65fd383d42755ff1faad3900a5"
+  }
+}

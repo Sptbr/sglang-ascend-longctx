@@ -1,0 +1,7 @@
+service,input,max_client_success,max_client_pass,max_observed_running,best_slo_cap,best_slo_out_tok_s
+on,49152,32,32,9,32,272.258647
+mix,49152,32,32,7,32,248.490241
+on,65536,32,32,8,32,192.871292
+mix,65536,32,32,7,32,205.433543
+on,131072,13,2,4,2,39.769437
+mix,131072,13,13,3,6,74.874235

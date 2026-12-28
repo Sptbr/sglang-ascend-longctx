@@ -1,0 +1,1085 @@
+uid,order,task,kind,n,digest,base_correct,base_limited,base_parsed,base_tokens,base_reason,base_loop,opt_correct,opt_limited,opt_parsed,opt_tokens,opt_reason,opt_loop,same_text,change
+gsm-1053,0,gsm,math,49152,7e550d074d83d40dc6377f067b46235224622edcd85f18fe9245df5d82cde821,True,False,True,144,stop,False,True,False,True,139,stop,False,False,0
+gsm-675,1,gsm,math,49152,11827abe4f1fb9c9cbe90a14ddd36df58d33075f3ae348c2057aeb6b72808c22,False,True,False,512,length,False,False,True,False,512,length,False,False,0
+lb-66fbe00fbb02136c067c84c8,2,lb,Multi-Document QA,55168,5569b4cd12018e938160c34c25d54efff49f09731fb1619af30938d72612fd81,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-292,3,gsm,math,131072,13285d009c2e61bd9898d7da90388fc66924970584d639db7f142da3df23d589,True,False,True,179,stop,False,True,False,True,179,stop,False,True,0
+gsm-345,4,gsm,math,16384,31a4db47ef00e956f165380479d64fc56bc1c703ea95f6ffec93b0ff6ecdf880,True,False,True,107,stop,False,True,False,True,63,stop,False,False,0
+records-209,5,records,balance,49152,3ec672a0f84105138279d26c99618635f11f07736b5d0af0e8c0fb62d946954e,True,False,True,277,stop,False,True,False,True,157,stop,False,False,0
+lb-66f0ed5a821e116aacb265ab,6,lb,Multi-Document QA,25536,56d1616a6e36786439834a8d82b94baa2097579fc2466df0c5e74dd4d7669e67,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-376,7,records,link,65536,48e47237ae1eaf8f1109aa15c8d9d2910ffe4fd0bbdc49efa48777240bfe2c73,False,True,False,512,length,False,False,True,False,512,length,False,False,0
+records-191,8,records,boxes,131072,b663d059474aedf9c93282c3b0adf8e43d46d510e9f03db3b1e50f7eba30ee67,True,False,True,86,stop,False,False,False,True,200,stop,False,False,-1
+lb-671b99e5bb02136c067d583d,9,lb,Long-dialogue History Understanding,119040,d9d9cfe076e28a4a24f9dfd1cb6d73578a5e1e20d8da67822f0810d1f6a64db8,True,False,True,7,stop,False,True,False,True,7,stop,False,True,0
+gsm-682,10,gsm,math,49152,c1080b7b9923a1b1ac8e5d3aec5d4048313d99778a091859a6d6115d51d13ff5,True,False,True,140,stop,False,True,False,True,138,stop,False,False,0
+lb-671b3fa1bb02136c067d5353,11,lb,Long-dialogue History Understanding,30528,ff54a9da249b8cef13802e3b8590999a9f5693c56d273f67e84542cec354b2af,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66f016e6821e116aacb25497,12,lb,Multi-Document QA,110336,814ead351a022813f42bad7cec8b97505ec65e2a8fb7b6476c846e75ee02d454,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-118,13,records,chain,49152,c5b51577e4799bdb82d3886443bc74916d8de54cf096b907c0314c41e939d4dd,True,False,True,331,stop,False,True,False,True,230,stop,False,False,0
+gsm-769,14,gsm,math,32768,08ade2045c771077b0fb4e53e4b3d14281c09b3afad31b296d06fa09ca59c776,True,False,True,181,stop,False,True,False,True,154,stop,False,False,0
+gsm-1077,15,gsm,math,16384,6cec2de723f154ee58ac41baad2aaea1178cdb9a35cd05306eb9a50a09860c0f,True,False,True,343,stop,False,True,False,True,251,stop,False,False,0
+gsm-705,16,gsm,math,49152,f3230a2b9e274496b67b610fecd2745d3b33c64648f98b05501147fd9aae7d6f,True,False,True,136,stop,False,True,False,True,136,stop,False,True,0
+lb-66fea153bb02136c067ca3e7,17,lb,Single-Document QA,43520,6e75a03d63ecd56ba9692937a30673739066223d9864e4b4c23730f43ce84309,False,False,True,3,stop,False,False,False,True,3,stop,False,True,0
+records-104,18,records,link,16384,e9fcef4dd5027b32ae8dccb0f7020219c45c973dab4f913c03dc46f71ca75d5b,True,False,True,318,stop,False,True,False,True,251,stop,False,False,0
+lb-6704a442bb02136c067cdd91,19,lb,Single-Document QA,16320,116ece9d076f908b91125653aec5f54473acf8ab222884eacc8aa5e11d44d6b5,True,False,True,3,stop,False,True,False,True,3,stop,False,True,0
+lb-671b1480bb02136c067d4f14,20,lb,Long-dialogue History Understanding,25984,3c50df3317e38278ddb017ae38d9cf66a24ca18255b290f09dbebeba2495dfa0,True,False,True,7,stop,False,True,False,True,7,stop,False,True,0
+records-37,21,records,balance,16384,7f65148aab61e458f7353a26da591a93221c0211653a353911401beac72789d8,True,False,True,117,stop,False,True,False,True,145,stop,False,False,0
+lb-66fd4f54bb02136c067c9987,22,lb,Multi-Document QA,75776,bfc333f9526077a65118c9f28e38c64fa3565f191eb333b7a7e9f29680f57d38,False,False,True,3,stop,False,False,True,True,8,length,False,False,0
+records-190,23,records,chain,131072,fd341bcd3803542a4d3fc585339fcbea16dbb19419adf8f3a060a5b63d2d0df7,True,False,True,221,stop,False,True,False,True,365,stop,False,False,0
+records-251,24,records,boxes,65536,d2ff953802b1da39a3b6ed55086fc9707a5fb43964d756ed3646bf7acafa4d7d,True,False,True,226,stop,False,True,False,True,163,stop,False,False,0
+records-49,25,records,balance,49152,d2a5f973f6354c2e983464e8cec2acadef66e172ff2983c45f5efbd623089187,True,False,True,211,stop,False,True,False,True,158,stop,False,False,0
+lb-66f3abe6821e116aacb2e1d2,26,lb,Multi-Document QA,11072,991ef2f6a8073325aae0f290101d583376fe8949b312c1b09a22449fecf59002,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-319,27,gsm,math,65536,681d0e9c7fa662ad3fb5a9f84c199a28edb1e3972a5740b1a3d67fe34d836711,True,False,True,127,stop,False,True,False,True,127,stop,False,True,0
+lb-66f36490821e116aacb2cc22,28,lb,Single-Document QA,35328,6d1983ea8fbf1050a74c3586980da9dcafa96b56890306f9b85534e6fcfb9198,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66ec3352821e116aacb1c085,29,lb,Single-Document QA,79232,b0c70c65b8205ae65b69bc8ad487793f12969c641d97a6cde4982e7072e8a7ce,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-77,30,records,balance,32768,2cc5e114227c18dca580b67ecd44ea91fd25dca8c3fce7e7b469b007b9a756bb,True,False,True,167,stop,False,True,False,True,257,stop,False,False,0
+lb-672468b1bb02136c067d74bd,31,lb,Single-Document QA,111296,5949dc4468c604a4da105efd60f1da21446671addab989f10b1886e4cb9e2e8e,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66f379e8821e116aacb2d161,32,lb,Multi-Document QA,70656,886d65917a38240146609bb20ed10c2dc342285c21f2eea8066a7a86583a2041,True,True,True,8,length,False,True,True,True,8,length,False,False,0
+records-163,33,records,boxes,16384,0a2e8b9233796231ddd9a2dbed58def7c6dc130645b9ec13c8f4416edbbb6314,False,False,True,131,stop,False,False,False,True,154,stop,False,False,0
+records-297,34,records,balance,16384,5083ecb508e50969ca9d5cadcae5d7ffafb0d25a0bd2c13a8c9a0da8edb764d3,False,False,True,145,stop,False,False,False,True,149,stop,False,False,0
+lb-66ec1db2821e116aacb1ad69,35,lb,Single-Document QA,24832,1aa99bbf836467ac83c60649bcf8b30c39157f10019d50ae16d3ff75f35e782e,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-218,36,gsm,math,65536,c3b346f3f05d790df817dd986602e9a3e2f8127e489e3e1437ab9e69218715c4,True,False,True,227,stop,False,True,False,True,242,stop,False,False,0
+lb-66f14c70821e116aacb271ee,37,lb,Multi-Document QA,23168,06861c2425801cbd73a049764c4ddf1c0fa3da699494fa2fa250d0817c5748d1,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66ebca1e5a08c7b9b35df5e8,38,lb,Single-Document QA,17536,87e43ac0a18f0cd49e0e81e66be52993f79cf430f192e9b387859e929a3969df,False,False,True,3,stop,False,False,False,True,3,stop,False,True,0
+lb-66ec1aef821e116aacb1aa1a,39,lb,Multi-Document QA,59520,f3e5ca33c45b3189d6c65e37af7d32f7ff080c590413bc5b25430208374d483b,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-284,40,records,link,131072,5702c3df7ddfb4f60baa867b81f00032994376288658ea190941c832ff72c9c0,True,False,True,304,stop,False,True,False,True,290,stop,False,False,0
+records-325,41,records,balance,16384,10ae4b579b2a881ab05240f13da7cf497b17848f40b1a013c423ddffea2fbfc8,True,False,True,149,stop,False,True,False,True,298,stop,False,False,0
+gsm-1176,42,gsm,math,16384,eb02755793f35af4051578bab12ebcc97b8bebcf739a96e8290136fcab011dbd,False,False,True,392,stop,False,False,True,False,512,length,False,False,0
+gsm-539,43,gsm,math,16384,faf535ece05ab90d27cf4f06140989b93c24c08fcac5b299db068194b386a7a6,True,False,True,164,stop,False,True,False,True,159,stop,False,False,0
+lb-66f2a98a821e116aacb2a8bf,44,lb,Multi-Document QA,49344,ad76e2eb846ff63b00966ef139c617710a61b77cdc9ac003e53283818e730969,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66faac15bb02136c067c73f3,45,lb,Multi-Document QA,39616,350f753925d20dd1fab2aea82e7eb434b2bd4af4d1d122f3aeaeec9f8f3a075c,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-307,46,gsm,math,16384,94ee9c33bfa327bed1aa2c9c7191d1d3adaa476b810cd1bb25b4ed2714fb25bc,True,False,True,156,stop,False,True,False,True,232,stop,False,False,0
+lb-66ebd49a5a08c7b9b35e0550,47,lb,Single-Document QA,16320,463b249ae280abf77904591c633ced7c94aa4b715eb174aad414666f45cdd7e6,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-96,48,records,link,16384,6428f6955e015612aa53cbcafc092910291af7a4cdc04b26848ca773c554c4b3,True,False,True,388,stop,False,True,False,True,294,stop,False,False,0
+gsm-1159,49,gsm,math,131072,9cbe5a41c6552612c8d3470239e2ad4d8d7eb9de871694eb6c565a41fd289c3c,True,False,True,306,stop,False,True,False,True,297,stop,False,False,0
+gsm-1008,50,gsm,math,49152,8c5f84b4051b05e24d2f641eca19a2e7e5671bda2f597a60e9dd763f04f93e31,True,False,True,73,stop,False,True,False,True,73,stop,False,False,0
+records-340,51,records,link,49152,64270f33ea0237b9f12837da8257429f7b7d6fb4f4541c24faa3ae649ca09df4,True,False,True,203,stop,False,True,False,True,268,stop,False,False,0
+lb-66f95e11bb02136c067c5370,52,lb,Long Structured Data Understanding,123456,9ee1c1f20ac29908ed02c497185632bf05ff798fc94aad28e89d40fdd375046f,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-766,53,gsm,math,49152,6774046ae03ee075ecad333e243f25a4c809b64845cbbb75a52d6306a4a59b05,True,False,True,140,stop,False,True,False,True,133,stop,False,False,0
+records-171,54,records,boxes,16384,400c3ccfc33c05a12a8e3c360b49dd7515e6aa2982b0612c16848ca457e9e41d,True,False,True,165,stop,False,True,False,True,185,stop,False,False,0
+lb-670fbae0bb02136c067d2c79,55,lb,Single-Document QA,100416,65a65f2e3a35f25640f7bffb69727df29015fe4532a50d6b93474eefa3bca33d,True,False,True,5,stop,False,True,False,True,5,stop,False,True,0
+lb-66ebdfb65a08c7b9b35e140a,56,lb,Single-Document QA,93312,d9afd823d2804cc0b861f857a1a79b81226baa4b1bd3f0c79180ab6d433d7268,False,True,True,8,length,False,False,True,True,8,length,False,False,0
+records-305,57,records,balance,49152,7987db61c96f85465412101b69f39e114dd6f9ba3e107ca618a3e5c248d5ddc4,True,False,True,295,stop,False,True,False,True,322,stop,False,False,0
+lb-66fa9ff6bb02136c067c71e0,58,lb,Long In-context Learning,80960,04ef8efeab58fe16d5c7e1aa2cc719e08d5784d273c0d54ae79eb05a75d72edb,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-128,59,records,link,16384,1a24f407d6a71993c2ff8fa202c806e2a475b2d107192178902475130718ff16,True,False,True,349,stop,False,True,False,True,439,stop,False,False,0
+records-269,60,records,balance,32768,233596f5f1ecf94179a9e82a430af47e2141217ed5b3ad9269d9ff400f6cb99c,True,False,True,361,stop,False,True,False,True,307,stop,False,False,0
+lb-66f8d4b3bb02136c067c45c2,61,lb,Single-Document QA,86080,a3043b2cc3611ba05889e4df136d2b77307658229004a067b2b4c4b44e669b00,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-1016,62,gsm,math,16384,033cad290175755e41a527582deca09cbae87a37cefce296839a7d024d369b41,True,False,True,101,stop,False,True,False,True,101,stop,False,False,0
+records-223,63,records,boxes,131072,2edf47b7aa1dfc6231a11e8115216809cbe1ba2527df679dae1d22d49bdf8388,True,False,True,175,stop,False,True,False,True,203,stop,False,False,0
+gsm-910,64,gsm,math,49152,de96a0a788ee865c07ceab694ef16857c5d30fe25c94e7f3cc3e12ba5849dae6,True,False,True,95,stop,False,True,False,True,67,stop,False,False,0
+lb-6725dcb2bb02136c067d85b7,65,lb,Long In-context Learning,94976,e5f8ac8653fe0ba1a2e99f01dbb759b061b0b4d0e5cb90f2a01497723d52c1e0,True,False,True,6,stop,False,True,False,True,6,stop,False,True,0
+records-146,66,records,chain,49152,1a2c656860c712bd1ffa21213bab5bede7790a1f9af4277b056af49de9d18f9c,True,False,True,238,stop,False,True,False,True,224,stop,False,False,0
+gsm-402,67,gsm,math,131072,ea3045873761f402f5fa9b0f191fb617f33a9bab30dc92b3af508346b98994f4,True,False,True,251,stop,False,True,False,True,288,stop,False,False,0
+records-144,68,records,link,49152,e2779eaaad1f04a1a13a2dc4e3b7cef5c29fb34a30c27a11d23187e744a13a0c,False,True,False,512,length,False,True,False,True,228,stop,False,False,1
+lb-66f4cd2c821e116aacb316ef,69,lb,Single-Document QA,74176,045a57fe232c64050ea703bca0ae73ed08e076aac23281d6370fafab8eeb804b,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-1277,70,gsm,math,65536,ff3406a9f0ce975d79658b4f8f4e2b774fc42a49ec3ad4b16b4ce1135413a46c,True,False,True,133,stop,False,True,False,True,153,stop,False,False,0
+gsm-253,71,gsm,math,32768,5770df07bd5d18b35dfce904e5748a0ab97595aa2260eff769ef29526cee285c,True,False,True,97,stop,False,True,False,True,102,stop,False,False,0
+gsm-79,72,gsm,math,49152,e5a05027013926112520647825a17304c232e71277bfa11e33da58657ce3913a,True,False,True,103,stop,False,True,False,True,106,stop,False,False,0
+records-239,73,records,boxes,32768,04f73ad8726b6827215b8180bdfc82b8d2f1bfc606ff7b0dc9e06db63ea49b33,True,False,True,172,stop,False,True,False,True,177,stop,False,False,0
+records-156,74,records,link,131072,cf12c50a9fa446a547bffbf1313598590b428227356e3d704aa9fa5844cfbcb6,True,False,True,186,stop,False,True,False,True,507,stop,False,False,0
+lb-670fb637bb02136c067d2b65,75,lb,Single-Document QA,76096,89a8f538b76f1f2a1f14f9d5c091f79c5e0d8e5802a33854c9195c1a901dd319,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-853,76,gsm,math,131072,25a31801d77f7a2aeb3bb27e5adf4e045b962fbd4a18b657665e5dd2110cb7e2,True,False,True,152,stop,False,True,False,True,151,stop,False,False,0
+gsm-39,77,gsm,math,32768,ed1fd037ed147908acae6b3d719a044a7583ea875b6bd120609e615e5f68bad3,True,False,True,290,stop,False,True,False,True,354,stop,False,False,0
+records-95,78,records,boxes,131072,037749377fe4358c922da1ed9bf113f75b76e0a2791031713149579516acfa82,True,False,True,173,stop,False,False,False,True,272,stop,False,False,-1
+gsm-857,79,gsm,math,16384,e69ff7ecb8bccf163ee3b7615d2b5da2b545139c0310a7877c1f5f93bbb73b95,False,False,True,296,stop,False,False,False,True,322,stop,False,False,0
+lb-66f958b3bb02136c067c5219,80,lb,Single-Document QA,22912,5b62e6bc2807b457afe6d7e3c9b055dd2e93209c15aaadb04f40482949a6e5a8,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66ebe0fb5a08c7b9b35e14f5,81,lb,Single-Document QA,14912,753628ccd48656b52272b9bcdc2580d9b8ba3950f0e6621e7df129df58947821,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-6719ef50bb02136c067d4911,82,lb,Long-dialogue History Understanding,118080,75ff8ea6e09ef87a14681e1346b835d6dff8cb29020c7253dab713ce5505ed24,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-279,83,records,boxes,49152,9c78b77532189d04f134ff9d4654eac490dd5cf231687d5c093752ee31e1aa87,False,False,True,146,stop,False,True,False,True,352,stop,False,False,1
+lb-6725da56bb02136c067d841b,84,lb,Long In-context Learning,127808,0ab627efcffb13dff3c8c96b3e151f8c87ec1145d0f351032e1733b4d24e8011,True,False,True,6,stop,False,True,False,True,6,stop,False,True,0
+records-45,85,records,balance,32768,51da16734b097f6b6e4d53cde9d51dc13374ab1eeae49aee829651f47bfbe16b,True,False,True,145,stop,False,True,False,True,221,stop,False,False,0
+gsm-333,86,gsm,math,65536,0f11ae00b5987279c6e92969c668675461fb06a4d82586dd494d74ab1116f515,True,False,True,155,stop,False,True,False,True,171,stop,False,False,0
+gsm-1165,87,gsm,math,16384,37950ca4af17ae4462dd3764041eb5b9f8a5bf684705d203510843a0e48b6c5d,True,False,True,160,stop,False,True,False,True,158,stop,False,False,0
+gsm-198,88,gsm,math,65536,64d7a914f392159202497a8f9c97eff400e4745ccb8a66f3ab53abd6b79307e0,True,False,True,219,stop,False,True,False,True,221,stop,False,False,0
+lb-66ef8aa3821e116aacb22db5,89,lb,Single-Document QA,110272,b563e54b29a73865fbaf776d0bfeb7b8b69befeabcf024d121f02e8c74b03fe3,False,False,True,3,stop,False,False,False,True,3,stop,False,True,0
+lb-66fab090bb02136c067c74e7,90,lb,Multi-Document QA,49088,7df416076bd5d7cd2adb58db66b9835e70f37e2969d1bf71826a96fc8811a519,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-1102,91,gsm,math,131072,decb009f73dc43bee7397bfb720a77dd924c3530da473d14d8ebae61bffec86a,True,False,True,312,stop,False,True,False,True,302,stop,False,False,0
+records-238,92,records,chain,32768,2f4804a3d65962d278fcd2a6620ac42e0018048c930d1823233c7b9c8e2002ae,True,False,True,243,stop,False,True,False,True,242,stop,False,False,0
+gsm-732,93,gsm,math,49152,f3a3b718e6a876f6b3de83cd66c4f07a4ee12f5f5a2ecafa3d9df4b0dc89cbee,True,False,True,92,stop,False,True,False,True,89,stop,False,False,0
+records-231,94,records,boxes,16384,c42910f1265efdaa025ce4556db73cc39344ac325824a13daf83e20c6579d20c,True,False,True,164,stop,False,True,False,True,366,stop,False,False,0
+gsm-750,95,gsm,math,16384,99e6399e88d610bfd7955a46008060ac2c3e77e42feaae416db92177bd4a1fcd,True,False,True,150,stop,False,True,False,True,144,stop,False,False,0
+gsm-254,96,gsm,math,16384,2ca39d33c2d635633b019be16383ef0ff94899757de23e461938a08e39d89f86,True,False,True,84,stop,False,True,False,True,84,stop,False,True,0
+gsm-52,97,gsm,math,65536,aa11628453811f3142638247c150759db4390fd486442ac617f7ec7592629fcf,True,False,True,249,stop,False,True,False,True,247,stop,False,False,0
+lb-66ebd0825a08c7b9b35dfe9d,98,lb,Single-Document QA,22528,d4314861b80bd9eb317c1f08d1446096b9e0245c005cffdb09dbae2675e4e493,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-687,99,gsm,math,131072,1ec97195d7571bf29782663c55c4502f21bfc840bed3ba79b7a6fc53282b54f2,True,False,True,223,stop,False,True,False,True,131,stop,False,False,0
+records-74,100,records,chain,16384,99e688596eae8e61b809e8024fbc67731fd0a3f2b4cb7da7470bbdda72c5a86c,True,False,True,234,stop,False,True,False,True,221,stop,False,False,0
+gsm-1114,101,gsm,math,131072,dbf95c5ca9c7cd85228b8aee9ed64d5f54dba4b590d605df75bd6cff91ec8205,True,False,True,134,stop,False,True,False,True,134,stop,False,False,0
+lb-66f3e473821e116aacb2fa73,102,lb,Multi-Document QA,46272,0721ed64e786820650dd073ff5a83e5c1418fe9c13e8a7f04055776651b853c8,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-670cf1c0bb02136c067d26e5,103,lb,Single-Document QA,94656,389ee8080901c4cdeb17e5319be678cb36e4988914acc18b43534e3f08b0c37c,False,True,True,8,stop,False,False,True,True,8,length,False,False,0
+gsm-797,104,gsm,math,49152,e24df61b9a7cd477dd9f4842fca616508cfce3831b9abe471678a8c09c58b601,True,False,True,151,stop,False,True,False,True,151,stop,False,True,0
+gsm-734,105,gsm,math,16384,424b713a0d008a3bbdc32d734cbba1e5894b5b87e576e80488deaf63619f1133,True,False,True,174,stop,False,True,False,True,171,stop,False,False,0
+gsm-817,106,gsm,math,65536,6ece8193c909d6352d8915910886e4f2f907f3faa24baf039585684aa3d19e1c,True,False,True,68,stop,False,True,False,True,66,stop,False,False,0
+gsm-32,107,gsm,math,16384,14bacfc823913d3d9b8e3d1fd3f6292aa11984a3005d648d5ef4dc9ee5860e25,True,False,True,113,stop,False,True,False,True,106,stop,False,False,0
+records-224,108,records,link,16384,40c9c1ce25dd0025342af075e33f9ed4c0f1318b952d2eabcf3fb472e2fbba5f,True,False,True,248,stop,False,True,False,True,427,stop,False,False,0
+lb-66f68b33bb02136c067c2303,109,lb,Long In-context Learning,29504,39dd72c69e46483e5b9bb158c9fb4893aa5bc0b5e1794707776ca4497acb3853,True,False,True,3,stop,False,True,False,True,3,stop,False,True,0
+lb-670c090bbb02136c067d2404,110,lb,Single-Document QA,108480,b8b373579c56b2a5896a96ef130a2464ea13db7db8b240bba9b0b560ee263a70,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66f6bcf3bb02136c067c2703,111,lb,Multi-Document QA,10752,365b1c011f04cfbe1c37f403908711c537ae62232e1fb6ddee8ad6d6c4da7bc5,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-1060,112,gsm,math,49152,d7c17f4dfe3ac46cb52e96b094635e8998707b80f1f57fa00e8d1b710b6c1d2c,True,False,True,199,stop,False,True,False,True,199,stop,False,True,0
+records-21,113,records,balance,49152,26a59355534fa3bf79dd78860fd22e8f4b6d3545a8c2437267e2c0c9c87873ef,True,False,True,148,stop,False,True,False,True,147,stop,False,False,0
+lb-66f3fb15821e116aacb303dc,114,lb,Multi-Document QA,78592,0338373b234cb50321e17fc649cc005a998d9e41b6e501e20ea92d658151e418,False,True,True,8,length,False,True,True,True,8,length,False,False,1
+lb-66f41348821e116aacb30c89,115,lb,Multi-Document QA,11840,9553b3603d1f4a7330d9029a0c90d4b24d3ce7405560005032d6623fc5effdae,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-264,116,records,link,16384,923117de5abf04438890f210c52fc7e9b8135dbdeda1d6215c2bb59c33d1732f,True,False,True,277,stop,False,True,False,True,470,stop,False,False,0
+gsm-534,117,gsm,math,131072,1d691ad5eee94726775548d232e392802f61be606c7f2d1f94d8c54f44a857df,True,False,True,330,stop,False,True,False,True,315,stop,False,False,0
+gsm-225,118,gsm,math,32768,ac8ff4aa149310f854536368d79e51da546157ef4e35067fca50d054b5cc8167,True,False,True,184,stop,False,True,False,True,177,stop,False,False,0
+lb-66f3cca6821e116aacb2ef7c,119,lb,Multi-Document QA,99200,b8f40f82c7902b9c0d7057bab14c58713d2ea0b937debf3bb2853d3661eb6908,True,True,True,8,length,False,True,True,True,8,length,False,False,0
+records-19,120,records,boxes,49152,17965e7ad4fd263ef43fdb8ef5c793e780cdcb404d74f5d7ea4e0f360dd5507e,False,False,True,220,stop,False,False,False,True,216,stop,False,False,0
+gsm-671,121,gsm,math,49152,fa408151f66ce41d37f1b08c68c8aa771bae8f8eb3c817c1d69106010cd3b957,True,False,True,159,stop,False,True,False,True,129,stop,False,False,0
+records-313,122,records,balance,65536,900b80ad00949e598734baeb229f0946d91f4624a26a60129f8fd9c5be685cc3,True,False,True,299,stop,False,True,False,True,217,stop,False,False,0
+records-188,123,records,link,131072,d2675f82428b115a95b45c7eae61713d355d217f356965adf2300905ede67b64,True,False,True,371,stop,False,True,False,True,326,stop,False,False,0
+lb-66f793f4bb02136c067c306e,124,lb,Single-Document QA,87488,1c59356c0f7382989dba0c16c3e9da7e34b246214cad521d1a1efdb3433147d5,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-252,125,records,link,131072,4d5f9044cfc6df4dacdc747ad464d6ea9e0e30f99cbd227f10ba33f968aebcf4,True,False,True,446,stop,False,True,False,True,408,stop,False,False,0
+lb-66ed1734821e116aacb1ead5,126,lb,Long In-context Learning,100544,cf63ff10e204b51ee2ca7e6a59c1ba89b6400f39ff0ba165d653bc2cddb94f2e,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66fa700bbb02136c067c6c06,127,lb,Code Repository Understanding,108608,6b6b983c8968e928a10120f72b5879d3ab69c27cf1fa69d0755c4cb336a663d2,False,True,True,8,length,False,False,True,True,8,length,False,False,0
+gsm-324,128,gsm,math,65536,7e834a2f643bc3c65cf84361deffee8887610b5b50191aa04ed96592e791014d,True,False,True,173,stop,False,True,False,True,195,stop,False,False,0
+lb-66ecfe1e821e116aacb1e41c,129,lb,Single-Document QA,67776,c8df05157fe4049f6e020ac9b3ed01dd3f52ac38c6c362642dcf70b4c7bc7da4,True,True,True,8,length,False,True,True,True,8,length,False,False,0
+records-350,130,records,chain,131072,8b0e7d5e304cfe9cb1c929c424d56283932e32eed62ec932cc56baa68f2b70aa,True,False,True,360,stop,False,True,False,True,300,stop,False,False,0
+records-273,131,records,balance,49152,41d2caf1ae7255cc78d3cfa2e64e671c697e3fbe806ccdc0b3746a84c80e76b5,True,False,True,289,stop,False,True,False,True,218,stop,False,False,0
+gsm-846,132,gsm,math,32768,2295b4557235c1e02c4aa05c565b46aaa4fd3ce5f2693dffbb9a203f368aab6d,True,False,True,106,stop,False,True,False,True,169,stop,False,False,0
+gsm-963,133,gsm,math,16384,d97d047a8836a34f38e8efb1b4f1fa67f5d173a0e6ad2005fc5227444eade784,True,False,True,281,stop,False,True,False,True,318,stop,False,False,0
+records-369,134,records,balance,49152,fa089e865b7b7a4d028db99c33a90006b45c490277703aec8d27810af2ba05c7,True,False,True,164,stop,False,True,False,True,198,stop,False,False,0
+records-89,135,records,balance,65536,535913497737531f5a8d44d201dd7c6a9f0d103907b100aedcef6d6e5d94624b,True,False,True,148,stop,False,True,False,True,144,stop,False,False,0
+lb-66f7aa19bb02136c067c327e,136,lb,Multi-Document QA,39872,c691bb0f390f35df52aaa37421646a249e0dabbdfc93b693a8db98ee846a89f1,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-1070,137,gsm,math,16384,8acb07c0bd889cd76a3dbb3255af6beee90a08433edc828e8aa7f2d224d1ceb9,True,False,True,224,stop,False,True,False,True,247,stop,False,False,0
+gsm-795,138,gsm,math,49152,91339b3abae05dc6457b64f4a0879b098b510aa84abfdad4e9389b62dc964e31,True,False,True,93,stop,False,True,False,True,141,stop,False,False,0
+gsm-271,139,gsm,math,131072,7da9926c4738734f32143f960fd7575521bd91b75d8ac1ad4548162089e0e16f,True,False,True,182,stop,False,True,False,True,178,stop,False,False,0
+lb-671b2c67bb02136c067d50f7,140,lb,Long-dialogue History Understanding,39168,61b0ef33f9eb78be8deef80c8291d7c38db207ee476015e8f3e5f6bf5420e87b,True,False,True,7,stop,False,True,False,True,7,stop,False,True,0
+records-280,141,records,link,65536,a943ab3a68fbb521da2104f64efbffd51c9943c92d13d3b60e2e36b733028522,False,True,False,512,length,False,True,False,True,230,stop,False,False,1
+records-172,142,records,link,32768,4aed1b52806f0d4feec43df7e9ffe2a907cbed40d2d256b0c15aaf64202bb542,True,False,True,443,stop,False,False,True,False,512,length,False,False,-1
+lb-66ee4287821e116aacb21258,143,lb,Multi-Document QA,36544,9d435d70a57951f9eb3344b084926c6a7b6cd5df87ea67eaebdac3b744ee8422,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-116,144,gsm,math,49152,03b833fda3a148db6839d69ba28b980801c48f1b994c9389302b0f55d6d785a6,True,False,True,177,stop,False,True,False,True,177,stop,False,True,0
+gsm-968,145,gsm,math,16384,de21cb6286a34e892410fe2c7750b0c8c9b6efefc3a55acf518a24870ba09d11,True,False,True,138,stop,False,True,False,True,142,stop,False,False,0
+lb-66f2a557821e116aacb2a510,146,lb,Multi-Document QA,53248,69720df9524aac0fc0e0602d1e180043a885d26eef1bc4ca40e612edbf07d60c,False,True,True,8,length,False,False,True,True,8,length,False,False,0
+gsm-818,147,gsm,math,49152,f4eb0767d51fb977fbacfec1feb63ef94f6294377bc2db0a25c0f2fc8729aecf,True,False,True,222,stop,False,True,False,True,221,stop,False,False,0
+gsm-128,148,gsm,math,16384,e779aee7f0a4bd32dfd03bb9ef401c917db5d46e058208be72dc5c0818faf91f,True,False,True,196,stop,False,True,False,True,215,stop,False,False,0
+records-368,149,records,link,49152,f76792b0747ab15f55786a7bef84b7aa5b84e09c6e8ff11207d59e8fa183a425,False,True,False,512,length,False,False,True,False,512,length,False,False,0
+lb-671b2b57bb02136c067d508b,150,lb,Long-dialogue History Understanding,39104,95cd12fe86c88187e2dac8a135a8a5d68a8090f0d937a047b170ded3e1f97b07,False,False,True,7,stop,False,False,False,True,7,stop,False,True,0
+lb-671b3e0cbb02136c067d52e5,151,lb,Long-dialogue History Understanding,30400,88d799072f8bdfa7615186b55212fb57feeef1de0fc179684c277459ee75b873,True,False,True,7,stop,False,True,False,True,7,stop,False,True,0
+lb-67286533bb02136c067d919f,152,lb,Long In-context Learning,94848,123e757e84cccf2d0de20d84d0af9b328ccd6aee914608fa07f885e6e9477b80,False,False,True,6,stop,False,False,False,True,6,stop,False,True,0
+gsm-134,153,gsm,math,16384,b6d3a6ccd917739730d3e9468d355b9f02884658a8fc251ab7e13ed5abce9e9b,True,False,True,88,stop,False,True,False,True,68,stop,False,False,0
+lb-6725dbd1bb02136c067d8522,154,lb,Long In-context Learning,92160,c81a945a7117140c78cdf84dc3a2f19b42352051cad1f4cde48a9b7fd3443354,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-178,155,records,chain,49152,e5afd39b8ee8ef4a790647204ae49a40c5472abdf586f94d35bd6bedd0817889,True,False,True,464,stop,False,True,False,True,296,stop,False,False,0
+gsm-1259,156,gsm,math,32768,d3d2a8623af7cf402fbfab42f76152a904e99c35e2eb3481d6ff25f213a7f7ab,True,False,True,100,stop,False,True,False,True,100,stop,False,True,0
+gsm-28,157,gsm,math,16384,de46e92f5ccf150b59627bc855d50a45dccbf9300e9cbd458662b82354f4b985,True,False,True,142,stop,False,True,False,True,152,stop,False,False,0
+lb-66f56c9c821e116aacb33a45,158,lb,Long In-context Learning,24896,f20e8ad8fc3b6c7cc895b1231b506bf97bbcc1db5368cba370990f63d87cddae,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-579,159,gsm,math,65536,7066e5a33bfd5cfb826da5679aef6acbd7a93d75870f432f428a315292f14e0e,True,False,True,53,stop,False,True,False,True,53,stop,False,True,0
+lb-66ec2e2a821e116aacb1bb9f,160,lb,Single-Document QA,21056,68246871087e77d94891fbae26ffed459765cdccee2e14befe6ceb3b76486454,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-330,161,records,chain,16384,fa43c0c571c0b3f6606e0cef0c3e7ec83392b78f084fa6e4942dcced48505153,True,False,True,238,stop,False,True,False,True,211,stop,False,False,0
+gsm-1232,162,gsm,math,16384,aa81839ee796a9266ad3c6213c64e96daeaa1b98bf75d30e481db9051f1bbb66,True,False,True,117,stop,False,True,False,True,117,stop,False,True,0
+gsm-1022,163,gsm,math,131072,bb990ba27e771523e4db5927fc14232df3ab66eb7e96671bc2fdf6bcfc75dcfd,True,False,True,294,stop,False,True,False,True,291,stop,False,False,0
+gsm-722,164,gsm,math,131072,11d4f14b884483c1933d5b0a0f6a5e84af0dc6523ba33a46cba38faa4420a037,True,False,True,221,stop,False,True,False,True,213,stop,False,False,0
+gsm-1142,165,gsm,math,32768,99fe7eda714cc47322d191afda76329e3020278b8a2cb204d500b982131ae7a2,True,False,True,90,stop,False,True,False,True,90,stop,False,True,0
+gsm-640,166,gsm,math,16384,5dfa38975f72b7cc25f838e1a0fefcc166a1d1af4029c2da1fd830c465e3d753,True,False,True,180,stop,False,True,False,True,180,stop,False,True,0
+records-348,167,records,link,131072,d8b3fad0592ef755b4f7b6d4bf01a75a3fa8d140d4fa7e1ed93c4520e97fa828,True,False,True,443,stop,False,False,True,False,512,length,False,False,-1
+records-323,168,records,boxes,16384,72888d02916e081a22ba24199242b6da004718c967a886803145da3b64160264,True,False,True,221,stop,False,True,False,True,177,stop,False,False,0
+lb-66f91f2cbb02136c067c4b1e,169,lb,Single-Document QA,12672,b1521a371d4e688cbfd74e27c100c0cf5ebce221b993c93abe3c8ae9db3265a3,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66f55729821e116aacb3358b,170,lb,Single-Document QA,18496,af233fd413c9b1ca7187666882fc196a0a8bdb62d4f1b3c6e990fa7e8b40d2a2,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-6725e2febb02136c067d8717,171,lb,Single-Document QA,32896,c9e3406be3cb538da1f50122b4eae74ddc28a1e6967d87df7e2e7fe8b424cacd,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-681,172,gsm,math,16384,eccebafb796b19d8095752b1a9b5ffd1e2cef099763e35bd357feb7cee5713b4,True,False,True,209,stop,False,True,False,True,209,stop,False,True,0
+gsm-790,173,gsm,math,65536,73a70e6766ee968450a2e4d8fe1f06d0932cb365d49da1b9d197a81ece48b19a,True,False,True,157,stop,False,True,False,True,156,stop,False,False,0
+gsm-451,174,gsm,math,131072,5af626621d50a83b588f67bc9dd2bf3edc3c928c000c8d43c5c6cf0f53baa302,True,False,True,230,stop,False,True,False,True,230,stop,False,True,0
+records-78,175,records,chain,32768,7d5e1a2d911fd931fd6000d064d352e1b55c784c0175b4217fe510fc08ebb732,True,False,True,256,stop,False,True,False,True,251,stop,False,False,0
+gsm-242,176,gsm,math,16384,af50a1841f5de00a5be8978d4f51aca0b94805d05b81a90371189e88e69dc949,True,False,True,272,stop,False,True,False,True,280,stop,False,False,0
+lb-66f37eb9821e116aacb2d295,177,lb,Multi-Document QA,10304,4ac10462ae354b09d52ed4985a7b350982385e141ec780f7483754fb26ba21cf,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-719,178,gsm,math,16384,92012d2ac061dddd02a935c11966c45def910c901b9dae4a68482dc9a8bd1cf1,True,False,True,123,stop,False,True,False,True,117,stop,False,False,0
+gsm-482,179,gsm,math,32768,d4e5bfc2f53a587bd110ba4c89a173f6eedd0a9d1f6be4b0450e16c99a3daa78,True,False,True,74,stop,False,True,False,True,74,stop,False,True,0
+lb-66fbab85bb02136c067c81dc,180,lb,Multi-Document QA,11264,70479cc986a106ba3d41d321278b4fa0414707b5ab586da19d8147f6bf824676,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-1040,181,gsm,math,16384,284aca1f4846a60ac3737f4772d743def79dbd8328dd0d5c8afa16dac7aff62d,True,False,True,130,stop,False,True,False,True,133,stop,False,False,0
+gsm-743,182,gsm,math,49152,1db7e97f3060839b6597fb437a1ef3d20f6ee510097baf7e3f4b3cc664f174e9,True,False,True,182,stop,False,True,False,True,181,stop,False,False,0
+records-307,183,records,boxes,49152,828b235189fccce5c070dcbde0383160d5b1970ff469bd312ade7ff998e96742,True,False,True,149,stop,False,True,False,True,120,stop,False,False,0
+gsm-132,184,gsm,math,131072,7d1d8fee177dceb6eec19b15821d0ab33181521cd4f696bdb3fd897b77a2b4c2,True,False,True,223,stop,False,True,False,True,223,stop,False,True,0
+lb-66f39aa7821e116aacb2da76,185,lb,Single-Document QA,15872,0683c620b4f19302df108ab2b490a43e4b23e898af14756971fc805377e79737,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-116,186,records,link,49152,6d83e2267d2c1c680a659e2706f1dcab84a075cc8b327baad0e9dad8e6c08387,True,False,True,494,stop,False,True,False,True,492,stop,False,False,0
+records-134,187,records,chain,16384,81930c89c2e76df288d6aa15d82b119ea48326e130a1f574156220782be3b5dc,True,False,True,240,stop,False,True,False,True,239,stop,False,False,0
+gsm-884,188,gsm,math,49152,269567da0d5f54ff717c2c7ca11390a9a71688b5e5ae5a46c2c9491065817743,True,False,True,50,stop,False,True,False,True,105,stop,False,False,0
+records-328,189,records,link,16384,81d55c5d2ff6af6fb583596b62479a2b386b57376a7415cc16214b435d2a2801,True,False,True,372,stop,False,True,False,True,378,stop,False,False,0
+records-333,190,records,balance,32768,ec36d5d0e31004a94dcf41f2d1ed39983ceb95e900da06f9f35d47d86c9a39f3,True,False,True,175,stop,False,True,False,True,148,stop,False,False,0
+lb-66ec6582821e116aacb1cf7a,191,lb,Single-Document QA,100288,1fc7a80b650a22eb50137c7bac66c41ffd81afdb7de0c957a6a8c64470d957a6,False,True,True,8,length,False,False,True,True,8,length,False,False,0
+records-299,192,records,boxes,16384,a586b33741f569b1ee09e824ecc091b6c3bb537ce847769feb9d55501c0171e0,True,False,True,203,stop,False,True,False,True,226,stop,False,False,0
+gsm-477,193,gsm,math,16384,70df500cbe2c56b6a2abe1daa70a3e12b042729f6c45eadbad48dc23ed6696bd,True,False,True,209,stop,False,True,False,True,208,stop,False,False,0
+gsm-286,194,gsm,math,16384,a94670bd02cc73f80b3e4081fb00c0a61eacb3afea8d44585bac5d7c3831405e,True,False,True,117,stop,False,True,False,True,143,stop,False,False,0
+lb-6703933bbb02136c067ccd78,195,lb,Single-Document QA,32128,1d3609d00d86596861e0cb74d1a510bbee9fd58312df737ac9f68f5912cff3d9,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66ec332a821e116aacb1c042,196,lb,Single-Document QA,51328,ed21fdc6b2f595f9ef51608e6336ebc47ef3cf5767980a38a8de4b61c6858be9,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-505,197,gsm,math,16384,73ee70f2dbe8f598623992c47873b5410d43e66d127e33c68380b9b94edc8005,True,False,True,393,stop,False,True,False,True,337,stop,False,False,0
+records-33,198,records,balance,16384,bfa442a342c0a7908983bec4db87ba4608e96239467095713fb7605f22af773d,True,False,True,121,stop,False,True,False,True,326,stop,False,False,0
+gsm-559,199,gsm,math,49152,bb1a16c7eb822901850f96f9e57c1e156ab00e736d64d4b0f0c57cb1446e4107,True,False,True,162,stop,False,True,False,True,174,stop,False,False,0
+lb-66fb6d71bb02136c067c7c34,200,lb,Multi-Document QA,25920,aeb9e763c5480484d448c7d3f77de56c187bbb4a0a0d2965c68a67f77fc2ca32,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-8,201,gsm,math,16384,2428b019bb0a5056466eb3a16bede2b543cd7b54ef87df07a9c9ecd3d7983721,True,False,True,295,stop,False,True,False,True,319,stop,False,False,0
+records-360,202,records,link,16384,8762a7c42c5d1ec29348bfc1ce1e99bdbe1c3a46daf804039bdfe14fdfc06ae7,False,False,True,316,stop,False,True,False,True,416,stop,False,False,1
+gsm-308,203,gsm,math,16384,9af7cf12ce53d7d0948974b780de3be3dad4209339f09f6768c213ecde9c4680,True,False,True,198,stop,False,True,False,True,196,stop,False,False,0
+lb-6719dc46bb02136c067d470b,204,lb,Long-dialogue History Understanding,119296,5a46e4a3e12642a47c080c0ac1e3eb2837ccb8e92a4e4861d53456002dbcff84,False,False,True,3,stop,False,False,False,True,3,stop,False,True,0
+gsm-793,205,gsm,math,32768,27cec6bff820b840533bb9ce40988c716c7d48d82a94ab4fdd12def4bab44c8c,True,False,True,204,stop,False,True,False,True,137,stop,False,False,0
+gsm-1311,206,gsm,math,65536,516758d3230b10ce160760ab7746432940dedb55971ce063a5728915e38775c1,True,False,True,87,stop,False,True,False,True,87,stop,False,False,0
+records-147,207,records,boxes,49152,030c3092091597b7ed6f20ecce63c42c65368727d5ab2fa721fd9250b3e32c85,True,False,True,209,stop,False,False,True,False,512,length,False,False,-1
+records-31,208,records,boxes,131072,426bf02d0aa3b94c38c32017692d19a4e68e5389c31124dd7e9d6cdf77c2a066,False,False,True,91,stop,False,False,False,True,155,stop,False,False,0
+records-288,209,records,link,16384,bf478cf59786d58753b9c7f4b4445332124e24b19d1137a8c72bfaeaecd2f628,True,False,True,330,stop,False,True,False,True,389,stop,False,False,0
+gsm-375,210,gsm,math,16384,988069f13640037abe618f41560008f67221e6b1df29662fe1218b16cde43779,True,False,True,135,stop,False,True,False,True,150,stop,False,False,0
+lb-66ec0f3c821e116aacb19d70,211,lb,Single-Document QA,25472,aff9ada33003e80ae9e464daf4b6a148aca3b08f01bb4d7609c9d474e13ca869,True,False,True,3,stop,False,True,False,True,3,stop,False,True,0
+lb-66f568dc821e116aacb33995,212,lb,Single-Document QA,122112,64fe661208ab4a8977ac67e48121289305b54e91ed832a0ecd014b777d181583,False,False,True,3,stop,False,False,False,True,3,stop,False,True,0
+records-375,213,records,boxes,49152,29c1255ca7db9182e68033062accfff2d4e5e5fa45af8b23cf228a02515a3af3,True,False,True,216,stop,False,True,False,True,245,stop,False,False,0
+lb-66ed2c87821e116aacb1f149,214,lb,Long Structured Data Understanding,16384,02b1ace6f8b68e1282cf5bf2fad49176a681e5664e5215bce86664456ef7f926,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-577,215,gsm,math,16384,8df7ea6049e67edb8c92bf8f78d3040d0d938fc24ab4f2449ebb2210903be19b,True,False,True,154,stop,False,True,False,True,166,stop,False,False,0
+lb-66ebde0f5a08c7b9b35e1256,216,lb,Single-Document QA,20032,bf9b9c43b126d32791e8f7eaef72efe19efeae048fefe51ec4f5eeebd4df8956,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-43,217,gsm,math,32768,f1b9e3201be64060a0aee908066b98a95ff1e9baff8d556abd02fc6397084e72,True,False,True,239,stop,False,True,False,True,233,stop,False,False,0
+records-236,218,records,link,32768,e80d4f02b3fd85beb6739e14906561a70e8d77a3eb4437bec94914079ff7082b,True,False,True,294,stop,False,True,False,True,276,stop,False,False,0
+records-7,219,records,boxes,16384,5d396eaf2749448d1221379d7565037bc708a1474bac68d68f020e98f7292a05,True,False,True,194,stop,False,True,False,True,178,stop,False,False,0
+gsm-580,220,gsm,math,32768,09377fc890c90757ec3cf35bcf13bfdf384889c7f93afa2efbcabed9f5cbe681,True,False,True,242,stop,False,True,False,True,289,stop,False,False,0
+lb-66fa6867bb02136c067c6b3b,221,lb,Multi-Document QA,23616,fa0e8f44bc90683073d3e754fcee95489bafaa08a1e410343e4040f24a51e0a8,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-986,222,gsm,math,131072,d6cd33793eb3abedb3b00061189052f9c403c62d52944b0645fbec70d478901d,True,False,True,200,stop,False,True,False,True,173,stop,False,False,0
+gsm-342,223,gsm,math,49152,4e899ba4daec12891ae08941fba890af48dd7513c98319cabf9f2930114114e0,True,False,True,92,stop,False,True,False,True,92,stop,False,False,0
+gsm-349,224,gsm,math,32768,f39560fdf01a0ffdea40f9f0ae7debbe2089b3bf7675f48ec1cf02763f3366f0,True,False,True,172,stop,False,True,False,True,187,stop,False,False,0
+lb-66eb873c5a08c7b9b35dd849,225,lb,Multi-Document QA,113408,5dbaf7eeed5da1ec1af21145a80fca1af856bc75685ec4b13808eba71c252cd2,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-62,226,records,chain,131072,8cf7ee23523f7019c4d20abfaca010a422b27704108df52b3fed2148f55a2c7a,True,False,True,355,stop,False,True,False,True,416,stop,False,False,0
+lb-66ec3d1d821e116aacb1c622,227,lb,Single-Document QA,18560,0a15f038f437faea21e1534069c31facb7095e9005b4ea34ee15e8408081097d,True,False,True,3,stop,False,True,False,True,3,stop,False,True,0
+lb-67040276bb02136c067cd8ae,228,lb,Single-Document QA,13632,d14dc7cb14d9528c52f9bcdd9771b7d239c38f18997d422da29cfe8cd36ac37e,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66f2ad89821e116aacb2ac92,229,lb,Multi-Document QA,48704,89bac4e09a94f3e97a9f3f7a95705e9d04e3090717c1e0422154185612703be5,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-353,230,gsm,math,16384,8cc8013b0b9a8f3ab6b211afcccacc11935f6c1771a48f1e4e7f3ca81e247f90,True,False,True,280,stop,False,True,False,True,286,stop,False,False,0
+records-183,231,records,boxes,49152,8028a00ba22f79f382be1a7ff7e1d5cca086330a456aab347c260fd02728de65,True,False,True,139,stop,False,True,False,True,143,stop,False,False,0
+lb-66ec21e6821e116aacb1b2d2,232,lb,Multi-Document QA,23360,8d0f5c7341754afa96c4bda3fdf48c40c723a9444b9e64519d68186768bd0910,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-946,233,gsm,math,131072,8ad4718ae8184d27680df04d4e09101b03c02c8af8f9f3e20c8d266846b18464,True,False,True,131,stop,False,True,False,True,124,stop,False,False,0
+gsm-322,234,gsm,math,16384,47f4c53ede34bafe1b7d3444e3d75bfd24430a896eb1ea648c6a6645fe9972ab,True,False,True,131,stop,False,True,False,True,121,stop,False,False,0
+gsm-700,235,gsm,math,16384,1177146cf49aa6ca4def298ac053d67a71ea75c4013585ba2492edd40a024c4c,True,False,True,198,stop,False,True,False,True,212,stop,False,False,0
+records-196,236,records,link,16384,db70336fbb34779a38c7b8a96b28e1a92949579cf9eb3f59f2f002a3bc56246a,False,True,False,512,length,False,False,True,False,512,length,False,False,0
+gsm-273,237,gsm,math,65536,f3cc0ff5ec66d342be88a0bded520d3e524a21955a08549ba81aff7b94df35a4,True,False,True,203,stop,False,True,False,True,192,stop,False,False,0
+lb-6709d44abb02136c067d1d5d,238,lb,Single-Document QA,19072,98792ff8c6b8a2a0719c176486b07bcbb88b8480725eccf0fcfa5856e8d35aa4,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-6718a43fbb02136c067d3ca8,239,lb,Long-dialogue History Understanding,119040,6811636f207beeb729076e2de98162a55c089561c00891f2e7abed9a9fd9cec8,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66fc05b6bb02136c067c88e4,240,lb,Multi-Document QA,67648,ea877afb6cfc24436b2e9a0f4ae5c4d9cc4a0b6e8cf594b7304268fae2d14f41,False,True,False,8,length,False,False,True,False,8,length,False,False,0
+gsm-181,241,gsm,math,131072,de69830cebf27eae02404fc2b6d9bbcff596bd0638b0c3cb0f00d43bae4dae78,True,False,True,182,stop,False,True,False,True,154,stop,False,False,0
+lb-66f55ddb821e116aacb33761,242,lb,Long In-context Learning,89152,7e8dbd4ad55736b0b06177205133e6905166679754d13afa5bc8747ae3226ae8,False,True,True,8,length,False,False,True,True,8,length,False,False,0
+lb-67062a63bb02136c067cf5ac,243,lb,Long Structured Data Understanding,42624,ab949e3f88342ba17ba5e5898d5145222621733e44cd9cbe18d5652b19d54e83,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66f2aac2821e116aacb2a9de,244,lb,Long In-context Learning,15872,fb14eb8b0c95bba75e45b131dc63acd712819f781fc773537777dfc256e24ea7,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-878,245,gsm,math,16384,6a5eefa9bff5e6143185d4d3fc7eeffee166e7a161a3944a287338e47d0886e6,True,False,True,102,stop,False,True,False,True,108,stop,False,False,0
+gsm-641,246,gsm,math,65536,2f133dc946da92d622b679c22b697440d67b35b02022d61e5e37f76c90103a24,False,False,True,243,stop,False,False,True,False,512,length,False,False,0
+gsm-868,247,gsm,math,32768,374edc89ecaf33f92d2f2f1ccb5ff6adbce3cb580df69be80d4ed675bac9b21f,True,False,True,113,stop,False,True,False,True,193,stop,False,False,0
+records-114,248,records,chain,49152,01609ec3a8393b434cba0207aba14a8562a2af9bf24e33160f471a2333e70151,True,False,True,229,stop,False,False,False,True,246,stop,False,False,-1
+gsm-758,249,gsm,math,65536,15c749ccc51e9b51ed3b0e8d844d004af04f7a8a22878341700bbed87cb1754e,True,False,True,92,stop,False,True,False,True,92,stop,False,True,0
+records-244,250,records,link,49152,6e7b369d22e31c1e978aa665ab35edb5b6f8f442dc336056d03e8184dd8b81a9,True,False,True,503,stop,False,True,False,True,502,stop,False,False,0
+gsm-101,251,gsm,math,49152,5e663fdf382ccded79711bb1e95170d0f37ea47bed44b7b8b69391feacdfe141,True,False,True,129,stop,False,True,False,True,130,stop,False,False,0
+lb-66ec0d51821e116aacb19b0f,252,lb,Single-Document QA,22592,d06394c179977efb7404a424948e42e5f82c26a67f52d660d1d693d381f8ade6,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-352,253,records,link,16384,a9ca4dc5b3c5bb2f4a1e4a878fd8b5668887e160bc96d30ef21cda800e3fc32a,True,False,True,255,stop,False,True,False,True,418,stop,False,False,0
+records-367,254,records,boxes,32768,e731829e7a898c9c69323807c0daa38e7f8cd4c7f22423184ab61a3ec9cedeb8,True,False,True,112,stop,False,True,False,True,154,stop,False,False,0
+gsm-764,255,gsm,math,49152,7130bd473bcbec8589d0abf60aa24d6d6fcdbb6aa274094941fc84ad2f2ffbb0,True,False,True,107,stop,False,True,False,True,165,stop,False,False,0
+gsm-992,256,gsm,math,65536,fa47395cf9b1081d53bb27e5a0954abbf2eeedbfab65f1ae3a16314d35e290b3,True,False,True,115,stop,False,True,False,True,108,stop,False,False,0
+records-346,257,records,chain,65536,cf74fcd1dc98ced94ef7f540ae8588f70c9f97b41bd06270573312933ba26cbc,True,False,True,244,stop,False,True,False,True,406,stop,False,False,0
+records-133,258,records,balance,16384,ad47fb5eea9c2b61a0b975055750363ee47fa33cea3dfcc8bd5066b742004f2b,True,False,True,145,stop,False,True,False,True,145,stop,False,True,0
+gsm-1087,259,gsm,math,16384,4b411a627b45f2e3fa8e2c2dd293d69bc89e94f7b18db4991178225207afe868,True,False,True,89,stop,False,True,False,True,89,stop,False,True,0
+records-151,260,records,boxes,49152,b4722f65f86f8d42572712d36b8626dd90162a0f9f276457db0b77357a277c8e,False,False,True,137,stop,False,True,False,True,223,stop,False,False,1
+gsm-354,261,gsm,math,16384,e6079c60016df1aee661ef2d0eb0fb663dd71b3631877c9d1b0e4a05b651319f,True,False,True,96,stop,False,True,False,True,96,stop,False,True,0
+gsm-620,262,gsm,math,16384,38b3e0bfb432830f20743bfa57041324fe6e3faa2b1fee75b24c1db5bbbed561,True,False,True,94,stop,False,True,False,True,112,stop,False,False,0
+records-193,263,records,balance,16384,497975a58ee8748e1eab0fbd6e9668c60815634dfb7f70df29b83188f7a7e7de,True,False,True,145,stop,False,True,False,True,145,stop,False,True,0
+gsm-887,264,gsm,math,65536,3a712711d24ddb282d411e99884bed799abc5f14bc89c73601db8922a2600a95,True,False,True,112,stop,False,True,False,True,102,stop,False,False,0
+lb-66f52567821e116aacb329bc,265,lb,Single-Document QA,24768,b6894276f27c161f174570bbc553f1fe06c626b893cb4e6ef3be288e320eca51,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-671b170cbb02136c067d4f4a,266,lb,Long-dialogue History Understanding,60992,3c9133c6d5914eb3e223092e2281ce4d2168fe36c678683d316d69d942cc9d69,False,False,True,7,stop,False,False,False,True,7,stop,False,True,0
+lb-66ebda775a08c7b9b35e0dcb,267,lb,Single-Document QA,15360,9c0ee286d851917233ae6673863ae8c2ebeaf7b3ca0f0c57153cb57e94325c4f,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-2,268,records,chain,16384,0dc0dfebf4d92d8c3b8ba0c94680feafdb1b8759fe33ce3ada136719b1dd537b,True,False,True,249,stop,False,True,False,True,244,stop,False,False,0
+gsm-120,269,gsm,math,32768,11fe4abc0076d4a43b7ab2cb6209eab03271b902503b675bb7635543084e1287,True,False,True,121,stop,False,True,False,True,142,stop,False,False,0
+gsm-886,270,gsm,math,49152,7c45f7dcd0f0178bd29d2fefc34e31faadfa8dc464070e8cfe704e2f88a170b2,True,False,True,166,stop,False,True,False,True,179,stop,False,False,0
+records-25,271,records,balance,65536,76ddb5d51cce549d7c3301b6d9c518d220a43bb4f01ff9443eb7bd59b1e8e7ba,True,False,True,143,stop,False,True,False,True,237,stop,False,False,0
+lb-672464aebb02136c067d73e6,272,lb,Single-Document QA,129920,792322a7f4bb603de3f8b1fb8f8db982731e59c21ba2b7045bcb2e1e5860f1f1,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-966,273,gsm,math,16384,dcf640e8c852dbbb0a231ecebfc971958b8f48de0dd12c29c4fe242aecc03e32,True,False,True,139,stop,False,True,False,True,152,stop,False,False,0
+lb-66ebd0ea5a08c7b9b35dff57,274,lb,Single-Document QA,80448,690ab19de21fa693077f5d4ad32c99c77b6ca053adbf038fadb643f3193f0adf,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-525,275,gsm,math,49152,452e29207f8349f59d871c4a63a002062bdf49cbdb1894e365812e7920cac677,True,False,True,117,stop,False,True,False,True,124,stop,False,False,0
+gsm-1187,276,gsm,math,49152,7c454ed70cf186ff7574df1fcd02789418df3040d7ff8af7c1360ef62d95849a,True,False,True,125,stop,False,True,False,True,240,stop,False,False,0
+gsm-376,277,gsm,math,16384,d842971d32dc77451fc26bb5bb49bc20d1e398a07967c2d248939534f4e51675,True,False,True,172,stop,False,True,False,True,163,stop,False,False,0
+records-260,278,records,link,16384,55999581473131c1962a166cf1b3f6a441a0e1c280ee614f287f5dc4091ff1e1,True,False,True,378,stop,False,True,False,True,247,stop,False,False,0
+lb-671b2822bb02136c067d5020,279,lb,Long-dialogue History Understanding,118016,93977a6246b1180f75463c471be9648dc2f6ad5b0453fbb5a7da082d02f4693b,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-670fb8dfbb02136c067d2c48,280,lb,Single-Document QA,100416,36a8c8e598ea70029553ccd522db6b751f99b514582be56bf1516c0e1b4d0090,False,False,True,6,stop,False,False,False,True,6,stop,False,False,0
+records-112,281,records,link,49152,d300afa7c72d094ae28b465b611bd44f8158fc139d3ac7fa16c9ca212f60d96e,True,False,True,460,stop,False,True,False,True,398,stop,False,False,0
+gsm-66,282,gsm,math,131072,be008d4ebc89e4c8e6bcec4ae6cd8cf5f9db0f8dc06871d9ac24fe58275ef375,True,False,True,220,stop,False,True,False,True,206,stop,False,False,0
+lb-66fa50acbb02136c067c6827,283,lb,Code Repository Understanding,83904,7dad658c69490c172f39fb54f2c970e037ef0dc3c5d8824be7607b7c6901ab72,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-380,284,gsm,math,65536,60bea63d2e85e210c7d4638edae19c07316a843b4b6c653dee6458b94782ead4,False,True,False,512,length,False,False,True,False,512,length,False,False,0
+gsm-470,285,gsm,math,49152,25b075562aace682f0eaee749e6d9067cba69074f19b2f6a9029a3b30c5b2a23,True,False,True,152,stop,False,True,False,True,154,stop,False,False,0
+lb-66ebc3165a08c7b9b35deb38,286,lb,Single-Document QA,68608,35d5c4ff31fd1b5f2f3d42745aad5ecd1c7d82f63d07b4ad60c4d469291fb3a4,False,True,True,8,length,False,False,True,True,8,length,False,False,0
+gsm-592,287,gsm,math,32768,0eff70f9ae3fd9e5981bb84ad9b8dbaa52cde91c67c5568d2da37de753910615,True,False,True,112,stop,False,True,False,True,107,stop,False,False,0
+gsm-1041,288,gsm,math,32768,e3479b7d7bd4003edb5357601326e6c0bc1fa4da086af46335418ee2a6b89857,True,False,True,134,stop,False,True,False,True,139,stop,False,False,0
+gsm-610,289,gsm,math,16384,b7b29147edcf7fc9573319ca58eb16e30edbae234ddd4f996e960f61fdc4e0e0,True,False,True,134,stop,False,True,False,True,169,stop,False,False,0
+records-306,290,records,chain,49152,02b27ee208b6829b6b02ccdace27db1165553c3db09bd159ccd5a6a105731d48,True,False,True,243,stop,False,True,False,True,272,stop,False,False,0
+records-32,291,records,link,16384,d5bb3a274ee940dfc4e14a2382506fccc0a287e12d25a0da3417930fc70cf788,True,False,True,347,stop,False,True,False,True,233,stop,False,False,0
+gsm-879,292,gsm,math,16384,5579d4dd2d1f7bafdef86e1df7703dbfcd38c9d695bfa03a472d8c7756e21266,True,False,True,103,stop,False,True,False,True,103,stop,False,True,0
+lb-66ee3c6d821e116aacb20f6f,293,lb,Multi-Document QA,56768,1820664a593cd49d2d9a7e0c8c44b0ee856c260f0a0ef769257384180412801b,False,True,True,8,length,False,False,True,True,8,length,False,False,0
+lb-670646aebb02136c067cf85a,294,lb,Multi-Document QA,107904,7ca9f307c0e35b6dd21f9aa8596df4726d1f379fb3fb3c4cf5857c486c1c4d86,True,True,True,8,length,False,True,True,True,8,length,False,False,0
+lb-67078ecabb02136c067d0b89,295,lb,Multi-Document QA,45696,29f2772a62ec5569a034d583c4074822228725e90fed9930e572adef3d5dfa70,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-81,296,records,balance,49152,dd6342e0cbc6fd7be21a3de129b7886c89db2b39bde699c77ddcf47a42b067d0,True,False,True,145,stop,False,True,False,True,145,stop,False,False,0
+lb-66efa5ea821e116aacb23268,297,lb,Multi-Document QA,76800,1038a1d71553b7c5562df2288e838efbf6334a894c60ee0e2c4f28d1b1a3d92f,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-80,298,records,link,49152,b7802981885988a93ce5e0b1f879d3b39bd0f8b495d2fee12a84a89cb3e6e909,True,True,True,512,length,False,True,False,True,255,stop,False,False,0
+records-90,299,records,chain,65536,ea41836f4fe0e74456b7b39aa1a29c42e6ea37286f9c7e4e20a2a52ada3fe66f,True,False,True,224,stop,False,True,False,True,248,stop,False,False,0
+lb-6725db8bbb02136c067d84eb,300,lb,Long In-context Learning,92096,71307f609ab308c0222a5a2cfc409efb8f21220be9ff69c7eebe6b3e27cac990,False,False,True,6,stop,False,True,False,True,6,stop,False,False,1
+lb-66f17aab821e116aacb2772d,301,lb,Single-Document QA,103296,dc1628859d053a081dd42889807ff342233b25ac236d74e581dbfe795ff9eb8f,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-1243,302,gsm,math,65536,819e5b4883772aa5111c779d4e1af8c2c8ceb32d2566199ab2e986f649e082a3,True,False,True,169,stop,False,True,False,True,197,stop,False,False,0
+records-65,303,records,balance,16384,7d708441d5088a8b78420cf8337c8af316ed9e5e5a05601c642d870a38ce10f0,True,False,True,175,stop,False,True,False,True,168,stop,False,False,0
+records-119,304,records,boxes,49152,d0d3c93f3ee8c10197948cfaafb996e079db1c7b712fd7b18636742806dd20d1,True,False,True,137,stop,False,True,False,True,201,stop,False,False,0
+records-308,305,records,link,49152,921b81c2538876fbd65ba9ee08fcabe65f81e58ef83248b801471019d89b5db9,False,True,False,512,length,False,True,False,True,447,stop,False,False,1
+lb-6719bc01bb02136c067d43fa,306,lb,Long-dialogue History Understanding,23616,2943afd2f1e70398e44e3016432c96ba6fbc2223c59f94f73c2dfa6bb2d9325e,False,False,True,7,stop,False,False,False,True,7,stop,False,True,0
+gsm-247,307,gsm,math,49152,686928a5b88fee90670e3a88f20effee59e58bd9c636e867fd083f2a598232a6,True,False,True,113,stop,False,True,False,True,61,stop,False,False,0
+gsm-201,308,gsm,math,131072,8ed77c732103ee3553b326bc8964e9b04dc35e6ed985195a6f8130a7860d074b,True,False,True,284,stop,False,True,False,True,290,stop,False,False,0
+gsm-1044,309,gsm,math,65536,52a1cd67fab1f0b6f00735d819433338223893e4c342181c5c757f858dfa7cfb,True,False,True,178,stop,False,True,False,True,134,stop,False,False,0
+gsm-493,310,gsm,math,16384,fb5be8646769918dee2711a42d1bdeab63f49b981713ceed70cc2ec215e3b3f8,True,False,True,227,stop,False,True,False,True,268,stop,False,False,0
+gsm-1228,311,gsm,math,49152,20721115328acaa34c57b5880b13740cc41f724ec1249e3d60277db2e15bfa72,True,False,True,132,stop,False,True,False,True,131,stop,False,False,0
+gsm-179,312,gsm,math,32768,ab2c2ec178118d758a1926d00ba36ad85681da03ad8c674cbb48d2099c9f18f1,True,False,True,141,stop,False,True,False,True,118,stop,False,False,0
+gsm-741,313,gsm,math,16384,701ea0c106c7598359834309015dd6e2edbce7128ae8adc012a9d49b50c76235,True,False,True,150,stop,False,True,False,True,152,stop,False,False,0
+lb-66f535c5821e116aacb33168,314,lb,Multi-Document QA,129344,dc4c544a99a3848054be6dce99b82630258b547fd1b51e0c4149b8c4bacfa1de,True,True,True,8,length,False,True,True,True,8,length,False,False,0
+records-177,315,records,balance,49152,52771a8468bdd4d7768cd76dc510fbf6f4f77a0d390cfde8fcf6cc5ad908b770,True,False,True,144,stop,False,True,False,True,312,stop,False,False,0
+records-321,316,records,balance,16384,f2d9383980dbb3041e4abb20cf85aacce8e1b4fda335602451e40e0302c79c07,True,False,True,267,stop,False,False,False,True,117,stop,False,False,-1
+gsm-792,317,gsm,math,16384,a4aeee907549808bc5ad00027280ce752969f1f4811e634cb949b51e5a9fa83d,True,False,True,83,stop,False,True,False,True,83,stop,False,True,0
+gsm-1261,318,gsm,math,16384,80d3fd4ec69cfa2baf8f572191c98121fb4c04327ed42c8daee2f35394de26eb,True,False,True,130,stop,False,True,False,True,130,stop,False,True,0
+records-130,319,records,chain,16384,9f26936850bd910e8473f4c6feaabcad2b42477b8f6f0855e730ba22d3d2e177,True,False,True,252,stop,False,True,False,True,220,stop,False,False,0
+lb-671b08c8bb02136c067d4e19,320,lb,Long-dialogue History Understanding,25856,f758289e686dc5cf81b60212b48a646c4d79a5ae8d733e6ab85d8c361e1a050e,True,False,True,7,stop,False,True,False,True,7,stop,False,True,0
+gsm-662,321,gsm,math,131072,b6a2e32b6249c039dda855f30e4efdfc56829555ad1ee3347e72cf667e82ce62,True,False,True,148,stop,False,True,False,True,128,stop,False,False,0
+gsm-141,322,gsm,math,49152,7bae449875901868a3b14b46d51869b016a347b8caacdf12a4f114c4de6b00c7,True,False,True,233,stop,False,True,False,True,202,stop,False,False,0
+records-1,323,records,balance,16384,43a3b08ca1196bd9960290c4075228f2e3fa39c003f85e50f2cb682e8bdacf19,True,False,True,145,stop,False,True,False,True,145,stop,False,False,0
+records-207,324,records,boxes,32768,cb161a795c84318ac1cc0438b6b8ca1af9fd35c26d74d1ae3ac1415992666ed7,True,False,True,257,stop,False,True,False,True,189,stop,False,False,0
+records-34,325,records,chain,16384,ebfb46776294d10906c7d78b8536c73a6e0077dcc3a5a0945f140472675803f2,True,False,True,246,stop,False,True,False,True,258,stop,False,False,0
+gsm-941,326,gsm,math,32768,4d545193454d9c0206868d0e471fb1e6931b88262690271de8619781ea1b0591,True,False,True,163,stop,False,True,False,True,164,stop,False,False,0
+records-110,327,records,chain,32768,a3964109b942a5536e943df2e5b2b0547a0b41975d8197ba38257e9f5a020067,True,False,True,244,stop,False,True,False,True,260,stop,False,False,0
+gsm-922,328,gsm,math,49152,8e03d1aad90b473b5d35df9bf9f93a91f367821aa0c9c4029981612c6298a74c,True,False,True,65,stop,False,True,False,True,156,stop,False,False,0
+lb-66ebd22e5a08c7b9b35e0126,329,lb,Single-Document QA,17536,c5dfcb2979b1e71b960c0feccf83f82b510c17a482bf5c53ff474f0875b9a2d6,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66ec4370821e116aacb1c905,330,lb,Long In-context Learning,78464,6086d15e9adb4d5351ad3e49e5cbe0efd23c17b8dcfc549b2a471caade340bb9,False,True,True,8,length,False,True,True,True,8,length,False,False,1
+lb-6719167dbb02136c067d4025,331,lb,Long-dialogue History Understanding,118976,62ea0fee2083617a3e6b954f34aed60c81cc3b7027889687acb8006ed847a122,False,False,True,3,stop,False,False,False,True,3,stop,False,True,0
+records-92,332,records,link,131072,c1bc4b27d31e98075510fa932ecdd167ba9b534d30ebbdcce8b9de293fab629d,True,False,True,433,stop,False,False,True,False,512,length,False,False,-1
+records-339,333,records,boxes,49152,676ffa56a7c6a5875bf7aaf7448e57bed6a8cebb9ff75fc9f4ec1e154a8502d3,True,False,True,153,stop,False,True,False,True,149,stop,False,False,0
+records-237,334,records,balance,32768,89d684cd6ee0a083ccedb6b4d6ee9d863c83a799680ce1566d0d0611b169b62c,False,False,True,117,stop,False,True,False,True,187,stop,False,False,1
+records-380,335,records,link,131072,2495b91c131d3c603373876d929bc7ee776f60947dfc7290ab717d6c4331566f,False,True,False,512,length,False,False,True,False,512,length,False,False,0
+gsm-261,336,gsm,math,49152,84ee1d088670d8bf80c0fe340755d65a8963ac89c9e39026b88e51733557cc6a,True,False,True,146,stop,False,True,False,True,90,stop,False,False,0
+records-85,337,records,balance,49152,25c2063d4cdc6b1b2c46eba01e1e48a8b4074e36607d389c1d7a40beefb59570,True,False,True,310,stop,False,True,False,True,307,stop,False,False,0
+gsm-1056,338,gsm,math,32768,044f080c5a773a2f3f691e220e650b0d3dff5e2c0d81921fa20aa9deebb35722,True,False,True,232,stop,False,True,False,True,218,stop,False,False,0
+lb-6725d977bb02136c067d8373,339,lb,Long In-context Learning,127744,4a5c0f06f32565150ebb56ed8b73be76d25a94a2f94c93905bb4fcbfdb3ff9f5,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-69,340,records,balance,16384,ca2bfc0fc2b8f14f770e85ceebec490131f8c905286cf90f035f186178d591c2,True,False,True,168,stop,False,True,False,True,368,stop,False,False,0
+gsm-321,341,gsm,math,16384,1d46984ee82ffc2e2051a6fd6277f5ff9660fc678b962cb7ab15f76aba1cc29c,True,False,True,103,stop,False,True,False,True,101,stop,False,False,0
+lb-66f8c6b4bb02136c067c4480,342,lb,Multi-Document QA,12992,40ba4fd6e41ede49b9c15467301517c31beb81a837bc37f3929dedfd800fac23,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66ece358821e116aacb1dc08,343,lb,Long In-context Learning,26560,f41c5984f7e06a3c2ec1ab58b57049f58d23f3bbad7f0e41a20bf4764ee492a0,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-202,344,records,chain,16384,63c48ed766fdc45710cec8d0707b7c5930c08cc7685bb92a8cbb59f6636c7bb4,True,False,True,224,stop,False,True,False,True,215,stop,False,False,0
+records-267,345,records,boxes,16384,12524813edb6eb23e62aa124095bde309d93770643ac7538118cbb822b108794,False,False,True,253,stop,False,False,False,True,189,stop,False,False,0
+lb-66ec3644821e116aacb1c312,346,lb,Code Repository Understanding,101952,ef4905e2b55c4e4c15f275f23e2d7131941df1b68d44e22f30dc2a7b7b9b8915,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-314,347,records,chain,65536,07cce1aa2c6634eb6bf8404c98a07de839f0babfde2af67fb71bdd0f5f609075,True,False,True,243,stop,False,True,False,True,220,stop,False,False,0
+lb-66ebed525a08c7b9b35e1cb4,348,lb,Single-Document QA,23872,fc93ad06f304320ed40f77f83b5a586d02e963499efe55d1247d0bc5dbaf7b9e,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-272,349,gsm,math,65536,f66555b3a6fe396da4f40fcc2585262012f200d4f8d72841f3b52dfff30f7ed0,True,False,True,99,stop,False,True,False,True,133,stop,False,False,0
+lb-66ebc7445a08c7b9b35df155,350,lb,Single-Document QA,26560,50a6eb858a0e406da22fbc8ad550f29d6d44a505dc876674ab7d2afa18fc5f92,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66f8d84cbb02136c067c465f,351,lb,Single-Document QA,25408,ab55b476a95addfe5b0101336dec80a4f347984bfdd390f0c08eef367f1e6b4b,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-1287,352,gsm,math,131072,fa722f3eac5e29296587f27f86e817ced43e9e07f376d8f911e57757a3dd7d62,True,False,True,198,stop,False,True,False,True,159,stop,False,False,0
+gsm-7,353,gsm,math,16384,3feaf5cc4184bba3bf07b9c2c8229d733c22602cc3ef386cf22681591db5b8ed,True,False,True,152,stop,False,True,False,True,158,stop,False,False,0
+records-287,354,records,boxes,131072,4f6dce91ec0f495ffe72d4b04e28c1b4e33d28f36c1c96c20b16938a75000139,False,False,True,165,stop,False,False,False,True,168,stop,False,False,0
+records-36,355,records,link,16384,a3984983a0930da1d8c30248541247862c09d28037a2b2b34086f19d04e3d4ec,True,False,True,397,stop,False,True,False,True,245,stop,False,False,0
+lb-66ed875e821e116aacb2023e,356,lb,Multi-Document QA,61888,a3dbd3c1ac3c300ce3ab630e69b1a3b1df23d943c0e230a94bd152d525f2c7bb,False,True,True,8,length,False,False,True,True,8,length,False,False,0
+records-261,357,records,balance,16384,aff0524ce7d23a1853910ec6a0440b1b07e36b094850ba83a565c59738874306,True,False,True,151,stop,False,True,False,True,144,stop,False,False,0
+records-61,358,records,balance,131072,79fe28161439d9efe334252453a7ec8104a6f6e5f2920abf4266f4faa26a36bb,True,False,True,215,stop,False,True,False,True,143,stop,False,False,0
+gsm-234,359,gsm,math,16384,91efad45c4fc60b6c22fe7b7f4f224c42157552df3101384a4a11ca4a16bebba,True,False,True,122,stop,False,True,False,True,196,stop,False,False,0
+records-296,360,records,link,16384,7a56a8443f628500b131291304e3dd3144794cee19d5dd3d5d490c4b9aff7bc0,True,False,True,443,stop,False,True,False,True,389,stop,False,False,0
+records-274,361,records,chain,49152,12e9593c30416a53a0191b132ae70686ccbfd32d912978a42382489effa717a3,True,False,True,228,stop,False,True,False,True,223,stop,False,False,0
+lb-66f19f04821e116aacb27bab,362,lb,Long In-context Learning,81280,b219b7b5dba7165705d060e45321e381f27bf6cee7230e8bb5cdf4475bc5c2f3,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-349,363,records,balance,131072,4201e5b5cb4abb25666af6aa58f9b4238c71241d5fdfd8ed90d45aa5805dbabf,True,False,True,219,stop,False,True,False,True,217,stop,False,False,0
+records-50,364,records,chain,49152,9bbe31545fb81eb6b592f3906e5afea7fc423dc089da94e4ef30837614a291d3,True,False,True,233,stop,False,True,False,True,224,stop,False,False,0
+lb-66f6909bbb02136c067c2380,365,lb,Long In-context Learning,40832,c3f335a6b19068f8759d5c89060b55b45365ad57933564e2d8791ae4a6efaa3e,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-282,366,records,chain,65536,c202f132c2f0c52b004f0a642f7376d5c13e19ee73a649101a804086568e0d36,True,False,True,274,stop,False,True,False,True,271,stop,False,False,0
+records-219,367,records,boxes,65536,73bdd6e64a3274f6f47f52d139b8a03a3310ad172b989c8f4db4b794b54a2e74,False,False,True,112,stop,False,False,False,True,106,stop,False,False,0
+records-175,368,records,boxes,32768,f2b75f69fcc2cdea804827802f06c9de07b78073396ae3331be46c5f30ae4ca7,True,False,True,303,stop,False,True,False,True,212,stop,False,False,0
+records-338,369,records,chain,49152,0ac8a186026cf8686662cff58eb1bddea98bd72db1a61dc7484adfe919311664,True,False,True,244,stop,False,True,False,True,255,stop,False,False,0
+gsm-1146,370,gsm,math,16384,25d96516694e6b09b65ccf5b7c66d3e79013ff9f938803b0408da402d97de71d,False,False,True,143,stop,False,False,False,True,142,stop,False,False,0
+lb-66ebbe4f5a08c7b9b35de533,371,lb,Single-Document QA,17408,04f0fae8837aabc35ef0782517cd4511ab2fb78f1574a6d7cc8d5aed5376cd7d,False,False,True,3,stop,False,False,False,True,3,stop,False,True,0
+gsm-639,372,gsm,math,32768,927f5ecb82ec69cc6bf589d009d49be016cdecd125e45f4d367349b1729653a7,True,False,True,86,stop,False,True,False,True,86,stop,False,True,0
+gsm-1260,373,gsm,math,16384,2e4e830067dc995353e6faa43b93be81699869472e04480c16466afea9f145a8,True,False,True,103,stop,False,True,False,True,103,stop,False,True,0
+gsm-596,374,gsm,math,16384,99670bc90c6ad487e0c3370e64496070b1f017d479f26836127bac1b92425074,True,False,True,134,stop,False,True,False,True,149,stop,False,False,0
+gsm-327,375,gsm,math,49152,5ad7e1d15d0e813037a3fc193cb2137c18d4e6041a2ddecf6ab62dcb2d41aa83,True,False,True,242,stop,False,True,False,True,238,stop,False,False,0
+records-256,376,records,link,16384,a505d13dbf51140764698f016b74897f24308145bf4dff62d5eec77d90a2679d,True,False,True,396,stop,False,True,False,True,192,stop,False,False,0
+records-87,377,records,boxes,49152,b987a652fc2201389ec7dc627da34de17fa04a257d15ee3d78fca7a51d950a16,True,False,True,113,stop,False,True,False,True,199,stop,False,False,0
+records-15,378,records,boxes,32768,f4c42b2ef72fd945b162bc3b65b4d2f2f5617da513279f24e9d02463f3896c58,True,False,True,203,stop,False,True,False,True,189,stop,False,False,0
+gsm-464,379,gsm,math,32768,7ca1aad4f339af47792bc818b60027ae43d0a6afa63b7eabc93269017d4df370,True,False,True,103,stop,False,True,False,True,103,stop,False,True,0
+lb-66ed23ce821e116aacb1ee84,380,lb,Long In-context Learning,105600,ccae4c2eb78440bc9fa856024296f6a547611a4364a1591641d27f296b1daf3f,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66ec0874821e116aacb194a4,381,lb,Multi-Document QA,39680,230f13ee4cfaa7cdd43abdc0184d6b429367f9c39d3483dc0e3d376749ab021c,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-290,382,records,chain,16384,5514e8b05ce7247d670ce38f351adfc2c99cd0fec31c11d0c20779741c2bdcc7,True,False,True,220,stop,False,True,False,True,238,stop,False,False,0
+records-229,383,records,balance,16384,953214d6f9f1e46e8340a4a6e2bd44733ed6f541512a9e8312980f0504cb8e38,True,False,True,144,stop,False,False,False,True,229,stop,False,False,-1
+gsm-95,384,gsm,math,49152,c1914c8bb7cb6e1f8c3993927b9a9a9ae3984f37cb56018033d937f4981ac6d9,True,False,True,181,stop,False,True,False,True,180,stop,False,False,0
+records-241,385,records,balance,49152,84b6b91e6541c0508fadc6edc3d9fdb5ab8f4e0c4fc61af61ba367d57b87638f,False,False,True,146,stop,False,False,False,True,336,stop,False,False,0
+gsm-560,386,gsm,math,16384,54687729f02d77cc2429deddb1fc020b34e2186302e3711b95f2fa6eecb2782e,True,False,True,114,stop,False,True,False,True,110,stop,False,False,0
+gsm-171,387,gsm,math,16384,24e41315296df08e4b0ff2e7fa7b0ce538a6b9c20dcc730eab25dd8d333fd296,True,False,True,104,stop,False,True,False,True,104,stop,False,True,0
+gsm-726,388,gsm,math,131072,5d14392a444787269e1a5d94fab5c8363c1969e0c51e4950891fcd57794a42bb,True,False,True,137,stop,False,True,False,True,139,stop,False,False,0
+lb-66f3c1ab821e116aacb2ead1,389,lb,Multi-Document QA,46144,14a66bc00ecaadba54aa1a8fb327549c75581c1aaa0162558bdc5cf32a3b3324,True,False,True,3,stop,False,True,False,True,3,stop,False,True,0
+lb-66f55d66821e116aacb33734,390,lb,Single-Document QA,16768,d87b2fffc66543a6f7a7282a8b7d3793fa22c3243b30cfd40f0672387a6c5c65,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-20,391,records,link,49152,be55116e6c67698d6db9a885829304322bf18117089e05e9a029b54dddbe02a4,True,False,True,277,stop,False,True,False,True,312,stop,False,False,0
+gsm-432,392,gsm,math,65536,c429bdac7f1d521f4442b0e1e7a931b49c93d897e1453e71760f5fd0119966da,True,False,True,116,stop,False,True,False,True,121,stop,False,False,0
+lb-66f53892821e116aacb33225,393,lb,Single-Document QA,57856,142d2030876440786c9dc71bf273b210af1e8770825661bf9d052697d3a38a4d,True,False,True,3,stop,False,True,True,True,8,length,False,False,0
+gsm-302,394,gsm,math,49152,aa76572bb2063792240c7caa33118f18e145ba05d5978cc18bbed389a0b4d918,True,False,True,87,stop,False,True,False,True,136,stop,False,False,0
+records-332,395,records,link,32768,e8a35d67355632efeb8af6066e3d24c17adceeb38cc6aa052057aa424b8540d6,True,False,True,511,stop,False,False,True,False,512,length,False,False,-1
+records-160,396,records,link,16384,4577f66183a9b300b345bda78a677d9b1cd5a325eff3ee297b3ed495e725d4f8,True,False,True,412,stop,False,True,False,True,342,stop,False,False,0
+gsm-927,397,gsm,math,16384,2ffbb3eda12143c6c54fd776589f2e6c7d7bb2f5653511d662415ec18cbcae38,True,False,True,208,stop,False,True,False,True,221,stop,False,False,0
+records-302,398,records,chain,32768,eea00ac56cd2c7f9e810eeef8b98376b1b3b30005ad1b74fb693295306b9b7b0,True,False,True,244,stop,False,True,False,True,347,stop,False,False,0
+records-377,399,records,balance,65536,075e356dbbcc38f0ed75469b1546f8a8b1458900e19ebf5840374e89aa4e5d3e,True,False,True,149,stop,False,True,False,True,288,stop,False,False,0
+gsm-984,400,gsm,math,16384,88e5a7038939d5860f526afb2233074fb62cbf6095c83d7e93f41e7678a6baa8,False,False,True,452,stop,False,False,False,True,358,stop,False,False,0
+lb-67286ab8bb02136c067d92e4,401,lb,Single-Document QA,86720,51e5b028742691377e28efaf2db3db79812bab78782897aa52074878dcbfd08a,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-1182,402,gsm,math,65536,7b1016e975c73a72283429fb41dabe53a6c4d86eb72953b8fbc0658e89f50220,True,False,True,170,stop,False,True,False,True,126,stop,False,False,0
+gsm-926,403,gsm,math,16384,32085eb319fdd65417c44838d1b23ede4505ba11dab18852d83fddfc1c0d589e,True,False,True,259,stop,False,True,False,True,265,stop,False,False,0
+gsm-106,404,gsm,math,49152,8bc7f8a485f11ac5578f97c5053c5ba0bf6cc09225dabc5aa8d07dba473317a8,True,False,True,241,stop,False,True,False,True,283,stop,False,False,0
+gsm-1166,405,gsm,math,65536,bad3ec7654a0aa28781a53c0e563e9a839d090081ff222fe32492abe1fd37867,True,False,True,223,stop,False,True,False,True,219,stop,False,False,0
+lb-66f2616e821e116aacb28e0c,406,lb,Long In-context Learning,122240,f28bf48b0ed812abdbde6e95b393d194561fc09e566af44a96b8ff46f1f8250b,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-55,407,records,boxes,49152,dab8d5b36a64195534f34e0e63b9877d2237030ff42842db8bdc03c67a052fc9,True,False,True,138,stop,False,True,False,True,137,stop,False,False,0
+lb-66ec0f7f821e116aacb19dde,408,lb,Multi-Document QA,38720,bf7f7aaace7aa51152c74afd3af1a55acfb5bbc529b2a13bb1b1d26b37dd0a07,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66f53f2b821e116aacb3335a,409,lb,Long In-context Learning,40640,9234895e28f6f3be2fa2c31479189bf708b453f77d4d20bf141b9146c726e8ea,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-495,410,gsm,math,16384,2a1582d9e798d08c4abb92891b5f9c6e344121c3009197e96ab6129e5e53aa6d,True,False,True,71,stop,False,True,False,True,71,stop,False,False,0
+lb-66fba2bcbb02136c067c8112,411,lb,Multi-Document QA,48896,d594be0f656fd7de536c8efd6d9b14a21b0b986151a19919206446e6024959d3,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-18,412,records,chain,49152,635f8cd15b853e122bc8aeb8650b56d9ba67caae660e24bdc94b08a2bff2d01f,True,False,True,204,stop,False,True,False,True,218,stop,False,False,0
+lb-671a4444bb02136c067d4a40,413,lb,Long-dialogue History Understanding,116288,5f5891fb70962b40e50ca9ea1ba792c1cdb75762ad0b33b0c8101aee979d25ca,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66ecf139821e116aacb1e0e1,414,lb,Code Repository Understanding,53312,ac7cc4cbd00183ee858c3c8e2917b7be805294f6bfc388a65d1da11dd62b53cf,False,False,True,3,stop,False,False,False,True,3,stop,False,True,0
+lb-670cf163bb02136c067d26b6,415,lb,Single-Document QA,94656,5214d5fdf54e1a5c29a9ebe0c10440ef81ba380256329a38e055d3e28d3c5475,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-191,416,gsm,math,32768,70cbdebb54f82337a75d4a61fb0e5c981ba0636cbf80f4a4fe39b1e7be041d50,True,False,True,81,stop,False,True,False,True,146,stop,False,False,0
+records-127,417,records,boxes,131072,134b1ceb2ac56fca299a72f0a614b6f5a8d93eddfaab7aa6b3e4ab977c1e6881,True,False,True,131,stop,False,True,False,True,133,stop,False,False,0
+records-197,418,records,balance,16384,7311a9352c5a2f2fdab680a42e08484834defd96d7ac9b2affd1dc8701c239aa,True,False,True,181,stop,False,True,False,True,175,stop,False,False,0
+lb-6725d92bbb02136c067d833c,419,lb,Long In-context Learning,127808,a7273a78aa9cd10e5a14f3b9c97091a6dd1d63a21572c88fc83f9b896b01893d,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66fab4bfbb02136c067c754c,420,lb,Multi-Document QA,15744,b17a342d71205facc4421cb41b93ea2459823da7adf17928c03d11f28099c6ce,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-677,421,gsm,math,16384,3974370248bd54e268aef844df3133f24f5d1c8f73f671bbf7e4c16cea429ed9,True,False,True,68,stop,False,True,False,True,65,stop,False,False,0
+gsm-803,422,gsm,math,32768,d6a94d5b734e0d24502a74d6f759add93889beef61b37cee68d9d116417e5967,True,False,True,228,stop,False,True,False,True,224,stop,False,False,0
+records-14,423,records,chain,32768,c31e6a32844dc2c62811e1e486969fd579d7432277736f6ac912b6fc88040696,True,False,True,278,stop,False,True,False,True,273,stop,False,False,0
+gsm-1020,424,gsm,math,16384,cb463c1315243a4199bd1756bcfe67cb53a5b8f9fec9027618ce0c7005f6e0c2,True,False,True,119,stop,False,True,False,True,113,stop,False,False,0
+records-200,425,records,link,16384,61e351ce7c5167000cffd4fc8d56d59ff7a9a059bf6b0a72a5fe203dcb87bae4,True,False,True,177,stop,False,True,False,True,179,stop,False,False,0
+lb-66f3ad93821e116aacb2e29f,426,lb,Code Repository Understanding,33472,bf93bef24ca3cf0308b2d4bbbcabf9c0fe8c122327b809ce0c55f9b8e71119b7,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-671b3cabbb02136c067d5252,427,lb,Long-dialogue History Understanding,42880,fb044508ce8676aa620aff4771d229d598d198e309ea48b7d1874bdcb1aae08d,True,False,True,7,stop,False,True,False,True,7,stop,False,True,0
+lb-67286795bb02136c067d92ab,428,lb,Long In-context Learning,92096,2a471ef79c08d58c5878aa267d44875c872289a6683a768f2c8cac45a9f517a5,True,False,True,5,stop,False,True,False,True,5,stop,False,True,0
+lb-670fb882bb02136c067d2c1d,429,lb,Single-Document QA,100416,baec11bc6ba66ffa6e4d2ffb1ed8eb107e1199489439003c475b47915111ccaf,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-159,430,gsm,math,16384,dd5e9fd2b722b5a3735d4f686e0b095c87e9f0ce38d6035317553614a04da123,True,False,True,179,stop,False,True,False,True,182,stop,False,False,0
+gsm-71,431,gsm,math,65536,4dc29aa17b003446feca4a3b56b54128917ef3a792d36302d6f8a2005dbb0579,True,False,True,74,stop,False,True,False,True,75,stop,False,False,0
+gsm-919,432,gsm,math,16384,b934ba2a9bb46328a4992a6b0654517352c8df8b70722726b9ba96fdc3f06f49,True,False,True,120,stop,False,True,False,True,137,stop,False,False,0
+records-68,433,records,link,16384,8afa2bdb12b01e857ea0c4a5a7e3f580eea1a6651d63faed973e9f57f75dffa9,True,False,True,416,stop,False,True,False,True,300,stop,False,False,0
+lb-66ec2df6821e116aacb1bb7b,434,lb,Long In-context Learning,102784,b97664b3d74768ff5266f9bb8006ad8bd6a36d33eaccbc1332d022346212840f,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66f2b11c821e116aacb2aeb6,435,lb,Single-Document QA,90816,c7fee5e4c9e280d8aeb04bc21ca1cef75818f00652eb0554997b5b4dc09c9b44,False,False,True,3,stop,False,False,True,True,8,length,False,False,0
+lb-66f37635821e116aacb2d017,436,lb,Single-Document QA,18496,bb7e9653ff91a795cc982542b4c33074a8b1902128b920423ee4f74fdc158766,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66f245cc821e116aacb28698,437,lb,Multi-Document QA,10432,3e2fe3771273cc95a9fe962d13f80fa0c30113383e63452c09b78c6339fec7cc,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-6725dd39bb02136c067d861b,438,lb,Long In-context Learning,94912,1ca8282d2c3d5827ed80746c1f60e02ce26ef6df0ed00b525fdf20c7cf3f19f7,True,True,True,8,length,False,True,True,True,8,length,False,False,0
+records-336,439,records,link,49152,aefc65154bab8abf979830b79da9e6b8452957d24fe1cc5d74011a8efd1f80ea,True,False,True,481,stop,False,True,False,True,460,stop,False,False,0
+lb-6713066fbb02136c067d3214,440,lb,Long-dialogue History Understanding,23488,5161a50eba94a4d6686c53db4fda8388a6008b20cd449546e3c7769ab345555a,True,False,True,7,stop,False,True,False,True,7,stop,False,True,0
+records-366,441,records,chain,32768,1d044378ac11cc860a03b2de42590cf139e3acc81a10bb8abca62eb6fe16e339,True,False,True,237,stop,False,True,False,True,245,stop,False,False,0
+gsm-880,442,gsm,math,65536,e70fa9f83f40504beb7a8f32487e39c64abbdcf7a6c863fe058a5209e0fbf765,True,False,True,96,stop,False,True,False,True,97,stop,False,False,0
+gsm-102,443,gsm,math,65536,644100607a271c7c8b5b02f8dee117859d607182d1a77d857291ee109e90f01c,True,False,True,298,stop,False,True,False,True,298,stop,False,False,0
+records-373,444,records,balance,49152,977f53db86347b0cc2d69b12b1e6e8c489ad41c70811f05693ea83e3aa40fd69,True,False,True,153,stop,False,True,False,True,224,stop,False,False,0
+lb-6725dabfbb02136c067d8450,445,lb,Long In-context Learning,92096,615c247d3711f73f9bae5a3b309808a7b9a394948b7e56f291a46b345e8b8bf2,False,True,True,8,stop,False,False,True,True,8,stop,False,True,0
+records-3,446,records,boxes,16384,a4781b81979f61772a0074c99f1e8726367be2abb84fb26f06d1b14f71f8e95f,False,False,True,197,stop,False,False,False,True,376,stop,False,False,0
+gsm-235,447,gsm,math,16384,6234c92cc26233c7c0a03c2ad2d2fec4434dc9bafee8d12918b4cb60336e1c69,True,False,True,77,stop,False,True,False,True,79,stop,False,False,0
+gsm-1218,448,gsm,math,131072,7a898b00659d6f826bf172f4d9c92348a0d9327d33cf2ea722f1992075d358c5,True,False,True,395,stop,False,True,False,True,373,stop,False,False,0
+lb-66f3b843821e116aacb2e692,449,lb,Multi-Document QA,32448,8308e99ecb489d9575007f45f64f7fc884d55c6eba718c8ce61c909228ede181,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-913,450,gsm,math,49152,279695adb1f24fe8f2fd419be8f8721631f2069c46eb5e7c1620f7aa028f0f76,True,False,True,227,stop,False,True,False,True,211,stop,False,False,0
+gsm-25,451,gsm,math,49152,83126a21f98eb15bc3aa0b291bf7d6a6965f614c8a4c9d22b9fcb3a4c647a8ad,True,False,True,133,stop,False,True,False,True,230,stop,False,False,0
+records-66,452,records,chain,16384,8d81d0765218cd3fe84c942813b9b1008c07e27ec3d91976a71d8320b51d7e0c,True,False,True,211,stop,False,True,False,True,221,stop,False,False,0
+records-154,453,records,chain,65536,e3d4b94fdddebcca5c06370e5531e0e0345ad1be01e52df5cff73b905b97f2e2,True,False,True,178,stop,False,True,False,True,257,stop,False,False,0
+gsm-686,454,gsm,math,49152,3a1f7dc86cf7cc3ec826310e682986e6d04f837dda71b41d3d2fecc2939b0dae,True,False,True,79,stop,False,True,False,True,170,stop,False,False,0
+records-48,455,records,link,49152,bab09a7203218a544bd2048fc86aaf603cc13673b49f7c67a31ba4f2c309060f,True,False,True,415,stop,False,True,False,True,314,stop,False,False,0
+lb-6704e10fbb02136c067ce1a0,456,lb,Multi-Document QA,130304,b172ecd715d73b163351fa0b098e6631d5b76df9532bbc680ec55eb9692be873,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66ed1556821e116aacb1ea14,457,lb,Single-Document QA,22784,c74aeff6e128e82c9bacdbd7a3f8641cbf2242b3c63dafa7e3158633d2d24943,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-1193,458,gsm,math,131072,bf5caef479e2c99cd54c46c0945e23e177b471c1e188f46d03b0d596bb7785a7,True,False,True,158,stop,False,True,False,True,135,stop,False,False,0
+records-180,459,records,link,49152,e113e26e8ec6532c3a36817beddb8551e76d9097596c4317c02505c690e6a8a2,True,False,True,318,stop,False,True,False,True,226,stop,False,False,0
+lb-670fbb1fbb02136c067d2ca4,460,lb,Single-Document QA,100416,5955e92593f60d0becdbf6715dc746660e2e2b41edf282fb7a5348a036cd0394,True,True,True,8,stop,False,False,True,True,8,length,False,False,-1
+records-73,461,records,balance,16384,bbd93edbad9363e48a2d97308808f4bb096d591a51bcff966a6b186583419d06,True,False,True,145,stop,False,True,False,True,149,stop,False,False,0
+records-24,462,records,link,65536,bb2c8e455b8989385bbc56233f354c328974408a31efb5e7f35da27373c236b7,False,False,True,281,stop,False,True,False,True,257,stop,False,False,1
+gsm-293,463,gsm,math,49152,10e418b9d5ea96ed1c00e167173a925b596b95745bcc084ec8702013b930ef6e,False,True,False,512,length,False,True,False,True,234,stop,False,False,1
+lb-6719d65ebb02136c067d45dc,464,lb,Long-dialogue History Understanding,117184,5f5f8d32b1b7832ac8c3e490a7d7dfff714d322b003f357ba210fb9f6b63e77b,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-51,465,gsm,math,49152,9740e610bfca8e841fdb1441a2422606f4606414fad734be460e7e697b15950c,True,False,True,118,stop,False,True,False,True,126,stop,False,False,0
+gsm-414,466,gsm,math,16384,c768590b5a30aa275c1799b9a2abb2b93305b93b70b630b2939a33c1645a82f8,True,False,True,144,stop,False,True,False,True,135,stop,False,False,0
+lb-6725dda1bb02136c067d8654,467,lb,Long In-context Learning,127744,37fa2609acf30661bb975849ab357a753cee957451ab59dc13c7cb195977ac70,True,False,True,6,stop,False,True,False,True,6,stop,False,True,0
+lb-672864b4bb02136c067d916c,468,lb,Long In-context Learning,94784,7015e610666da0d97cafd74a92f4d2a082c7dd547f00a35c93ba4097f022c013,False,False,True,6,stop,False,False,False,True,6,stop,False,True,0
+lb-6725db01bb02136c067d847f,469,lb,Long In-context Learning,92096,46ae75b98ad79057b6894645f09485ee397b7d30fa560e1696bff62bb4ccf82e,True,False,True,5,stop,False,True,False,True,5,stop,False,True,0
+lb-67062fbfbb02136c067cf66a,470,lb,Multi-Document QA,20352,f2678619b90d6a5a71e23b75b5233e2b06ef006ca105cf67ac575b944d2f3680,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-109,471,records,balance,32768,3e3ce9405f6ca906d6f67287982aa69f883cbac951c8e2e4221df6d318872d0a,True,False,True,145,stop,False,True,False,True,260,stop,False,False,0
+gsm-933,472,gsm,math,131072,761dafb35da55e7f04dcbbc35f828fcccf08572b154526fb648e4f4eb043479d,True,False,True,191,stop,False,True,False,True,195,stop,False,False,0
+records-79,473,records,boxes,32768,0f50890321b8519fa64a03627515aa465c97f3589ca171afcd3802e0a31a624b,True,False,True,470,stop,False,False,False,True,201,stop,False,False,-1
+gsm-70,474,gsm,math,16384,e7120e3f4b5ff6d13d3785af79ee5d5c3765254da9b34a295869029a552ed9da,True,False,True,163,stop,False,True,False,True,154,stop,False,False,0
+records-132,475,records,link,16384,741712c3be7dbaeffa16d2e6bc40a59c8652e3c46af00ca6858610d6dd87aaea,True,False,True,446,stop,False,True,False,True,438,stop,False,False,0
+lb-66f578fa821e116aacb33c58,476,lb,Long In-context Learning,25920,a32e670002ecd6dd28fbbe207429a27a0a863821aadfda0bb4eecca47163feaa,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-5,477,records,balance,16384,eae533166a7743caa4975143f3efdf451c82d6f314d42a3010510609a967c53f,True,False,True,145,stop,False,True,False,True,117,stop,False,False,0
+gsm-178,478,gsm,math,49152,a982551aa29e3068dd4f1d904423e8b5975a3a8208d9c3745453937af6cffc5d,True,False,True,175,stop,False,True,False,True,137,stop,False,False,0
+lb-66f7a96cbb02136c067c3255,479,lb,Multi-Document QA,43968,354d758a59f7c64b0e480954c58da5b08f67ae7262f7477ed80699ea49a16e15,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-262,480,records,chain,16384,b9625e2ad34bd347181d09729757cfcb4ef747f1f5c586ea6525c13549913f67,True,False,True,243,stop,False,True,False,True,211,stop,False,False,0
+records-29,481,records,balance,131072,e9152c402f43e2c6fc5820157deb44a7a4be7ce83382bf8dbdfb5df838cb3fff,True,False,True,216,stop,False,True,False,True,240,stop,False,False,0
+records-285,482,records,balance,131072,808cc1ed2f016564c8945208fa8e975426f59a39379b090eff51c0e4b5badce3,False,True,False,512,length,False,False,True,False,512,length,False,False,0
+records-23,483,records,boxes,49152,c456a33a9358b1048a9cc64c8dd4b9c69195e9f353348770393da5b13e779773,True,False,True,203,stop,False,True,False,True,203,stop,False,False,0
+records-137,484,records,balance,16384,a60e588768570990146c7c5d4ee581feaca8c9d4dcc7db6f3736de5b64db54b0,True,False,True,149,stop,False,True,False,True,145,stop,False,False,0
+records-150,485,records,chain,49152,f3b7eae024f93ad716112023e6524c44fd66f9f7901e1cf11c56728b407d78af,True,False,True,225,stop,False,True,False,True,238,stop,False,False,0
+records-208,486,records,link,49152,5dbb9978ea7b27d89394eb957ce8f6264f0dd231767efd1f7c4329a83b72ffcc,True,False,True,459,stop,False,True,False,True,428,stop,False,False,0
+gsm-783,487,gsm,math,16384,2323d6ffa4f079cb677edf60ca3c4a679bbcef40cd61d19fc220c6364ae4c5ee,True,False,True,229,stop,False,True,False,True,232,stop,False,False,0
+records-59,488,records,boxes,65536,6cdc1b885b93d8d08338d2271cf171326e04c8b5ddd556cdaeb2241724de857f,False,False,True,394,stop,False,False,False,True,502,stop,False,False,0
+records-319,489,records,boxes,131072,a4d27debb4983ff59deb973f401bdaa49cc3ee2c00866a09a3e4f62aec576254,True,False,True,161,stop,False,True,False,True,209,stop,False,False,0
+gsm-1161,490,gsm,math,32768,7c7dd4692b331851f9b8f380a2166caedd03a5f5e3283a1888df1d57a87c5391,False,False,True,268,stop,False,False,False,True,290,stop,False,False,0
+lb-66f3cb88821e116aacb2eeb9,491,lb,Code Repository Understanding,102016,60bfb8cb73fec1d5bb821395320835625cf97e277e54c59bf020f0820f019b74,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-1294,492,gsm,math,65536,019ab002bfd42c9bbdacb4bb96ead9799ad0812266267794065a9fab15f53239,True,False,True,173,stop,False,True,False,True,151,stop,False,False,0
+lb-670fbbd0bb02136c067d2d04,493,lb,Single-Document QA,96960,c6fb0e772b703e1e99079842fb442bf1e711077aec6eda00ac7819080465023d,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-97,494,gsm,math,49152,b92e24bad7190e812dbed6b9aba78da259668bb9105b8f828bf361b5405945aa,True,False,True,242,stop,False,True,False,True,220,stop,False,False,0
+gsm-1096,495,gsm,math,131072,fd8238ada387cf8f7dd45a1a95c5fc6ddd85379a5bf1ad119de6513ece8ee836,True,False,True,171,stop,False,True,False,True,170,stop,False,False,0
+gsm-725,496,gsm,math,16384,aa7a47abd25b2a115024bb1e3e9a0e15c31310d5d1383cdeff3e936b03a7c95b,True,False,True,216,stop,False,True,False,True,237,stop,False,False,0
+gsm-498,497,gsm,math,16384,e7610fc3b45ebdffcfd4969ea7051fd4bd54bcd69491cb887f572c9fbd7b89e6,True,False,True,97,stop,False,True,False,True,97,stop,False,True,0
+records-268,498,records,link,32768,e2515a9b9d9cb813859b7ad81d31b90a997256ff686b3a490dc7a3ab00bb24df,True,False,True,329,stop,False,True,False,True,259,stop,False,False,0
+gsm-208,499,gsm,math,32768,6a6edfe3178bb45c9842f4bba69070418b727ee3b2a295fe9c64bfd4437f0909,True,False,True,151,stop,False,True,False,True,151,stop,False,False,0
+gsm-1108,500,gsm,math,65536,654cfcb54c5283821770839fe95bcf8c9850a1d402241ca0bfe935e5234f67b3,True,False,True,67,stop,False,True,False,True,66,stop,False,False,0
+lb-6723a770bb02136c067d7233,501,lb,Single-Document QA,113408,400f2106d14be6db503e9f0708336936ded04bf88b289ce604799f6aa4dce483,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-286,502,records,chain,131072,b27ba2b8246d56f8e9331ae315321c5416598631581a8045bcdb4c665c557ce8,True,False,True,315,stop,False,True,False,True,307,stop,False,False,0
+gsm-936,503,gsm,math,16384,bbec8f7cd47d607448dc4aaacebaaa51186f80a4b7c6935699666661ab6672d5,True,False,True,208,stop,False,True,False,True,228,stop,False,False,0
+lb-6725dc6abb02136c067d8586,504,lb,Long In-context Learning,94912,24560091445ebf783584d74b08bf09c2a30cebc3d339a7dd3dd47cdef8cc503d,True,False,True,6,stop,False,False,False,True,6,stop,False,False,-1
+records-255,505,records,boxes,131072,a3371d28e60016953adcaebb4acc651d39311099ca9635a94784f42e983050af,True,False,True,201,stop,False,False,False,True,120,stop,False,False,-1
+lb-66ed0cb0821e116aacb1e6c1,506,lb,Single-Document QA,43968,f97d1032761471603497f597df4ba1afd919ceda65dcee6e95403d4eb2185466,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-11,507,records,boxes,16384,7370ab62a25525d27c307a1203e10c867128be4e1ec5a59a1e7a884928525cf4,False,False,True,204,stop,False,False,False,True,225,stop,False,False,0
+records-232,508,records,link,16384,729a14a9d82fddb6eaf9c1f909305a8736a6d671987817342ba040cb9310bed5,True,False,True,265,stop,False,True,False,True,282,stop,False,False,0
+lb-66efa466821e116aacb23219,509,lb,Multi-Document QA,48640,d997dd5ade4421637fd3a84f1f4b5cae9ff5f3966c05acc6dfa039f3e87c8138,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66f10d67821e116aacb268d0,510,lb,Multi-Document QA,18496,3347302d403656db1167a01d7c29b22cf10ae1b14e21214e11297a50bc22ba9c,True,False,True,3,stop,False,True,False,True,3,stop,False,True,0
+lb-66f950acbb02136c067c5021,511,lb,Single-Document QA,64192,6fc30f47ef98fc71427802ae518d317844f219e5ae282e73c44a68b4af9f13e0,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-203,512,gsm,math,49152,29e675af5bef89e7b27f58839d61014238c407e0547d03cc6a7ab9e936202f9a,True,False,True,144,stop,False,True,False,True,140,stop,False,False,0
+lb-671b2e2dbb02136c067d515b,513,lb,Long-dialogue History Understanding,119424,50ea36a5e5a0d34e00be9548a9f56910947b87413bef73e61432570b0fbcf94f,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66f3cfa5821e116aacb2f096,514,lb,Single-Document QA,63744,b5677f8a08661669d1bbce6e70cb4ef7f26882d3cb419254d7b209d0fdd33dac,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-342,515,records,chain,49152,87f4bf61dec499044b51f12cc3382c2e4a5ee20d70d3c80c42bbd7d31390a329,True,False,True,223,stop,False,True,False,True,270,stop,False,False,0
+gsm-110,516,gsm,math,32768,3e34c764dcc6cfd0e248e32308be0a3c4cb39bb11b0498605b251ed0ee5e64bb,True,False,True,228,stop,False,True,False,True,234,stop,False,False,0
+gsm-549,517,gsm,math,49152,4261d82679b5299c655ffa9263c5cfff9791c4e6b92df3357f80bc3eaee1408a,True,False,True,146,stop,False,True,False,True,147,stop,False,False,0
+lb-66ec2fde821e116aacb1bd18,518,lb,Single-Document QA,20608,150052e67bd0c1bcd4f5f3a62adef537201aeba3ce74489d71ed73997976f0f9,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-293,519,records,balance,16384,f206721a9f1e035787a880d142e713b96f4975c2e3195eaf364aaacdbe993643,True,False,True,170,stop,False,True,False,True,168,stop,False,False,0
+records-4,520,records,link,16384,4d405afaedf507d9c8af0a7de4ac8995706c582abdb87e035910184c297e2775,True,False,True,427,stop,False,True,False,True,464,stop,False,False,0
+records-17,521,records,balance,49152,7c29ecca2dc4de849f55189506aa8b43666e8cab9a70ee3be166e3fdd284c2f5,True,False,True,305,stop,False,True,False,True,303,stop,False,False,0
+records-8,522,records,link,16384,d778dcf3f493349c1f325db9b6ff0c6d56e5b855bdcbfafbc7c6fe823831a4be,True,False,True,345,stop,False,True,False,True,284,stop,False,False,0
+gsm-617,523,gsm,math,131072,88b84dd2533318ec5224f9fb92b0c7400e567ff927604166dd90836d17cd4492,True,False,True,138,stop,False,True,False,True,138,stop,False,True,0
+records-310,524,records,chain,49152,6d26317f6bbda9026d2ce7b5e62e56806fef1bd99304bd59ce9ffd14b19d4706,True,False,True,233,stop,False,True,False,True,244,stop,False,False,0
+records-91,525,records,boxes,65536,0c26777e37346d7bf77aecf1ff88780a4a0a4072caecd333fef26012405d7dfe,False,False,True,297,stop,False,True,False,True,250,stop,False,False,1
+records-122,526,records,chain,65536,3484a898cb9d07456b5535ef29eb6598a88bb12185dcae64f9a592f00397db06,True,False,True,263,stop,False,True,False,True,257,stop,False,False,0
+gsm-852,527,gsm,math,16384,ca14f5620829f48828d7eb3564ce5a46b76e33cb7405b5057fa05645d09441cd,True,False,True,180,stop,False,True,False,True,197,stop,False,False,0
+lb-670fbb78bb02136c067d2cd3,528,lb,Single-Document QA,96896,c969c48275826516eb01ace67de5d5736f74ba724cb3f0256be95a82fc093e83,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-309,529,records,balance,49152,1e16cb35fe93e90efea13598271cfbaf6721a1e23d6b508dd624250b7297184f,True,False,True,298,stop,False,True,False,True,272,stop,False,False,0
+gsm-1302,530,gsm,math,16384,a1a3f4bc95603b648a83c85935b4a8e3eee70158cb8bc4a37a10df636d5c6e20,True,False,True,126,stop,False,True,False,True,126,stop,False,False,0
+lb-66f590fa821e116aacb33f35,531,lb,Multi-Document QA,64704,f7668814a69932809c0de554212881395b154a7517a83a162bfa839f8b014282,False,True,True,8,length,False,False,False,True,3,stop,False,False,0
+records-64,532,records,link,16384,ed0415167d3423f31904cf5fa89ca894071f94e20b6d1b93a4c5457b9e6c8b5f,True,False,True,380,stop,False,True,False,True,272,stop,False,False,0
+lb-66ebd92d5a08c7b9b35e0bf0,533,lb,Single-Document QA,17792,17bc207cfe7faafad029a83f13cf51357353cc1eb9eb18271a8547e0584f0187,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-318,534,records,chain,131072,85b0c43a0e4274a9855b468b1ddf8bbb468f45cc29d8e9cf9185dcfc6c4dc3cd,True,False,True,256,stop,False,True,False,True,276,stop,False,False,0
+gsm-456,535,gsm,math,16384,6a90d51bd1677d135491e9565abd1ee85982a9198d2ff736a8737d2d14f529e8,True,False,True,170,stop,False,True,False,True,170,stop,False,False,0
+lb-67191791bb02136c067d406c,536,lb,Long-dialogue History Understanding,117632,df56670a44649cd8d2a429900afc2df054fc032d535226a9dffc7b5d8b2f90fd,True,False,True,6,stop,False,True,True,True,8,length,False,False,0
+records-311,537,records,boxes,49152,762bfce63ef19d914b4cc0082912f2ec09d0607c1754c7e5cd9786447d636a86,False,False,True,138,stop,False,True,False,True,208,stop,False,False,1
+gsm-861,538,gsm,math,16384,9c01353df60855e9e97380ed5b91195e4b33301ec536cc5773bba2385bff019f,True,False,True,160,stop,False,True,False,True,159,stop,False,False,0
+gsm-133,539,gsm,math,131072,f507d6f0a8329c7222bba079f8012669df56cead9b7a256e59d9857d5970f825,True,False,True,146,stop,False,True,False,True,147,stop,False,False,0
+records-240,540,records,link,49152,399f4eb364aeb73655afefd6113cdfb1be16a73ce76b80d89fcd47b82c0a0f8c,True,False,True,434,stop,False,False,True,False,512,length,False,False,-1
+lb-6719b9f1bb02136c067d4389,541,lb,Long-dialogue History Understanding,23680,bef49151597b6fa1de284a3407684b70e0fc2e33a06308e8920abbdd179ef3c9,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66ee496a821e116aacb214d5,542,lb,Multi-Document QA,40640,b0c80e4e029edf667222b6a3df03df73839e6db5054292585bdb05e1806ff743,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-136,543,records,link,16384,a5026c014c29213210da344d0af3f5c976be41844283c284e6fa712af16ab16b,True,False,True,492,stop,False,True,False,True,309,stop,False,False,0
+lb-6708a096bb02136c067d1789,544,lb,Code Repository Understanding,25984,f79553528b6bc7af5d1cc6e3f936232d224585f811f5295dda8d8f2906c1e40a,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-504,545,gsm,math,16384,9a2f4a5e93c64503c391e1ec89a8a3e02795415ee8e974ca58683d8956b14335,True,False,True,147,stop,False,True,False,True,148,stop,False,False,0
+gsm-476,546,gsm,math,32768,6b345fec13bd2dcf79eb8a62d73af3fe13268e8984465fa43c8a0b90a4fca274,True,False,True,136,stop,False,True,False,True,136,stop,False,True,0
+records-143,547,records,boxes,32768,5744d16bc30e8839056bcbd3f4b2dfa1d20a97c242e5b97b80feb265825c9513,True,False,True,162,stop,False,True,False,True,189,stop,False,False,0
+gsm-755,548,gsm,math,49152,bb1b6f75e33029598019e0f252318637517ec64dd69a4606df81b9f431cbbb1d,True,False,True,123,stop,False,True,False,True,123,stop,False,True,0
+records-94,549,records,chain,131072,d43f4c53db0aec3e6972d0f7ea8a627ad8ac38cf7a76b1cc2764006241b7fa09,True,False,True,265,stop,False,True,False,True,464,stop,False,False,0
+records-47,550,records,boxes,32768,006bfbfe7adc5e67d0b6a8db92186d5b87b9a6d50b444e9688bd40216135e3c8,True,False,True,221,stop,False,True,False,True,193,stop,False,False,0
+gsm-905,551,gsm,math,49152,da1943c45f2db257a503631dd98340d41b7d2e87623ddca67708f7f43b01c85d,True,False,True,107,stop,False,True,False,True,95,stop,False,False,0
+records-103,552,records,boxes,16384,788b0b97fd72a37d7f9919d279aef6e7e172d93194cb1a10b0e4ec2a579f90ba,True,False,True,294,stop,False,True,False,True,256,stop,False,False,0
+lb-66ec3aff821e116aacb1c52e,553,lb,Single-Document QA,83264,c1e62be66fb933055f7f401cffea81bd7f7348890993c640cbeeac3716cfdd2b,False,True,True,8,length,False,True,True,True,8,length,False,False,1
+gsm-467,554,gsm,math,65536,3624dcbb621e6b06a125a184f46097e136d06bde72e2841dc92dcf4be5822557,True,False,True,202,stop,False,True,False,True,203,stop,False,False,0
+gsm-136,555,gsm,math,16384,869625325739d34271e506f2317d1b0fa434118e47c97f7ea4283149446e89ad,True,False,True,143,stop,False,True,False,True,146,stop,False,False,0
+records-358,556,records,chain,16384,6aaf7e1120c6c0ec9c2f77e137b7f8962f577348201980334f7dd21171bb80a6,True,False,True,250,stop,False,True,False,True,236,stop,False,False,0
+lb-6719b96abb02136c067d4358,557,lb,Long-dialogue History Understanding,34496,540423cf781b9a73f1c7ddd00d9a67c751b0c8f0549257d50aa1aaec2e6cec2b,True,False,True,7,stop,False,True,False,True,7,stop,False,True,0
+lb-66f3c1c3821e116aacb2eaf6,558,lb,Multi-Document QA,33280,13b73458b3df9a3eda94e51e3126e81e97c12cf08e116c391d4a4a88993b5cb9,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-108,559,records,link,32768,0d373dbf668b8e288ef3c86d9a805e0d7555d1b2592a9aa62a8027cb6fcc7d3a,True,False,True,446,stop,False,True,False,True,398,stop,False,False,0
+records-283,560,records,boxes,65536,24b4c43494b93a2eae113e4178ebc024f65af8bc27157f0e6c41cf1121ce5d92,True,False,True,228,stop,False,True,False,True,198,stop,False,False,0
+records-233,561,records,balance,16384,15e497e5328616237ac6360b0cb0cd8296b88b583794001dfc2dccfd251f8006,False,False,True,181,stop,False,False,False,True,221,stop,False,False,0
+gsm-483,562,gsm,math,49152,c11ccddd991695e1600b585e775a8e830fa11cb4bbbfc215c1c72feb286b1e9b,True,False,True,121,stop,False,True,False,True,210,stop,False,False,0
+lb-66fcf36fbb02136c067c919e,563,lb,Code Repository Understanding,74112,bb813b799d7358a6807c08f87a47dd1eabec1031c71c9d30f45629eda9694caf,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-135,564,gsm,math,65536,2e719a88077429db68a7bbd1f67a31630c3c79a9f10843c4ce40756390ac8b35,True,False,True,160,stop,False,True,False,True,164,stop,False,False,0
+records-57,565,records,balance,65536,c37c8aaa9aa2dfa2f8a5e5087985ec57e2db393d97054ba2f30084fc3b4064c2,True,False,True,311,stop,False,True,False,True,310,stop,False,False,0
+lb-66f118e1821e116aacb26b79,566,lb,Long In-context Learning,58624,1322fb20478cb1b6d5aedb6e0dbed08be059bd0d5e6bda2944334ef4d65e205b,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-324,567,records,link,16384,9136f260b7e53d908f95e64630e2bdd5f898c7aa19f9749cc162770d1937d1a3,True,False,True,270,stop,False,True,False,True,250,stop,False,False,0
+lb-66f284ff821e116aacb29763,568,lb,Single-Document QA,18880,6549530de4550c17527b029367a68b9fbab9f26272f55488a21b9986fd2b73bb,False,False,True,3,stop,False,False,False,True,3,stop,False,True,0
+gsm-746,569,gsm,math,131072,86ae2e181bf576719718bba3beb18083b1377de3601df4cd915faa92d38e1f96,True,False,True,245,stop,False,True,False,True,292,stop,False,False,0
+records-88,570,records,link,65536,343f816db74f1c72a6a0427780143fa16ecaf643af85283abb1c4e6e87153b3f,False,True,False,512,length,False,True,False,True,283,stop,False,False,1
+lb-66ebc95f5a08c7b9b35df497,571,lb,Single-Document QA,28928,dc36ce9aefe278f08cbc3b5d6ffcd0535317b44cb7f093515898891ffd7e347f,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-343,572,records,boxes,49152,a3a428386b6220f3b8478355de38227e2c9a796b758d3151464dcf50a3a7ea7a,True,False,True,219,stop,False,False,False,True,196,stop,False,False,-1
+lb-66ebe68d5a08c7b9b35e190b,573,lb,Single-Document QA,16704,65ac2b89bb9f18ccf490db56f4ceaba22217383c5b7ec538d17f08e936a1bc1c,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-744,574,gsm,math,16384,9d5cb500bfe453522dd6693531eb22f0ab07653af086947d357ea18183bcd0ad,True,False,True,115,stop,False,True,False,True,115,stop,False,False,0
+gsm-738,575,gsm,math,16384,75d3830d49dad15f4626b07927f62863b18f93c6969bf5b999c417385972402f,True,False,True,173,stop,False,True,False,True,179,stop,False,False,0
+gsm-974,576,gsm,math,16384,216d3a46944ceb2cc300b6698f5e6aa366e4f8b91818406a00994b115c75c02d,True,False,True,112,stop,False,True,False,True,110,stop,False,False,0
+gsm-748,577,gsm,math,49152,07779438d021b8f719f6c20b88524baed01f09d7ad22fd57bf1f5e0ff2a40cce,True,False,True,144,stop,False,True,False,True,113,stop,False,False,0
+gsm-528,578,gsm,math,131072,cc2e119ca38df8a7b85d4f5454c088efa59abf7e9546677a646c82d6439f5106,True,False,True,326,stop,False,True,False,True,281,stop,False,False,0
+lb-67192057bb02136c067d41b4,579,lb,Long-dialogue History Understanding,118272,649433c14483d0ca591a8f33fbd171e72510071f3a01904a2a88f5ed7f1d487e,True,False,True,7,stop,False,True,False,True,7,stop,False,True,0
+records-16,580,records,link,49152,5fbffeddd03b0d828e9575d6e9c6fbc30b2b70c2c21ef61fa7aea2cc03659d9f,True,False,True,337,stop,False,False,True,False,512,length,False,False,-1
+gsm-1280,581,gsm,math,49152,0bd300ec02eb896da0861ff9524f0260f29edfcf05bae794f11a5e60c67ef098,True,False,True,137,stop,False,True,False,True,137,stop,False,False,0
+lb-66ec3a46821e116aacb1c49f,582,lb,Long In-context Learning,23616,33338202d79e76939f7e12ae54f032a43bc11e4e622dd488686adb8e71c5b113,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-877,583,gsm,math,49152,2f1b02847c9deebd3103222b210c33b3a63463e77a6451446eab5ad5b73f9e69,True,False,True,169,stop,False,True,False,True,418,stop,False,False,0
+records-218,584,records,chain,65536,bcb534e175d075bbeb20a7f3113872598aec4aabcf8ad7bbe58852151522fcff,True,False,True,218,stop,False,True,False,True,235,stop,False,False,0
+gsm-823,585,gsm,math,16384,3a87d4bb05877ac250482736f991fe164a434b416aa9605bb40020acd93397dc,False,False,True,132,stop,False,False,False,True,220,stop,False,False,0
+records-243,586,records,boxes,49152,96203932db1677919ab01b0b3fb717a76fad1d6dd9ced658c05cd08d9c35512c,True,False,True,195,stop,False,False,False,True,127,stop,False,False,-1
+records-105,587,records,balance,16384,a0de89b81ba68548588be2f877f03f20129214356cd6bb0f3f6ccc52fc057b72,True,False,True,148,stop,False,True,False,True,171,stop,False,False,0
+gsm-703,588,gsm,math,49152,a516e5fc7b0a49032a141fa16552ed03b425e79d28fc507fff03131a20e9b36d,True,False,True,147,stop,False,True,False,True,205,stop,False,False,0
+records-278,589,records,chain,49152,8e8e78c4150e1bae9cab9c274fae3adf04c90a8a62f7bc9ab1f27a0833e48a75,True,False,True,256,stop,False,True,False,True,354,stop,False,False,0
+gsm-172,590,gsm,math,65536,d680a2f4e6dc704de17bd44417d5df808cd348865aabfc8894368d9fc8401305,True,False,True,220,stop,False,True,False,True,235,stop,False,False,0
+records-316,591,records,link,131072,52a047eca5780881c780dbba99897ba5446631ed57c362957af95f7c0a2ae899,True,False,True,463,stop,False,False,True,False,512,length,False,False,-1
+records-72,592,records,link,16384,20ce65a9bc48b0ed5efa14f4ea832fc5508c495e3a556f07582030f507328707,True,False,True,482,stop,False,True,False,True,455,stop,False,False,0
+lb-66f9625fbb02136c067c5456,593,lb,Long In-context Learning,12672,0662726df4bcad98d12edf68b1b2aed87751ae47fde9c2b16bbd5a516e0a3678,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66efaf70821e116aacb234bd,594,lb,Multi-Document QA,72960,630211220d69f01d4a678158f63caf1eec9fede6f5cba5e159ff1b7c3f24e509,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66f6b623bb02136c067c2646,595,lb,Multi-Document QA,53504,c6d358107fedfbe5d08420c24a5f02d63bfebe231df51d4ee9292613616acaf2,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66f599ef821e116aacb34099,596,lb,Multi-Document QA,45120,56bbdfbdd9ee1a5a0a1730471b26ce1809d9ac37b285a5e2c1f7d5d32d416121,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-721,597,gsm,math,131072,241a571a07bcc581eade53e4e7ffcbf74d96896591fbacee2dd515d6afa68cc8,True,False,True,163,stop,False,True,False,True,159,stop,False,False,0
+lb-66ec356a821e116aacb1c22b,598,lb,Multi-Document QA,10752,1b9166df0696b1b5fd5b2328131fe7bff3aeac4131514f31531a31fb3bed7b18,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-809,599,gsm,math,131072,f28f496cb3da0d256611e1c3aaaf843d8430e933cd52d739f2617018a4bf9611,True,False,True,318,stop,False,False,True,False,512,length,False,False,-1
+records-43,600,records,boxes,16384,2e917eb680889269db79877368e6d7a931e04db4c3bdcd16a6bfe86b95d8c768,True,False,True,193,stop,False,True,False,True,224,stop,False,False,0
+lb-66f2e0bc821e116aacb2bf37,601,lb,Multi-Document QA,10688,b568ace9cc96829f22e3caacd4795842a180e06a9549b82a0a48b98c5fb22482,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-331,602,records,boxes,16384,7eef128ccedfc65c962b9c74da70f180218cddd1d2ea7a86f769307e1781b434,True,False,True,222,stop,False,True,False,True,220,stop,False,False,0
+gsm-1111,603,gsm,math,65536,cd7b0fb363b9056e395b00434cf9caa9861abaf429da0a3ab4b6782124a8c757,True,False,True,171,stop,False,True,False,True,171,stop,False,True,0
+gsm-657,604,gsm,math,16384,0dc1e1670a0ef4deb055a8c68be37122f744422296f106903df28f1ed1be7cc3,True,False,True,156,stop,False,True,False,True,144,stop,False,False,0
+records-194,605,records,chain,16384,3de4260a07e01ad5bad0114020ba5d1ba45834eb3af09e71f0c9890567968f6d,True,False,True,277,stop,False,True,False,True,256,stop,False,False,0
+gsm-822,606,gsm,math,131072,1c39c5511791cda7fb4a7701eb3c2f7f537ac8bd8c8ff3aeefa6439b81584386,True,False,True,173,stop,False,True,False,True,179,stop,False,False,0
+records-82,607,records,chain,49152,c141db2f64415d4bd26810e9215aa0728cdfca1db416e08ff20c5e5a09f14c94,True,False,True,237,stop,False,True,False,True,234,stop,False,False,0
+gsm-65,608,gsm,math,16384,a4a3da048aca05d3f663610afebbb2e793dc8912a8c9997c9dfcbeb0c3a80714,True,False,True,167,stop,False,True,False,True,167,stop,False,True,0
+records-164,609,records,link,16384,1dc8c61d18368397aadfc8b62724a153106b5fd6bba32d9ed892b886aaca2145,True,False,True,241,stop,False,True,False,True,302,stop,False,False,0
+gsm-882,610,gsm,math,49152,8d001346614fe6ab2eae43fdf1395acf35d848b10c31fbf99cd66d71978b3af6,True,False,True,186,stop,False,True,False,True,200,stop,False,False,0
+lb-671b56cfbb02136c067d54e9,611,lb,Long-dialogue History Understanding,116544,754b3411bc13cc942543d14aa679759bf17251bc9082ec398ca464a02e7311ee,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-214,612,gsm,math,16384,fc413b1376989c0f991382dddc24912e675b4ca787fb82c5e16d379e10b280e4,True,False,True,215,stop,False,True,False,True,239,stop,False,False,0
+records-131,613,records,boxes,16384,50f1914a2549e1ca3c36c7d4f1207b9a88d1b2bc7196e825e02af57199b6387a,False,False,True,253,stop,False,True,False,True,223,stop,False,False,1
+records-186,614,records,chain,65536,c7ab893166fa279a04e68cb1ba204fdcb853fee7d27069048395f8fe2d1392ce,True,False,True,257,stop,False,True,False,True,257,stop,False,False,0
+gsm-370,615,gsm,math,131072,51b1d1b43057f34605b5047b16ce66b17d081da05abfdd0b584e270f6aa266cb,True,False,True,180,stop,False,True,False,True,180,stop,False,True,0
+lb-670fbd96bb02136c067d2d49,616,lb,Single-Document QA,76096,37c1087160970561d63201854d276709e486530cd90a7016be4c2c6b336d7103,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-789,617,gsm,math,49152,c626965839a505b04ee15837f05f6f7a58be9fcae5b4de89cb5ca6eafa3eb9f8,True,False,True,166,stop,False,True,False,True,153,stop,False,False,0
+lb-66f2ad2b821e116aacb2ac0f,618,lb,Multi-Document QA,49856,9779c233a48cc8711946055e9971dccfe90c4e30c36751ff0e7fb2f7d0b45f1c,True,False,True,3,stop,False,True,False,True,3,stop,False,True,0
+gsm-303,619,gsm,math,131072,bde0d79958c9c6545e39f127bf77e45ab4be15ca3117baaa92d4d8bb8ec03cad,True,False,True,296,stop,False,True,False,True,296,stop,False,False,0
+lb-66f920d8bb02136c067c4b81,620,lb,Single-Document QA,85056,72d109a774ca6a34046bf332cc6b0593191b7e2cfec3ffc28e3d0bc2ab49210e,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-120,621,records,link,65536,5caaf2c0187a2f4e358e5e75bdb0cf034a1d5be0c959c352b40d2fac3a03ace8,False,True,False,512,length,False,True,False,True,401,stop,False,False,1
+records-203,622,records,boxes,16384,b340f3826972b2e2d390f615bedf5b0858585f4e31f237051474026051c5e07a,False,False,True,346,stop,False,False,False,True,389,stop,False,False,0
+records-170,623,records,chain,16384,b6962a80a91c8ed4a471772c8e3ece9c24bc0d687c7ba1c2c38cf357a12661da,True,False,True,251,stop,False,True,False,True,254,stop,False,False,0
+records-317,624,records,balance,131072,6493bd020d7717a34417ef3724bca0a300959b74f52db8d7aa2d309c155e5e4d,True,False,True,172,stop,False,True,False,True,297,stop,False,False,0
+gsm-346,625,gsm,math,49152,63f8011fdc0d476befb9e29b6624e3a3efbcf3f7662ed40a2739ed4a49a9d9a6,True,False,True,159,stop,False,True,False,True,120,stop,False,False,0
+records-356,626,records,link,16384,619f5ba8dc72cf4fe43329003925ae0c9244ad1f1a502aaa768ba31e82962269,True,False,True,207,stop,False,True,False,True,364,stop,False,False,0
+lb-66f3de02821e116aacb2f73b,627,lb,Multi-Document QA,56832,072074c085bcc21455ec73d9481b4093d4af58ce54d4c2f3a5e8ee747625bfdf,False,True,True,8,length,False,False,True,True,8,length,False,False,0
+records-247,628,records,boxes,49152,a49233e6761f94805caa00c9f781731724d3cd54eecaa88691d85ca7035fdd17,True,False,True,191,stop,False,True,False,True,163,stop,False,False,0
+records-206,629,records,chain,32768,0ef65f4a604c1988bd7487c97278babf81a36503f747bf4fc24740c9fd7c1247,True,False,True,244,stop,False,True,False,True,253,stop,False,False,0
+gsm-67,630,gsm,math,16384,74c70e82592b79dbbdbc8680c19510fa371478fe72988d1578744254cabe1976,True,False,True,81,stop,False,True,False,True,81,stop,False,True,0
+records-214,631,records,chain,49152,2eef0289ee534983fc183f78c03c2ffef441882bb8a7b4bf3ff6ec9e9d68c785,True,False,True,354,stop,False,True,False,True,238,stop,False,False,0
+lb-66f52c6d821e116aacb32cb0,632,lb,Single-Document QA,16320,242ad0a865953ef4e94aa38ba28b99a04378ef4a8032932c1ea67dbbc12a1963,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-361,633,gsm,math,32768,c85c0b772bd18d9840ce8e1cf9e7fc6eddde271ed4e1d2be1bbc863e85625b27,True,False,True,198,stop,False,True,False,True,220,stop,False,False,0
+lb-66fcfb5fbb02136c067c93ae,634,lb,Code Repository Understanding,34624,0b722931015a694c807af579e4bfa54f4ff80529612add0fed0b1fe1320c5a4b,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-362,635,records,chain,16384,91a99fdad83aecdd3d3ee040e4dec817f3fda6fb551918a81cb06e86f3fc0a57,True,False,True,251,stop,False,True,False,True,237,stop,False,False,0
+records-83,636,records,boxes,49152,2cac62aa47728f867388004fb8d43e23d66c44c25ba41f1304aacb0a7ed2590f,False,False,True,170,stop,False,True,False,True,129,stop,False,False,1
+lb-66ec18a7821e116aacb1a72e,637,lb,Single-Document QA,40576,4547c95251390f13debe6bb741777e9de6779411e3b6b06ae13f948ce398e391,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-148,638,records,link,49152,9160b42965d502a4050d53e45ab02f5f7c2f283e5814a231e15c26380f09a44a,True,False,True,356,stop,False,True,False,True,459,stop,False,False,0
+records-292,639,records,link,16384,33a97036a54c1e5742b4cf6a5c19f3eb35379e5c1b2b2a75e36746ec6c82137c,True,False,True,286,stop,False,True,False,True,509,stop,False,False,0
+gsm-618,640,gsm,math,16384,8f923715600d9f68e5cea31fd9e821e813b7bb9802bb97a409419170edd06592,True,False,True,151,stop,False,True,False,True,165,stop,False,False,0
+records-75,641,records,boxes,16384,7373d5712361c57f7d2264b934c9cc8c10777e7db6db57badd3c7edc89ff7d33,True,False,True,217,stop,False,False,True,False,512,length,False,False,-1
+records-215,642,records,boxes,49152,7bfd767ddb94608f7d4026d598e55479b15f306af0709362e2147721647e46a0,False,False,True,135,stop,False,True,False,True,249,stop,False,False,1
+records-212,643,records,link,49152,c7bf5de5598a25e54428a715e14763b13aee5879c58f4d1370ba43861f2dde95,True,False,True,456,stop,False,True,False,True,286,stop,False,False,0
+records-176,644,records,link,49152,8fd2ca6fa934ed0b24865cfc5c3176486b1208f0bee44141f7de7edb137d4785,True,False,True,378,stop,False,True,False,True,480,stop,False,False,0
+gsm-1122,645,gsm,math,65536,54e2784a2b41cf8f80f19f157624a2f2150c4049faa4e9723a4568fde4325fac,True,False,True,366,stop,False,True,False,True,231,stop,False,False,0
+gsm-515,646,gsm,math,49152,40d74e7a06b92930b55eb66079ac31dd6cec5f41b23ef53a6c989fbd0544e81a,True,False,True,104,stop,False,True,False,True,104,stop,False,True,0
+records-70,647,records,chain,16384,266c4f768f80639f3bec581e7a562c0bdf776a0e0088b18bc7a37a16aaeec817,True,False,True,265,stop,False,True,False,True,250,stop,False,False,0
+records-58,648,records,chain,65536,3032774786fd6bfe4ff6f095723643fdc69b189d2eb906c2c12e7174b2d1cb37,True,False,True,251,stop,False,True,False,True,197,stop,False,False,0
+lb-66ec1de5821e116aacb1adca,649,lb,Single-Document QA,14656,f5338b0646b7f029530cf6f89924ea315e46ce310a104e84469614e5d6cd20bc,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66f4f87b821e116aacb31d62,650,lb,Long In-context Learning,123520,ef2970283837a033476431a377f54426f77502e4845fb0f5372673a5a82ed99e,True,True,True,8,length,False,True,True,True,8,length,False,False,0
+records-168,651,records,link,16384,7ec43ed74316759facf1e24b1784f7cecf23befd7ccbd260f7db2a6ec6cb45f3,True,False,True,418,stop,False,True,False,True,382,stop,False,False,0
+gsm-1132,652,gsm,math,49152,6abe4c392f042d833b80a0ada697be64d155ae24018ecba9911c871d90efaee0,True,False,True,203,stop,False,True,False,True,203,stop,False,True,0
+lb-66f78ecfbb02136c067c2f12,653,lb,Multi-Document QA,15168,b12f730bcec63c4f8b66979b93d9784d82b691796af21acb309f31fc60eb5c82,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-398,654,gsm,math,131072,84723b4d36f8f1c58800c046d45f7e7edd8cea10628b66c87ae40b2ca878a35c,True,False,True,157,stop,False,True,False,True,157,stop,False,True,0
+records-169,655,records,balance,16384,70e9461e8160233645256eababaf2555800e094334e933c216b0c0b7bf045438,True,False,True,145,stop,False,True,False,True,144,stop,False,False,0
+gsm-436,656,gsm,math,49152,094488589cd4076e88968780f99ca69163a0b89e315e4803e1f5162877f1733f,True,False,True,165,stop,False,True,False,True,173,stop,False,False,0
+records-167,657,records,boxes,16384,9b3957870002325a8483269cdaf950df8bdeb2e39b1d2f62709098fbd75f78bd,True,False,True,206,stop,False,True,False,True,251,stop,False,False,0
+gsm-1296,658,gsm,math,16384,a2976bb21da25dffd58ab7f57adc1777279185d06dd6fc2f1904a78934959986,True,False,True,98,stop,False,True,False,True,101,stop,False,False,0
+records-201,659,records,balance,16384,76f97f2d9b7c426e197f1bbe7482f7c588678045a5fcf00640f2420ec95615bc,True,False,True,160,stop,False,True,False,True,121,stop,False,False,0
+gsm-1276,660,gsm,math,49152,fab21f35b7c3c1ccb4d7f79b48c842a7243a96688791be3d0bdfea58427c4a3e,True,False,True,154,stop,False,True,False,True,146,stop,False,False,0
+lb-66fa7f1dbb02136c067c6e6b,661,lb,Multi-Document QA,15040,5f874c104f5c9129ba8df0aa289fb91d9cd9156f08b599bfa9a7d3a595f71b8a,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-38,662,records,chain,16384,b2c1f0936f782ab9a0449c6482f9065023fb05457ba78e7526fa4b5bed1c0548,True,False,True,242,stop,False,True,False,True,258,stop,False,False,0
+records-216,663,records,link,65536,962ef3e1975170184c22e9c6f0a8c1dc12349e7b4d8de6974bb5aa03f3fa544c,True,False,True,214,stop,False,True,False,True,284,stop,False,False,0
+gsm-701,664,gsm,math,32768,47a3149909bc05d32d7e0966cffe3cd19c5b2232561869a357fc9335e86af7af,True,False,True,190,stop,False,True,False,True,180,stop,False,False,0
+records-210,665,records,chain,49152,f89e0e43789945fdabc87d0ae4ddea2ca276c7f267547eab8340810e114af34e,True,False,True,267,stop,False,True,False,True,262,stop,False,False,0
+lb-6703bed0bb02136c067cd381,666,lb,Single-Document QA,115776,9e5d539c9933dee8934d8d85588f932f69fe865e61d15b1b8378d0feaf7a2180,False,True,True,8,length,False,False,False,True,3,stop,False,False,0
+records-6,667,records,chain,16384,3f8a552858c15780a82557baa7326d3ec94792c6c0682f8e469c46d5fe459809,True,False,True,254,stop,False,True,False,True,254,stop,False,True,0
+records-93,668,records,balance,131072,bf399026d3cabecbb0ae7d01bcbf9ad58e383159daf618feed7f1b79e81cd9dd,False,False,True,160,stop,False,True,False,True,148,stop,False,False,1
+lb-671b5d49bb02136c067d55fb,669,lb,Long-dialogue History Understanding,118784,3fe77013456d8a135d3e73d1207bf6734a3e9e0b34df31069032c33d62b365ec,False,True,True,8,length,False,False,True,True,8,length,False,False,0
+gsm-186,670,gsm,math,49152,74c203a8eaf14d3ba657ad2ab4fdf66f7cf79a109ca73f9be6dab76a78c2c776,True,False,True,254,stop,False,True,False,True,285,stop,False,False,0
+records-121,671,records,balance,65536,cfc31c02df6291f7782c4b3169dbf60a612c9a8337afe2f72f5e9d00e19f6a39,False,False,True,452,stop,False,False,False,True,146,stop,False,False,0
+records-184,672,records,link,65536,58491e84ee74dc61d54e7885300f21713a11da99c705bde0a84fc274cbaa5423,True,False,True,392,stop,False,True,True,True,512,length,False,False,0
+records-40,673,records,link,16384,9260d68cc408feea4e57a09b9572994511c79a5da5fb036f47643e1e95e51c43,True,False,True,297,stop,False,True,False,True,285,stop,False,False,0
+gsm-903,674,gsm,math,49152,1c08e953b6e30166db6c064da57d7785a6d673d370bec43f2b40c6a11723d9f4,True,False,True,157,stop,False,True,False,True,158,stop,False,False,0
+records-334,675,records,chain,32768,9e604e2b7e55ecab91bb76c22b30d8982cd315b3008e4a43bf29c8b0378d19be,True,False,True,234,stop,False,True,False,True,251,stop,False,False,0
+records-135,676,records,boxes,16384,e677f18625ba3a352b4fdf95c942ff40698254541d76f8801a39839128ea959d,True,False,True,236,stop,False,True,False,True,239,stop,False,False,0
+gsm-508,677,gsm,math,16384,127961028e9bc504deba83515699c3158be04ab07da0723a02452a51ad9e6805,True,False,True,220,stop,False,True,False,True,228,stop,False,False,0
+records-211,678,records,boxes,49152,1b9453d78a3539f5baacb76ad6d12b05a5c1b978c8f335f6ee1a0b2cec476c06,True,False,True,132,stop,False,False,False,True,169,stop,False,False,-1
+records-189,679,records,balance,131072,988bdf07fe78ac02860f198039934adacc1aa550b31ca05694e9d736be0be6c2,False,False,True,333,stop,False,True,False,True,303,stop,False,False,1
+records-344,680,records,link,65536,c9f78ca1a79f7fd112ffbdf3c056d1ddbd4f862191ce0a508d5c2cd32cec8de5,True,False,True,224,stop,False,True,False,True,341,stop,False,False,0
+gsm-415,681,gsm,math,65536,8e0e5f7d9a16586bd67b0608f228d9b71d122f9932cb288de26253957e3ba9c3,True,False,True,223,stop,False,True,False,True,216,stop,False,False,0
+gsm-759,682,gsm,math,49152,8fa9144c7fc6cc0e8207c69afd29c9fd8357d89248c6a98a8cb9f844a0207142,True,False,True,119,stop,False,True,False,True,98,stop,False,False,0
+lb-66ebc0c95a08c7b9b35de7f3,683,lb,Single-Document QA,26496,407f3a4630873eb885351d6c03822d758799fec7f3ac1c6869409ec6beaba338,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-1150,684,gsm,math,16384,60bcda29a98e1892ddcbc06d1844eb88e08e3d299f58caedec6df4e62bb81c72,True,False,True,104,stop,False,True,False,True,67,stop,False,False,0
+records-289,685,records,balance,16384,13ddfc70123ac49ed98bb787c67a19a0cadf141d3907ed191ca422bd973a38ec,True,False,True,145,stop,False,True,False,True,145,stop,False,False,0
+gsm-622,686,gsm,math,49152,e7eca65c8a532289afedea46a78bbb875089841add7c977cb58e4468cfa91c23,True,False,True,164,stop,False,True,False,True,164,stop,False,False,0
+lb-66f3c219821e116aacb2eb4e,687,lb,Code Repository Understanding,122432,63a896620a89b77ded9c24e6605e357061c943638e07482fd3c662145b796d83,True,True,True,8,length,False,False,True,True,8,length,False,False,-1
+records-364,688,records,link,32768,6a507a0ddc41340949b00e0e1ec40fffb2ad3e4f641c8d013803c41d9bdbcc9d,True,False,True,305,stop,False,True,False,True,280,stop,False,False,0
+gsm-1207,689,gsm,math,16384,59d34d7bee66a9d5cd8f7760bffb37ca2c156dfbef3f660c81ca6cea07590477,True,False,True,96,stop,False,True,False,True,96,stop,False,True,0
+gsm-1144,690,gsm,math,49152,d93e4f729539a920156cf923570ce8e1275d14b8cc0f41451fbfedefe53c36b6,True,False,True,135,stop,False,True,False,True,156,stop,False,False,0
+gsm-1234,691,gsm,math,32768,212fca334c5722f610a75ea8031181f0bb8018ad1dd73e30fa33243e45212ab0,True,False,True,123,stop,False,True,False,True,109,stop,False,False,0
+gsm-510,692,gsm,math,49152,0bf8712e4430f668575eb666841c713ec7f5750ba047afc9ee72538e9315de87,True,False,True,196,stop,False,True,False,True,181,stop,False,False,0
+gsm-976,693,gsm,math,16384,0a00f2261963867b95836429c875ed6bd94de5b1e63e2530bd4360c04e5eb580,True,False,True,363,stop,False,True,False,True,306,stop,False,False,0
+gsm-472,694,gsm,math,16384,ccbea65881530abc0373723f43d0058aaa5480f56ba4bf7515f4897682657b24,True,False,True,153,stop,False,True,False,True,123,stop,False,False,0
+lb-670fbf5abb02136c067d2d9c,695,lb,Single-Document QA,96960,c7203f9d66b51934e3434c04036314421aa0bf88020839fc80a9f80294b60e5b,False,True,True,8,length,False,False,True,True,8,length,False,False,0
+lb-66f67c18bb02136c067c21b8,696,lb,Single-Document QA,21760,77ffd2347cecafa4f658f5688ce5258002d4ea9ae55a4ef419f19e3f455c0005,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-850,697,gsm,math,49152,167b1196128ccfc29c39319b2e9ce4f9984af3e8ec781e854061047becef7c7a,True,False,True,202,stop,False,True,False,True,207,stop,False,False,0
+lb-66f3c806821e116aacb2ed77,698,lb,Multi-Document QA,67008,546838ecd889a6b05af172f11515d67b1472a472064d8ffd2f49494e62d77eb0,True,True,True,8,length,False,True,True,True,8,length,False,False,0
+gsm-1059,699,gsm,math,16384,0c867dc29682bb492de7f03accaf070aad0c4d00581cc15e0d85cb896f68e886,False,False,True,130,stop,False,False,False,True,128,stop,False,False,0
+gsm-412,700,gsm,math,32768,6e6074096c3cb4da65ffefcd78d6a91669f0543f9ba10c4b89f4340db17cf08e,True,False,True,85,stop,False,True,False,True,98,stop,False,False,0
+lb-6719bce5bb02136c067d4447,701,lb,Long-dialogue History Understanding,23552,05c6ec977aaa9db3ba82c9080a24ef2fdb4e0bc16a0d753b833b5d97b5bfa034,True,False,True,7,stop,False,True,True,True,8,length,False,False,0
+lb-6719c1febb02136c067d44db,702,lb,Long-dialogue History Understanding,115904,eb888716fb5975775297c5e4dc122466e072845bc34a2846bbe0a75c69f132c9,False,False,True,3,stop,False,False,False,True,3,stop,False,True,0
+lb-66eae4de5a08c7b9b35dd12d,703,lb,Single-Document QA,14464,959175c7f631e3ddcf8ad7659300751fba36212ea2a4ef69a6e3c63c726270a4,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-1149,704,gsm,math,16384,249c062f289146eb5cc4931f72a971a067b27970ad2292bb418554746e8dabe9,True,False,True,101,stop,False,True,False,True,101,stop,False,True,0
+gsm-648,705,gsm,math,49152,1605406f1724859fc999832d6156f9b10b43e36a7852ab180ac46e737641d3c7,True,False,True,174,stop,False,True,False,True,174,stop,False,True,0
+gsm-814,706,gsm,math,32768,cfb4f1a693861812ce65ad8a4684e2942a5eeee7a4366cd816286ac6f2d05efe,False,False,True,227,stop,False,False,False,True,234,stop,False,False,0
+gsm-1050,707,gsm,math,16384,e0ac1406dd83d6593c86c316a369e9328bf5d71ce905ecb2582036b6132c334d,True,False,True,135,stop,False,True,False,True,133,stop,False,False,0
+gsm-344,708,gsm,math,49152,fb204577400e128b5ee2ae2fe858881d5de669882abc72c3d36c566102286538,True,False,True,92,stop,False,True,False,True,92,stop,False,True,0
+lb-66fe81dcbb02136c067ca2de,709,lb,Multi-Document QA,54464,434f41ec931df5b7b0e9d5a02cdf70a2a261a873d34155df90c38099ecabc923,False,False,True,3,stop,False,False,True,True,8,length,False,False,0
+gsm-1083,710,gsm,math,49152,f543fda261a65751c0c46928883c849812f0d7b8b949e34d3204d5b0939cf115,True,False,True,186,stop,False,True,False,True,173,stop,False,False,0
+lb-66ebee0a5a08c7b9b35e1d05,711,lb,Multi-Document QA,28160,2c898c20458987c06b774a57e0c7fc7163cfbdc93dd0c52384b563203b26bfff,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-1247,712,gsm,math,131072,a38f736897662989312b40041229c017245cf8870daefa6c32253aa3e3ad0ab7,True,False,True,234,stop,False,True,False,True,236,stop,False,False,0
+gsm-706,713,gsm,math,65536,fe16e827a2a5b9999333044ab42444f61062b998f144c3c7f6494cf99a4ef302,False,False,True,148,stop,False,False,False,True,156,stop,False,False,0
+records-327,714,records,boxes,16384,2ba35dad82125d45959ed57ea3ef090951d41fab3c062b1d48638d4c1e45091c,True,False,True,268,stop,False,True,False,True,237,stop,False,False,0
+records-117,715,records,balance,49152,c9f71d84738a85bb9455dd252fac8319b39406b644950bc80cc103957b8e90e6,False,False,True,270,stop,False,True,False,True,140,stop,False,False,1
+gsm-180,716,gsm,math,32768,6991be25e900af64dc7451fb6f33a4022927b22609f5fe284635f1a366751366,True,False,True,105,stop,False,True,False,True,105,stop,False,True,0
+records-192,717,records,link,16384,28f392f258fcfc6a16e5486fcbc5e8413f99408a09052de6c820033c4b88d46f,True,False,True,375,stop,False,True,False,True,375,stop,False,False,0
+lb-66fe8eb3bb02136c067ca35f,718,lb,Single-Document QA,14912,aa48da1aa9b2f2645a6eed11c36d11864ce3c0ca5b36635c17a8c3d6f2375e08,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-94,719,gsm,math,49152,b3b3673c9d5158cd6857bc491692f19c6073ec40f0ee558cdc131c8786782a3b,True,False,True,215,stop,False,True,False,True,212,stop,False,False,0
+records-361,720,records,balance,16384,98e35fa34de8785b6200f9d2d888ce8b9e3eb7ccbe0e880193bf45bd3c1aad20,True,False,True,149,stop,False,True,False,True,149,stop,False,True,0
+records-42,721,records,chain,16384,e049497f220c9253517074dc1ef88ab345bf80608d58947c256691e911083f29,True,False,True,224,stop,False,True,False,True,253,stop,False,False,0
+records-383,722,records,boxes,131072,75906c27b1fa35a8a7d156ed1e181f705214abf9c8233f8dbc4471a916d60043,True,False,True,161,stop,False,True,False,True,140,stop,False,False,0
+gsm-685,723,gsm,math,131072,31a8db2dbcd86069acb0d87cf01b73285a5f26d6efb3c719d320e95fa70946d6,True,False,True,92,stop,False,True,False,True,93,stop,False,False,0
+gsm-138,724,gsm,math,32768,2c0d4627218b5b1c9a1ea561eefe5d4606093102ed63e57ce8fda88c71879d38,True,False,True,251,stop,False,True,False,True,246,stop,False,False,0
+records-35,725,records,boxes,16384,76e52d9e546c72619ea4862ec063331597e9667906c591c7fc66112dc7ea964e,True,False,True,171,stop,False,True,False,True,220,stop,False,False,0
+lb-670493d4bb02136c067cdcd9,726,lb,Single-Document QA,41792,e81cadc1b09feff46b5a39b6c070fd0d9047d6f99100f0de05ab0a63af7d6162,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-501,727,gsm,math,131072,aebf216c4af42fb63912cb0f697b02a84d97e6d7e3fab14b625affcf60a2dfe7,True,False,True,142,stop,False,True,False,True,138,stop,False,False,0
+records-129,728,records,balance,16384,9d661010ebe32387aa01169d5d696334d82664580e9fcceaa7c026a5a043aaf9,True,False,True,249,stop,False,True,False,True,213,stop,False,False,0
+gsm-24,729,gsm,math,16384,390f8d9a86855fcc4516aa0ede7c47ec459788c9b07aece5bf23f1492d8ff907,True,False,True,101,stop,False,True,False,True,123,stop,False,False,0
+lb-66f41e45821e116aacb30ec3,730,lb,Multi-Document QA,13440,0d8f3f48720db119c369d875c16d4a3d608baa8ee0374a7d90eeabc38352585c,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66ee490e821e116aacb2149c,731,lb,Multi-Document QA,19648,980a212e537d77daff2fc049801f6b4bf407345ca1b1ccfdac7b1c7d02a9eff5,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-27,732,records,boxes,65536,7a3feb24ac161ed36b85dbecfab720048659ee0ac5fe2d0de4c16609955d00ad,True,False,True,247,stop,False,True,False,True,248,stop,False,False,0
+lb-66ec31eb821e116aacb1bf28,733,lb,Single-Document QA,98368,1e14666708271473a0e9d9d78b31751689a1caf555a7da3b847105e56842666e,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66f530ce821e116aacb32f09,734,lb,Code Repository Understanding,51904,104ad51a829d7b8667b3fc53b5ca974763544e1c9be941e46ca2ec8a50a3514f,True,True,True,8,length,False,True,True,True,8,length,False,False,0
+records-359,735,records,boxes,16384,89b897ee933a96d11f6dba34d37e9cf4d85c60d9ce44a3ceb2645fd5a3c7a2d0,False,False,True,187,stop,False,False,False,True,324,stop,False,False,0
+lb-66f53b9b821e116aacb332fc,736,lb,Single-Document QA,27456,52f7a46920a2464a4e1cc82a74a06702d9da9a4f41cfee98f6e4841dc1d130c3,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-53,737,records,balance,49152,6c7c41017f3ed2eb313c426f99f4ab430131f3f004807aac9789abdb29e98f0e,True,False,True,288,stop,False,True,False,True,300,stop,False,False,0
+gsm-660,738,gsm,math,49152,11f73a09f916c5f79f3eb1d14c4b1977f0e09eab69ee96d89273e80eca07ee83,True,False,True,221,stop,False,True,False,True,167,stop,False,False,0
+records-52,739,records,link,49152,c237d6049d344fd5c28fb591e2a3a70e2fb4dbd0089c33fcdb780d760cf765cd,True,False,True,255,stop,False,True,False,True,195,stop,False,False,0
+gsm-69,740,gsm,math,32768,e4a3f352bca1cf02d032b90981019a0c0505d14f5776d7adfed794371f58bad9,True,False,True,114,stop,False,True,False,True,113,stop,False,False,0
+lb-66ec0d4b821e116aacb19af8,741,lb,Single-Document QA,28416,63e3fa8547a0e07355600bd76c1d9b2d5d1686144059e40b57fcf41bc3a79f1b,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-126,742,records,chain,131072,067ee441fd315a2a8bc9d9ac0c84f5a3dc234bf1cc11a2a524e4c01893c50416,True,False,True,295,stop,False,True,False,True,202,stop,False,False,0
+gsm-329,743,gsm,math,16384,81430060c48062054e396f4dc012c3a42ac40fc1989a2b372583b80014e36c22,True,False,True,86,stop,False,True,False,True,86,stop,False,True,0
+lb-671b1335bb02136c067d4e88,744,lb,Long-dialogue History Understanding,25856,a8f4405ebbc5ce73f520590d717e68e08dcf9410d27b0c0476f684346faa013b,True,False,True,7,stop,False,True,False,True,7,stop,False,True,0
+lb-66fad00bbb02136c067c76ce,745,lb,Long In-context Learning,128832,30ae79f72eb6752a1e8fe81b0b4b35eaac6b93fb8755a1cfeef3826bb67a8070,False,False,True,3,stop,False,False,True,True,8,length,False,False,0
+records-301,746,records,balance,32768,0504dbbf8cc4c0b7fbbeea11970926c695ecb9847855cff4197951bade6cbcbd,True,False,True,145,stop,False,True,False,True,261,stop,False,False,0
+lb-66f67c1bbb02136c067c21b9,747,lb,Long In-context Learning,38720,59391c1e6b5294b5d9fe0f17f632c4b1e54fe6fc85ed9d5804cf0f03d9ec3922,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66f8c783bb02136c067c44b8,748,lb,Multi-Document QA,72704,d5162b612fd003d50bf2aacb18fe76e1ca9ba825063210b63b4b9c057f6c6854,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-348,749,gsm,math,32768,fa3dc45718ad1a6c6e835e6d7923230a742970ec0a837ac9f135c9df2f1df7af,True,False,True,210,stop,False,True,False,True,195,stop,False,False,0
+lb-66ed364d821e116aacb1f47e,750,lb,Multi-Document QA,76480,baa3b8de57ba0eb11a393f90191a4870439916cb519f6e40a141a71a87d6a8dc,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-44,751,records,link,32768,576a129fb4681f86f695761196d24129e7f35f1b2ffc013c5c7d73634d2c1037,True,False,True,469,stop,False,True,False,True,294,stop,False,False,0
+gsm-463,752,gsm,math,16384,f08076b358f90612b4647b01c6c02e67fadb224d5eb690e602fe75f77f103114,True,False,True,89,stop,False,True,False,True,110,stop,False,False,0
+lb-6719185cbb02136c067d40ab,753,lb,Long-dialogue History Understanding,119744,9bf5cf5476f859df721e14e8074a5db097a4fc6d192854bed013202de78dae2a,False,False,True,6,stop,False,False,False,True,6,stop,False,True,0
+records-100,754,records,link,16384,e80a71576554336805d3f5ecafa4d353b515da846bff5637d72a55100665ab18,False,True,False,512,length,False,True,False,True,434,stop,False,False,1
+gsm-6,755,gsm,math,16384,e0b7191f81e815559034a3b6c0d19452ebad938608d4ace8c8afd6a5ddb3c39f,True,False,True,112,stop,False,True,False,True,123,stop,False,False,0
+gsm-1202,756,gsm,math,16384,764fcade77876ef349a3b2cdf3e97c8960a2c57401ebe8e3c797451aa29fe755,True,False,True,170,stop,False,True,False,True,162,stop,False,False,0
+records-221,757,records,balance,131072,eb644ff1d67f47707159b03b06faba64511a248f62458e58d3dfa7adfbf9ebd3,False,True,False,512,length,False,False,True,False,512,length,False,False,0
+lb-66ece28e821e116aacb1db1f,758,lb,Single-Document QA,55872,c6534f1822fda0790249f7c6797f5551ece03c45a55908289a5c4739a30e5e3f,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-671b530dbb02136c067d5454,759,lb,Long-dialogue History Understanding,116352,62d243d11eabc68b6ca9f51a2b1fa6d721529eab7e940d7555ae7c84145218eb,False,False,True,6,stop,False,False,True,True,8,length,False,False,0
+records-270,760,records,chain,32768,0f2e0967f7b8a0bae0e575137ac5df3502613a507a799441f4085f566653e5bf,True,False,True,277,stop,False,True,False,True,326,stop,False,False,0
+lb-6704a83dbb02136c067cde1b,761,lb,Single-Document QA,14784,cab83b96d5536328c8238e3abe7923af705c8ee964dd0009448e2cb19a44af09,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-182,762,gsm,math,16384,741c1490df353c6cd7adb445dfffeb48afcabda0a5b20434d8045f93aa93eb2b,True,False,True,332,stop,False,True,False,True,341,stop,False,False,0
+lb-66f39ac5821e116aacb2da81,763,lb,Code Repository Understanding,99840,838617846e74c46c557e67136eac50b07d9b3164109ca416ff44a5f8bf3236c2,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66ec1e3f821e116aacb1ae7d,764,lb,Single-Document QA,16640,fa2d42ef5d9fdff6fd4024443106cf243cd8d6fb14e562e10a1cb3bee33c247f,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-625,765,gsm,math,16384,aedb40c1df9c26cc1bb9c4faf3add20823d5497ae6045128759e9fcb3cdbf10e,True,False,True,136,stop,False,True,False,True,136,stop,False,True,0
+gsm-977,766,gsm,math,16384,4ea72b86979f7600052b006c5030393fc59d5c737d9631ec4f4e76fce3cf0404,True,False,True,88,stop,False,True,False,True,257,stop,False,False,0
+lb-66faa8efbb02136c067c7357,767,lb,Multi-Document QA,62400,280576bce7dcb58437910814ba00fcbc808ed36c698496e16854d194c0f98899,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-157,768,records,balance,131072,84c11c5cf7a7889ab85e15f248dc71fd6d3bc26cc541ba165c1ce644de53b604,False,True,False,512,length,False,False,False,True,214,stop,False,False,0
+records-322,769,records,chain,16384,bf8e2a453b047657e4df7953f4a9677d3bfe4f14bebf797f85a7296cf2486c7c,True,False,True,390,stop,False,True,False,True,251,stop,False,False,0
+records-10,770,records,chain,16384,51964c53abc4a9f8846b35ae0978a0b58f8d767f8c09d38566e837d65d1c31e7,True,False,True,237,stop,False,True,False,True,202,stop,False,False,0
+gsm-81,771,gsm,math,49152,1156c0512b9aaa4e36c8586aa361085b037c1e271961e8d601654b3e11a0a5a3,True,False,True,158,stop,False,True,False,True,104,stop,False,False,0
+lb-66f58d6c821e116aacb33e76,772,lb,Single-Document QA,15424,3341feddec195a9e7853d48aaca1643b12abb8cb337a0ce1f54cb0dd6ba3fd7f,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-326,773,records,chain,16384,f6801e5d83b12a31a9d397543f59d790c9dee6ecd09774063e3a12cea2b96681,True,False,True,237,stop,False,True,False,True,334,stop,False,False,0
+gsm-1113,774,gsm,math,49152,df2fee99c7f782b5883efc7ec35249b0f8b10a8d27ab62146659fa911f5750c5,True,False,True,65,stop,False,True,False,True,66,stop,False,False,0
+records-153,775,records,balance,65536,930c679320815ab64a02fefd6819b2b2532eb82c86d9b0590fd8eefdab8246e2,True,False,True,285,stop,False,True,False,True,284,stop,False,False,0
+records-298,776,records,chain,16384,2bd0058ee062e0259106418ed2bd32556fca768fd6043091600e825f674427a0,True,False,True,330,stop,False,True,False,True,251,stop,False,False,0
+lb-671b3d1bbb02136c067d5283,777,lb,Long-dialogue History Understanding,30400,a96cf3a74fde0ab27b84a1907b70def87a2bc3d58cd3f47de63021e3236529bc,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-107,778,records,boxes,16384,d195331db4fedb3daa7dd5d23bf69da81f5914ed6263b9e978cc8652a3585757,True,False,True,224,stop,False,True,False,True,224,stop,False,False,0
+gsm-774,779,gsm,math,65536,07793ff818d71d430d6d3765d320541818b90f45b5bac8423a5672ef4400fea0,True,False,True,163,stop,False,True,False,True,161,stop,False,False,0
+records-335,780,records,boxes,32768,341711370c9f860f973674ffecfddd3397384a442471362ed4c564107799d315,True,False,True,263,stop,False,True,False,True,153,stop,False,False,0
+lb-66ee8bab821e116aacb21e44,781,lb,Multi-Document QA,29568,2ec2fd7ccf1c4f9f10fe83935106f6a8937ccf53affd5350633740211ceeb09d,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-54,782,records,chain,49152,4622ad3d7ab2e6057499e57e20ddfe602212f6cc78af46be316ff20410a49d34,True,False,True,235,stop,False,True,False,True,241,stop,False,False,0
+gsm-1215,783,gsm,math,49152,b5fdcbb2b1883c53b8cd40290d7402e318de0ca87a7e0657051db293fd607988,False,False,True,363,stop,False,True,False,True,255,stop,False,False,1
+records-242,784,records,chain,49152,44bfabf58f8f2982aeb56eae6f64b4bdc269e7a25996ed3861ea62a9306b31a8,True,False,True,243,stop,False,True,False,True,272,stop,False,False,0
+lb-66ec09ec821e116aacb19620,785,lb,Multi-Document QA,15040,2fb5d764d7ce92c31cfa0985942972b12705cd8c2828ed6f85b389829ff2a8b9,True,False,True,3,stop,False,True,False,True,3,stop,False,True,0
+records-353,786,records,balance,16384,4cd4a9c734fb1b25f2d237f9746b2f0771986c70db1dc9768b0850b21771140d,True,False,True,168,stop,False,True,False,True,163,stop,False,False,0
+lb-6701cda0bb02136c067cb6eb,787,lb,Multi-Document QA,17408,3b5a36c9e2267b4ec7e5be9ac0d06d1b935b0d4f16c0d03ab3d9320c18a8c6b4,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-257,788,records,balance,16384,60917696bd67157ec8772f5904dea2a21ed65d0b5defeae67f7d48d88b3469bd,True,False,True,145,stop,False,True,False,True,257,stop,False,False,0
+records-370,789,records,chain,49152,410b1a7135c0eee062303186d9746b202c3395904c56c4ac7b0a06189ec6dc9f,True,False,True,256,stop,False,True,False,True,223,stop,False,False,0
+lb-66ebd3075a08c7b9b35e02bd,790,lb,Single-Document QA,15360,b27aaa05099d211d22e29c17cc24619a303494265065dfd0a061febcd3271fd2,True,True,True,8,length,False,True,True,True,8,length,False,False,0
+gsm-294,791,gsm,math,49152,2f91574e567097c3770ea3d710b03edaa2ff43fa073c77062806c9bda739fa94,True,False,True,103,stop,False,True,False,True,95,stop,False,False,0
+gsm-956,792,gsm,math,16384,8dcb360d7d26a126eaca2d62e9a1b67d0e6660ebba7288c5478fcdf937b038de,True,False,True,195,stop,False,True,False,True,170,stop,False,False,0
+records-345,793,records,balance,65536,ca3eb5c8525574a5465ecd2bdc12ca17b0d58f4ffa877b1891b5907c044d3358,True,False,True,138,stop,False,True,False,True,314,stop,False,False,0
+gsm-295,794,gsm,math,49152,9c058ab84c4dbe02dba8ae6356dee974d0d558b29a36891dc960b531fd8e0f81,True,False,True,178,stop,False,True,False,True,187,stop,False,False,0
+lb-66fb5f73bb02136c067c7ae7,795,lb,Multi-Document QA,20864,e92674c3cd9ffc482bbbf12cd34153ac899106da0bb7012c673d7f0320bc4ec9,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-670fbfa4bb02136c067d2dcb,796,lb,Single-Document QA,96960,afeb34a3fd4ecf9077ca1888d10fe2384411ec3bfe6ff1cc22d8495cc3bf5530,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-356,797,gsm,math,16384,635f43423880ec05a28cb0741df101b54fc9c4668b3d08c3b3e04969ed74d21b,True,False,True,120,stop,False,True,False,True,120,stop,False,False,0
+lb-66ebe30a5a08c7b9b35e1693,798,lb,Single-Document QA,16704,783837a0d20d0d2156e3dfc5c04fc86efdcdad10caa82a967706600b3aef9b69,False,False,True,3,stop,False,False,False,True,3,stop,False,True,0
+lb-66f618f1bb02136c067c16f9,799,lb,Single-Document QA,17536,21cc17c93d580a465fc354651f8f13905d4f9024ea4ac0235abde64bfa295fa3,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66ebc4af5a08c7b9b35dede0,800,lb,Single-Document QA,22912,dbe7e841906dabec27341ea2fb15ad290af75efdb8fcc1bb5b01359a7378e91f,False,False,True,3,stop,False,False,False,True,3,stop,False,True,0
+gsm-220,801,gsm,math,49152,5448280f694f8e00edd718065560c4dc72aa5d08527ac289a886d253df10cffb,True,False,True,77,stop,False,True,False,True,77,stop,False,True,0
+records-138,802,records,chain,16384,080c921fbe675c0b2b2663bedb401db4c995f9c4013cd30439a7c845f2b7614c,True,False,True,467,stop,False,True,False,True,256,stop,False,False,0
+gsm-1310,803,gsm,math,16384,1073a4ba8895414f1ea16fb36445cb4822638959cd7b71d9a4e71647ca259a46,True,False,True,194,stop,False,True,False,True,265,stop,False,False,0
+records-205,804,records,balance,32768,d693bd028cd9fff5a58b535513ee1ea814834169374240dfe8249d012c663fbf,True,False,True,149,stop,False,True,False,True,159,stop,False,False,0
+records-258,805,records,chain,16384,d7b6464e845c170937375a643d837fe5ee838cc96e99f3560ec964140e7c7085,True,False,True,247,stop,False,True,False,True,257,stop,False,False,0
+lb-66f26c5f821e116aacb2907c,806,lb,Multi-Document QA,105216,a21746a447fbac2e120a897b25fc7969c89b019d43f2cfb9e375de925e3782ac,False,False,True,3,stop,False,False,False,True,3,stop,False,True,0
+records-159,807,records,boxes,131072,895e375faeddc933cc37667c9f0d0ca73504e772c9365fb24cbf9a80e4973fc2,True,False,True,168,stop,False,True,False,True,155,stop,False,False,0
+lb-66f52926821e116aacb32b5e,808,lb,Single-Document QA,33472,862f92ff0bd8bb205aa0186e1143accddbd74a6f5c417ceedf3f79f92c27ebce,True,False,True,3,stop,False,True,False,True,3,stop,False,True,0
+records-250,809,records,chain,65536,d89c4510d17b06f42b3f298207d513710961b9dea7eaa3f82c892bf5c3636119,True,False,True,231,stop,False,False,False,True,280,stop,False,False,-1
+records-329,810,records,balance,16384,14af8cb25e65b1f177f24cd901a29eb4e90fa674e93dd83cddc0441ceaca404f,True,False,True,165,stop,False,True,False,True,138,stop,False,False,0
+records-347,811,records,boxes,65536,379502c5009798d367890ee0e592f3c734bbc87529bf56d50c029f591e9f0d03,True,False,True,242,stop,False,True,False,True,187,stop,False,False,0
+records-294,812,records,chain,16384,d6e7e26e35b14d4131327215e3892a93bcb0107ad8acd409a646e5caf6f419f5,True,False,True,244,stop,False,True,False,True,244,stop,False,True,0
+gsm-717,813,gsm,math,49152,f7cf00e6a9c42ecda32a831d71a6a398edca00ea6a03c973124ee5d04b562b90,True,False,True,130,stop,False,True,False,True,161,stop,False,False,0
+records-254,814,records,chain,131072,23c781a37a54f561e7513d10dfa39dbae472abdd1b3d29783bebdb5a51106ee1,False,False,True,162,stop,False,True,False,True,238,stop,False,False,1
+records-381,815,records,balance,131072,19ceb737b0bc6ee44ac28130dddb653d68e44ae098219ace498f84273be4fe36,True,False,True,194,stop,False,True,False,True,214,stop,False,False,0
+records-266,816,records,chain,16384,5604c9d155f0b045ff1de88623b840e1d57ec3c85e3281c119a69120de0e610c,True,False,True,230,stop,False,True,False,True,258,stop,False,False,0
+records-174,817,records,chain,32768,941e3ca18c1628a7dbfab5e5f58ffb677b7d70f3e9b4ac3685e89e9e09549699,True,False,True,338,stop,False,True,False,True,315,stop,False,False,0
+lb-66ec542b821e116aacb1cc87,818,lb,Single-Document QA,104576,0141aacfc7b68ac346af75c6a7fd764664f5934c2327b73fadfdcbb5484659a6,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-374,819,records,chain,49152,00664d6456284820bea86494fa2eb1f92fb7964eda3d383b67a185c3f43b690a,True,False,True,243,stop,False,True,False,True,232,stop,False,False,0
+gsm-1283,820,gsm,math,16384,78d698502880fd4152dfc5b844c8274df68398b3fa73143446cf02be8515e2c7,True,False,True,107,stop,False,True,False,True,108,stop,False,False,0
+lb-66f3d738821e116aacb2f446,821,lb,Single-Document QA,73216,2d6e2dd12e24f86d6a2a409e52d2358df09599b6a598afa390ca872158496683,True,False,True,3,stop,False,True,False,True,3,stop,False,True,0
+lb-671b2c05bb02136c067d50c8,822,lb,Long-dialogue History Understanding,39168,b5a7c98cd42d7e366521d72add0cb079aa63b3237f2f5c0c5388ea7a095b6988,True,False,True,7,stop,False,True,False,True,7,stop,False,True,0
+gsm-708,823,gsm,math,49152,e9614b0ab71688904caef7df1704e39ea6ed5f2447876e880ffbf8616618656f,True,False,True,54,stop,False,True,False,True,68,stop,False,False,0
+gsm-155,824,gsm,math,49152,c1a02b604ba91fceb2ef1999f40483aa62aef8e7058dd24d6acb5a94a07716bc,True,False,True,166,stop,False,True,False,True,166,stop,False,True,0
+records-295,825,records,boxes,16384,8489d3f7972cd8d4a61d1cec04d1af3ef07a62618939eb570a8e6e483b216582,False,False,True,184,stop,False,True,False,True,183,stop,False,False,1
+records-30,826,records,chain,131072,6112a10635ca24bb5f91709095c58f439695dd80128fde4e39ab8c1ab6518c2f,True,False,True,261,stop,False,True,False,True,355,stop,False,False,0
+gsm-1298,827,gsm,math,49152,25df57179a6879fc775a18742daa7229a2ae36a482fd41ad53b51b873082ffe6,True,False,True,179,stop,False,False,False,True,261,stop,False,False,-1
+gsm-1120,828,gsm,math,16384,2c2e00cc91dcff923eaa9aece8820aeabdad05ee948899ad7ab64df369b885c4,True,False,True,162,stop,False,True,False,True,162,stop,False,True,0
+lb-66ed3e90821e116aacb1f82f,829,lb,Code Repository Understanding,68416,ec233267728467e36cbc60226cd339aa936bdf30658bc1636e9dfba277a3672c,False,False,True,6,stop,False,False,True,True,8,length,False,False,0
+gsm-517,830,gsm,math,65536,e0384234084bdb21815bb8cec555aaec12494600c5bde7b38ee8948015b24f53,True,False,True,129,stop,False,True,False,True,128,stop,False,False,0
+lb-66f3d10b821e116aacb2f14f,831,lb,Single-Document QA,108992,28a0c0ea864b57a71008cb8d3c8484aa8eb62f7f9b74c7aabdb21f31b6ee7dbf,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-971,832,gsm,math,49152,d5ca3d462ecf452d924bfd0e63d199247867e225c7bea30333fa2a8b88fd06b3,True,False,True,158,stop,False,True,False,True,166,stop,False,False,0
+records-165,833,records,balance,16384,19fcb769af9aaaed655c5d325a82a91dfaf6fb833ba76f0af89add9900be22d4,True,False,True,168,stop,False,True,False,True,162,stop,False,False,0
+lb-66f59d31821e116aacb340f6,834,lb,Multi-Document QA,55168,58ff4dbe060272d33c60b777b1ae51b6ca8634f96772531116c65e2226754e85,False,False,True,3,stop,False,False,False,True,3,stop,False,True,0
+lb-66f97d7fbb02136c067c56b2,835,lb,Multi-Document QA,51008,a1dd35d34bc924c273887cba75d50ae913bde260e9e92a64fdf710801051bb79,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66ebcc1e5a08c7b9b35df87d,836,lb,Single-Document QA,23360,5645e15b4823ce2c2b428e6c8f5fd061045d40bd20b914c405486250455ef114,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66ed3148821e116aacb1f2ce,837,lb,Single-Document QA,43648,ee115ce6f40d92c3d29a07f08e0a911c29bc0972e85e7df9cee4b38368426f90,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-272,838,records,link,49152,c18aab66e5c8f6ee6df767dafea25714a11e973b47b9b92c67034a7c7752de2f,True,False,True,463,stop,False,True,False,True,347,stop,False,False,0
+gsm-1066,839,gsm,math,16384,14864bb87f04419a3adcc613bcd4d06aa722bc8dc13da365a122cdfb5e52f3c8,True,False,True,182,stop,False,True,False,True,182,stop,False,True,0
+lb-66ebf9bf5a08c7b9b35e1f85,840,lb,Multi-Document QA,50752,bc24434e079b80015ed3d75af4a4d1404062673b8fa8c1b973db26761bcc4a16,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-499,841,gsm,math,65536,23df1843b0b49a952fe501ff3e774af0ac36e1e66a0f5518f0b062b184e90150,True,False,True,127,stop,False,True,False,True,132,stop,False,False,0
+gsm-44,842,gsm,math,32768,f731b8438f5854be3252eac7965be2c846a4272637a6a81b7bf849a797144024,True,False,True,251,stop,False,True,False,True,207,stop,False,False,0
+records-56,843,records,link,65536,81b92c4b893904e62029b0928f692fcad634f7b794d0dbe52879d1ab51ae4e6a,False,True,False,512,length,False,True,False,True,242,stop,False,False,1
+lb-66ebd9895a08c7b9b35e0c7c,844,lb,Single-Document QA,35008,4b64dfabf2189956b170b5d0fb9c8ed10c432fdeb0199c92c94a384bbf278c08,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-323,845,gsm,math,65536,212b4d2ce8a90c546d56530b0257410649dca1eeb4ffecf479dd91987345103a,True,False,True,265,stop,False,True,False,True,270,stop,False,False,0
+lb-6723a0a7bb02136c067d7040,846,lb,Single-Document QA,125824,17e44d9e66ebb5d2bed99dc36a8e0d1c100acebb54eecdd625babc596cc93a46,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-598,847,gsm,math,16384,0deb6dfe931c4850ffb480db23cdf2aad6172c90d1ed1b5c9801b5570603e3a2,True,False,True,237,stop,False,True,False,True,237,stop,False,True,0
+gsm-718,848,gsm,math,49152,dbdbfd4d3c649174de52030a5db7b9fbda4dd4ba16e0315e73fe667b5f1f01d0,True,False,True,107,stop,False,True,False,True,107,stop,False,True,0
+gsm-785,849,gsm,math,16384,3cd5dcd88fb5fe0aab741762576f2d2e4252f1f634b6673f55165f49c3b403c3,True,False,True,245,stop,False,True,False,True,232,stop,False,False,0
+records-12,850,records,link,32768,74606a954fed32e2ee67d862cd802295745809470734948c786a8b5590e25eec,True,False,True,459,stop,False,True,False,True,189,stop,False,False,0
+records-226,851,records,chain,16384,0ea42ee0dff2630a14602fbf7cbec4f519c961143047beabf3b6a69a27d3352d,True,False,True,239,stop,False,True,False,True,233,stop,False,False,0
+lb-6703fc69bb02136c067cd7c2,852,lb,Single-Document QA,19712,e577b83ddd6bf4bdc453fe5d28be0aadfb9d651519184c28a6a8801e2934c111,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-815,853,gsm,math,16384,57fdbf3383e5fb6cab07bbc87cfb935346cc382dc4c0e9ffbef461e5deed3a1a,True,False,True,332,stop,False,True,False,True,256,stop,False,False,0
+gsm-890,854,gsm,math,49152,9fc5db01e06e43c38f5160a5a1204b01c09fab13926a9021c7e002cfe22411c4,True,False,True,224,stop,False,True,False,True,221,stop,False,False,0
+lb-66ec25a5821e116aacb1b5d1,855,lb,Single-Document QA,13888,1518373c096c6d0539cbfa8cec96e1086fbf590c2c5f60103bd154a9a69d7abc,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-246,856,records,chain,49152,e6384e042816230bb5cb66c439d1ce616d65c6e0c26d3a7a14b1c1265575bc0f,True,False,True,240,stop,False,True,False,True,223,stop,False,False,0
+records-161,857,records,balance,16384,a0e12de9319685b2142c2317a21e2f871087625f14b2ecd09acf9cee6193952c,True,False,True,145,stop,False,True,False,True,145,stop,False,True,0
+records-145,858,records,balance,49152,f05f718984adf5482e7df0e674a62082d33c19ceab37cd879b9b4b99b5d80401,True,False,True,140,stop,False,True,False,True,140,stop,False,True,0
+gsm-1156,859,gsm,math,131072,bcd14921752b0d1ebd06f4e01f64c783c677bfe74e86209c350e047f48ee1cfd,True,False,True,205,stop,False,True,False,True,122,stop,False,False,0
+gsm-152,860,gsm,math,65536,71cbf53d65de790fced0b56ca01429cab743984e24ac61ba7b2798eb12987e97,True,False,True,164,stop,False,True,False,True,101,stop,False,False,0
+lb-66ec4e43821e116aacb1cb54,861,lb,Long In-context Learning,122048,61ca1a966b2acb4ffea2b14217583556bb2d59a98d36b5b71eb1cd54da40c1e7,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-372,862,records,link,49152,0de314ca201d2c9e5fdd3950563bdd5b2b68aa93cf1546fb2a3f3e36a6590e2b,True,False,True,509,stop,False,True,False,True,404,stop,False,False,0
+lb-6725dc28bb02136c067d8555,863,lb,Long In-context Learning,94656,16f86521a803f7dbd467566155ffefbfe45fab60fd40ed80da74667e1e170460,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-1000,864,gsm,math,49152,3f0df5a6f5a2ad48048f2dde7e57ffbc448027a30854f2daa38a44ace22c257c,True,False,True,138,stop,False,False,False,True,228,stop,False,False,-1
+records-315,865,records,boxes,65536,6fdcb784baa9e1076f67544ee6d021f6e660cf0c383891d4194652238cc0d0c7,True,False,True,200,stop,False,False,False,True,168,stop,False,False,-1
+gsm-841,866,gsm,math,16384,1a254154eb49c6796491a51f7cd8516425e5ef018349e14f2b6d07ef13020e27,True,False,True,102,stop,False,True,False,True,98,stop,False,False,0
+records-125,867,records,balance,131072,3ae5f323e13b279114f72ac27858068e2e95b335f3a47f31ae9de652edbe508b,True,False,True,210,stop,False,True,False,True,212,stop,False,False,0
+gsm-1067,868,gsm,math,131072,f4cd5bad76b53c246fead66c2cf7cedbf9f0d88ca559a5ffedf17ae45274a96f,True,False,True,111,stop,False,True,False,True,127,stop,False,False,0
+gsm-255,869,gsm,math,49152,41c3b02bc36dbd9ed6c618cdb6745897f328140130bd931e16c9402c4fd1f0da,False,False,True,271,stop,False,False,True,False,512,length,False,False,0
+gsm-840,870,gsm,math,16384,903ca56f2924f6f4fab0ad5af2351e997da61338c6209f5f92d4c0e67ecd3e9c,True,False,True,161,stop,False,True,False,True,275,stop,False,False,0
+records-158,871,records,chain,131072,9e4de932a3e5f31e1403339460e3969d41a8973e4188fb2d1aef3ab1f3d5d16a,True,False,True,258,stop,False,True,False,True,247,stop,False,False,0
+records-187,872,records,boxes,65536,6e132ab3424749de322a4198b26f79a8ffc64837e3255daae20315294d694413,True,False,True,159,stop,False,True,False,True,179,stop,False,False,0
+records-320,873,records,link,16384,5526f196cdcaa497bf024cc9ed385542a67c8c22efc3ad550f350f3ed978270a,True,False,True,438,stop,False,True,False,True,312,stop,False,False,0
+lb-670fb6a3bb02136c067d2b94,874,lb,Single-Document QA,76096,d1a05e26a870198e5383e084e9f0a607f48a2b8b818a1923b261bc5f360be251,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-259,875,records,boxes,16384,493c717981c62fec3cbd9d1a0ccb92ba82432a32ee136bd9116fab0be0bd0b80,True,False,True,164,stop,False,True,False,True,190,stop,False,False,0
+lb-66ece958821e116aacb1df04,876,lb,Single-Document QA,28672,31bd65ab995db3a9ca95d13699001700d533f00019bdef01be06f2cf0e336735,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-98,877,records,chain,16384,9ba2030bca8cc08482c8960c7c1832a03386330c4121dd029954cad35e155484,True,False,True,384,stop,False,True,False,True,461,stop,False,False,0
+lb-66ebd5125a08c7b9b35e0616,878,lb,Single-Document QA,19712,6b556a535f1d03baad4061c2ec9bc95e2e32871fe4f224c930c487813ca37a5f,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-181,879,records,balance,49152,e434831a9bdf2bf4aa76c8c909883ec1097efe5884896a0c81ddd92bf97ffd4f,True,False,True,146,stop,False,True,False,True,140,stop,False,False,0
+gsm-364,880,gsm,math,16384,c079891cad57578c5eef82f8d852d67aa59ef460f671cf43350fafc5d49a20ad,True,False,True,101,stop,False,True,False,True,121,stop,False,False,0
+gsm-239,881,gsm,math,32768,fd61f670a11d1283d7056e6d945357f7a5b22ddd169af2f83c8453e2e4a6f142,True,False,True,247,stop,False,True,False,True,150,stop,False,False,0
+gsm-99,882,gsm,math,16384,83d8a642ba3fe7c45678309b41fc5cdabd7abce8a004231848bf77a0e6e06ec7,True,False,True,114,stop,False,True,False,True,111,stop,False,False,0
+lb-66eefe85821e116aacb228dc,883,lb,Multi-Document QA,29248,b9c8effbe9acaa8b4328b302a1a845a67ffd8a5e0fbe25aec1e82056224827c8,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-271,884,records,boxes,32768,b51b84f4a2025538cfba1516248f56b1a1434ea46da75c29b19dc78acc40daf8,True,False,True,217,stop,False,True,False,True,268,stop,False,False,0
+lb-67039cfabb02136c067cd04e,885,lb,Long Structured Data Understanding,125376,44fbab57b658b5f9a26c891f8efb36cfb67470dac59c6dd970c4c83e76f1f4dc,True,False,True,3,stop,False,True,False,True,3,stop,False,True,0
+records-26,886,records,chain,65536,90a310c4c1d4cd0b64a815e21950917986284fc71914fe419e4c72ce0cedbeb7,True,False,True,241,stop,False,True,False,True,423,stop,False,False,0
+gsm-202,887,gsm,math,32768,aceb7f12e2d9746e954cbd9a9d368b38e139068250d3fdf3f2bc43d090db4e74,True,False,True,148,stop,False,True,False,True,143,stop,False,False,0
+lb-671b17d5bb02136c067d4f7d,888,lb,Long-dialogue History Understanding,39168,63392c3d6848a4c68c82b6936a8555717a0b7839fa7b0fc32dadb7877386f10b,False,False,True,7,stop,False,False,False,True,7,stop,False,True,0
+gsm-474,889,gsm,math,32768,210d4f176f040e8e91728e4ee97f0946c6bab0018248dd01726629f785cdf367,True,False,True,80,stop,False,True,False,True,72,stop,False,False,0
+gsm-35,890,gsm,math,16384,eaeab4a04a8a2ccfb4a9f88b5686ae246615ca161792dbd4d016724bfb32f6d4,True,False,True,142,stop,False,True,False,True,128,stop,False,False,0
+lb-66ec41d3821e116aacb1c874,891,lb,Single-Document QA,19072,95696dc86436426a191ac927b865f939b7e479d3fcc09f655ba2ad0905880516,False,False,True,3,stop,False,False,False,True,3,stop,False,True,0
+records-99,892,records,boxes,16384,2a1fb053e2e13f6f7a782d7b64276dad0a86d606488af478662883d0ab9f8b47,True,False,True,246,stop,False,False,False,True,190,stop,False,False,-1
+gsm-1094,893,gsm,math,49152,14eec1a460741c9b70f28f269c76a0e3ecca712ab4ae4a8c14c39818592034ac,True,False,True,402,stop,False,True,False,True,276,stop,False,False,0
+records-337,894,records,balance,49152,a033678d6d8a7ebd40e481f3bb1c694b7e89bc1145dabc747e1ee9793eb79df7,True,False,True,166,stop,False,True,False,True,154,stop,False,False,0
+records-275,895,records,boxes,49152,2eb295544e21d3018182c9d0291d72b4418eeddd4d6cd1a3dbccbf4cadfc5c96,False,False,True,133,stop,False,False,False,True,153,stop,False,False,0
+records-253,896,records,balance,131072,9bc7704b59ef3a7507ebfeefc29397b1ff0b19f1350bd60b349539fc7bb934b6,True,False,True,215,stop,False,True,False,True,215,stop,False,False,0
+gsm-1250,897,gsm,math,131072,b1b957089c6a21ba07dc0c592fdd9acf44777534541e99c9f7feecda9a956ecf,False,False,True,163,stop,False,True,False,True,121,stop,False,False,1
+gsm-1217,898,gsm,math,16384,9f030d504d69093fed86cb2c1f20e943cb6c782430f9b9d331fb41ea2e9476c4,True,False,True,303,stop,False,True,False,True,233,stop,False,False,0
+lb-66f3edfb821e116aacb2fc91,899,lb,Long In-context Learning,43904,9517064438363c490fba4ff66a83c25f5ab04f3d9506df87bf109f8c3b0d4298,False,True,False,8,length,False,False,True,False,8,length,False,True,0
+records-355,900,records,boxes,16384,a25daa46711a4555aa8ef39f56101124d911fb66f5ee1c06c36f4815f690980f,True,False,True,165,stop,False,True,False,True,236,stop,False,False,0
+gsm-481,901,gsm,math,16384,e3b9a56acadfe0a83813fb85831b0e8537ab07a9c98d030adb88ba855bcd4f81,True,False,True,137,stop,False,True,False,True,172,stop,False,False,0
+gsm-506,902,gsm,math,131072,eca1ac542a2e242447dcce409b99ed603c456c3218ba515f17d623c3fccde733,True,False,True,226,stop,False,True,False,True,226,stop,False,True,0
+records-123,903,records,boxes,65536,7b3db73cc811c6b98a3ed1c0dd9cf895b6d81b6f2eff668dacce75adf72f23ad,False,False,True,271,stop,False,False,False,True,215,stop,False,False,0
+records-281,904,records,balance,65536,324694efaf3511dd618b493e78aaa226e05c7fd588e94ced44d1539bdd0972b7,True,False,True,138,stop,False,False,True,False,512,length,False,False,-1
+records-97,905,records,balance,16384,0dcb214b8f08349338c6a63fdd1451fd1ededa6e910c220c9d24f5f31b47c627,True,False,True,148,stop,False,True,False,True,149,stop,False,False,0
+records-142,906,records,chain,32768,e14072a7bae14e09f3b4fe12b9e7321701027ebd4d715dad6d33042982313b89,True,False,True,230,stop,False,True,False,True,264,stop,False,False,0
+lb-66f957e2bb02136c067c51c8,907,lb,Single-Document QA,124736,e9e5d958dc20605adc5818541fa9c89313c02e536821a5f07c41865d79e3e7b4,False,True,True,8,length,False,False,True,True,8,length,False,False,0
+gsm-256,908,gsm,math,49152,ab8222be4fdc188a59cf3c63f32543a1238e52b8d4378c0be35ade589e188270,True,False,True,120,stop,False,True,False,True,101,stop,False,False,0
+gsm-756,909,gsm,math,32768,6ef48dda764e4961c03670e7b83aec415f33845b4eae46eb8770caad7f204d91,True,False,True,85,stop,False,True,False,True,94,stop,False,False,0
+gsm-347,910,gsm,math,65536,39799f896b45fa1125e6e64202305cdd3c7cb270ebd664df43b7a78108cc3e34,True,False,True,83,stop,False,True,False,True,107,stop,False,False,0
+records-102,911,records,chain,16384,6700e07dfa548d47372064424bb15929c73ae5745cfcda672af286ba70d56fac,True,False,True,253,stop,False,True,False,True,243,stop,False,False,0
+gsm-612,912,gsm,math,65536,12cce3062a5aad9f9f5796b22b3f4a19ed69f3da81a433153e5e7960dd5a83da,True,False,True,176,stop,False,True,False,True,186,stop,False,False,0
+lb-66f53ab2821e116aacb33299,913,lb,Multi-Document QA,116608,e99ee629bbee454c87d4bc387b83ffbfae7e878e46a740b2e7b4f5eb821550b0,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66ebd2975a08c7b9b35e01e3,914,lb,Single-Document QA,63744,81b8036f71f3d0011c5d300463ce21593d3b9160fc840a2a776f9cbc40e443c6,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-195,915,records,boxes,16384,e1d9909a9400db40d47168d4c05d29c9fd7134df81a2fe618b53394015778d19,True,False,True,256,stop,False,False,False,True,259,stop,False,False,-1
+gsm-1058,916,gsm,math,49152,ccd75fbb3322618a0f07d508bae9a117ae503660d6e0fd9a0e3b8bca74a85ba3,True,False,True,179,stop,False,True,False,True,174,stop,False,False,0
+records-234,917,records,chain,16384,471b0d1ffe2437527c2d46da12c9e9045c57ca32e3a3378f3e4e1db757fd8fc8,True,False,True,293,stop,False,True,False,True,211,stop,False,False,0
+gsm-934,918,gsm,math,16384,a8239e668bb7b565808c1d407a59ef4eeb14ebf770d72a7a85139645beb34820,True,False,True,74,stop,False,True,False,True,74,stop,False,True,0
+lb-66fa415cbb02136c067c671c,919,lb,Multi-Document QA,128576,a578d40c8393aa9cf75479c921e1d214aa0ed410fa752306110bc391e1a97852,False,True,True,8,length,False,False,True,True,8,length,False,False,0
+gsm-458,920,gsm,math,16384,9e64049c89bf07a91434b5c1d7f6f0ea09ffbdd9af8961e7c5a64bea93e68233,True,False,True,99,stop,False,True,False,True,82,stop,False,False,0
+records-124,921,records,link,131072,a2861ee4f263a120c74336ab74452b6b6b7066afa3f5b7593b91c66fd97f2a1b,False,True,False,512,length,False,True,False,True,401,stop,False,False,1
+gsm-1162,922,gsm,math,16384,158b81e9b9fd8290cb63cd4a7da8c1b146e34976306344f98cb0abbd45c23378,True,False,True,84,stop,False,True,False,True,84,stop,False,False,0
+lb-67189156bb02136c067d3b8d,923,lb,Long-dialogue History Understanding,118592,10500a7d99579d4a88e78adc36ba108041eb8cde9c7865e969624c0af633746f,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-155,924,records,boxes,65536,07de340607f3c04dbfefe0263dbf06ed9214e164d220a1b1eccf70c180552293,False,False,True,257,stop,False,False,False,True,237,stop,False,False,0
+lb-66ebdadd5a08c7b9b35e0e5b,925,lb,Single-Document QA,34304,f4041e392850f2860079d88b5621dfe9ac42abdd03fe90e5d182f9fe2e3b5200,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-582,926,gsm,math,65536,56ad28bb82e50043ec1a0dbd76806ad56bba248ae6ecb9957419837b19ad3259,True,False,True,175,stop,False,True,False,True,167,stop,False,False,0
+gsm-1210,927,gsm,math,16384,7f139fd0092f8562dad1d39ef14a871a7b15e9668631a8d559a1b9ecac0dff6f,True,False,True,63,stop,False,True,False,True,63,stop,False,True,0
+lb-670397b5bb02136c067ccec6,928,lb,Single-Document QA,49344,f8dacecd7be5390ad141bc7e98a5dde4819fcefc2d34931767eac97bc3344d72,False,True,True,8,length,False,False,True,True,8,length,False,False,0
+lb-66f95126bb02136c067c5070,929,lb,Multi-Document QA,26688,06e1a71a2c1d288a4d0480b35157d6fe5fe37c87c9ab0772d9036e0a4b4f28a9,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-671b080abb02136c067d4dde,930,lb,Long-dialogue History Understanding,39104,d11d8877c891be1d4c1c44016fca9fd4ae0ac01d252cbe0c80419cfa73baeeb7,True,False,True,7,stop,False,True,False,True,7,stop,False,True,0
+lb-66ebce825a08c7b9b35dfc75,931,lb,Single-Document QA,22336,86e8fff87bbccb071e1ff5a508db78fc4c1b88870b1fca3c890ccdab25d319ee,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-614,932,gsm,math,16384,462bee786a28900ecaae1c5fa45e9824b572f6a8a012ec0ff93ae680dab4c743,True,False,True,179,stop,False,True,False,True,175,stop,False,False,0
+gsm-289,933,gsm,math,49152,315a02f9264ba11177155ae033605f5e33e8416c8040e46f8a393fffd06a784d,True,False,True,245,stop,False,True,False,True,219,stop,False,False,0
+records-185,934,records,balance,65536,8c0e8a932538de0deb3197bd26a1b54dc636ec70358266405e5c5ad140934271,True,False,True,149,stop,False,True,False,True,153,stop,False,False,0
+records-113,935,records,balance,49152,633c8118e5e0034f0b0f0eb76a25020cebd1513ac73e908191e1601a1666de70,True,False,True,158,stop,False,True,False,True,147,stop,False,False,0
+gsm-770,936,gsm,math,65536,a1d297569e8a909dd7b30cd990620645c29b6c31ea3d9218e08c4fdafd409f97,True,False,True,97,stop,False,True,False,True,96,stop,False,False,0
+gsm-576,937,gsm,math,49152,fa5b14733860eef6062195623b133c3d548c63c3ae4701e46b5793e374f1de9a,True,False,True,227,stop,False,True,False,True,228,stop,False,False,0
+lb-66ec5af0821e116aacb1ce41,938,lb,Multi-Document QA,38464,2bf0583ba6063ed66f39945abdf72d7d1b1f38de3a32cfab8de228af746b6d5c,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-304,939,records,link,49152,bacf0fb80be9919a823d348205899c83f73aa97dfeb4a0f241dcd76f0d1812b4,True,False,True,466,stop,False,True,False,True,495,stop,False,False,0
+lb-66ebb0e55a08c7b9b35ddd6a,940,lb,Single-Document QA,19200,492db8d46d69797c07e8114acf5cab4111cfa3a9081b14c64973ef95a54778cf,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-1204,941,gsm,math,16384,31e55eb81df46c9419c02491a79f08ace3f62892576032b4c63c765ae29fd69e,True,False,True,115,stop,False,True,False,True,211,stop,False,False,0
+records-204,942,records,link,32768,8db670d76c0b088d57cffbf2095ada1e48bbaa9387b6f26f4f40d7bc6e01335f,True,False,True,284,stop,False,True,False,True,267,stop,False,False,0
+gsm-532,943,gsm,math,16384,3a3208524c1be5f7fb5ee671d28e73cc5e1ad680a383fe1251fab0d232b0574e,True,False,True,285,stop,False,True,False,True,285,stop,False,True,0
+records-9,944,records,balance,16384,3853abdc8fdcf91efdd41af5715c4c441e40ea64af5fc3dcb6bc20a529c2db3a,False,False,True,156,stop,False,True,False,True,293,stop,False,False,1
+records-300,945,records,link,32768,5fd2e16dd10c39d5df64aa20485b9a6f67647b5e419b428c118130b656b41d60,True,False,True,254,stop,False,True,False,True,436,stop,False,False,0
+records-263,946,records,boxes,16384,d0e4f6cafedc6d99a0616abdcbda47fef3c746d8a9d75352ece3c77ddbbb9673,True,False,True,189,stop,False,True,False,True,188,stop,False,False,0
+gsm-615,947,gsm,math,16384,0336f163c9a74c0239680f4c76b21bf29e1e4b332c7f7088df92c7195c055efc,True,False,True,181,stop,False,True,False,True,200,stop,False,False,0
+records-199,948,records,boxes,16384,004e532ec5ec82d7065e16c5cd911539e566656127cc8a59088ef2836ec2f59b,True,False,True,274,stop,False,True,False,True,249,stop,False,False,0
+lb-670fb813bb02136c067d2bec,949,lb,Single-Document QA,76096,32fbe5aa6fbbf2817ccac13136bf66552277e9c024699227e6859e5f0478b51a,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-106,950,records,chain,16384,e56dd4e94bb2231e4436b8f1fc9079101e569adbec3d87c419ef2b2e21439d0d,True,False,True,234,stop,False,True,False,True,224,stop,False,False,0
+records-60,951,records,link,131072,fed4fdf6f65442ea298a27cfcc8c2419057ca6e036f3d068e5b7858c75d67f9f,True,False,True,439,stop,False,True,False,True,355,stop,False,False,0
+records-276,952,records,link,49152,be964b569434cb20859b23424c7a8e22b9221eb2bc54ed175bd3bdf4cecfddb8,True,False,True,427,stop,False,True,False,True,392,stop,False,False,0
+gsm-845,953,gsm,math,16384,6c896f5cbd5989d8f35a204e74336499b123cc04a216f0dfd8204a5492889949,True,False,True,146,stop,False,True,False,True,153,stop,False,False,0
+gsm-437,954,gsm,math,65536,2a7585b25bd7dc569b76d37851bdf09e1922a16044473e4c18d9d5c00fb4934c,True,False,True,92,stop,False,True,False,True,133,stop,False,False,0
+records-140,955,records,link,32768,7918569cd8fe7ac46f9856cef226d37370f099a8e4c4b549322b15c6e21718fd,True,False,True,326,stop,False,True,False,True,234,stop,False,False,0
+gsm-695,956,gsm,math,16384,d9c62c76d740f554eb9cc7a8db4f5045e73e8d3e143b19e252be3b9b49189bec,True,False,True,116,stop,False,True,False,True,119,stop,False,False,0
+gsm-897,957,gsm,math,131072,951011b29aea7cec4524f5477de6de2a7e0d9e8791195a92865446a6ee165f53,True,False,True,219,stop,False,True,False,True,232,stop,False,False,0
+lb-66fc0152bb02136c067c8826,958,lb,Multi-Document QA,26176,76dcd1f5e77a0e64b93195fbad55bdc3a350bff4e23160d9299cae48cd3b2bb8,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-1038,959,gsm,math,49152,78ed1d0202f44d5d75968f0f98f49c024700e6b6e6b14a52a50b223091695dbe,False,False,True,262,stop,False,False,False,True,249,stop,False,False,0
+records-173,960,records,balance,32768,7cb480dc25ac8d8dbbd168057d10edf56ceac3cdfaa98345a2a7a0ca4268dd73,True,False,True,229,stop,False,True,False,True,301,stop,False,False,0
+gsm-401,961,gsm,math,16384,42b7afb23fbe21ef6bf800f99064c9a9e2f6e6aeeb69bccb809bc73eee3c4c23,True,False,True,149,stop,False,True,False,True,160,stop,False,False,0
+records-265,962,records,balance,16384,4c83f1a95f182502a5b81c21cb8c2e2b44ef4da5f0fa5b9b1574aa55913f4984,False,False,True,145,stop,False,False,False,True,145,stop,False,False,0
+gsm-1184,963,gsm,math,16384,57b47e42a94bfa2ff5197ae4287a4b65fcccc66d2028674d3b214d7effbc853c,True,False,True,74,stop,False,True,False,True,74,stop,False,True,0
+gsm-693,964,gsm,math,32768,27958fb00ddae8dea20f5c66e251cfb905a8b6eda82a37a381efd4083e7aea9f,True,False,True,127,stop,False,True,False,True,142,stop,False,False,0
+records-101,965,records,balance,16384,ea6d1a17e0c4a24ad0c8e5630ec4fd4e6d87f828cfc906c802e1ea2210e1e729,True,False,True,144,stop,False,True,False,True,168,stop,False,False,0
+records-166,966,records,chain,16384,8501f34c339b9bc4a8b11dfad9afe760f19b74d27d76af595da14dfef6f183b8,True,False,True,251,stop,False,True,False,True,248,stop,False,False,0
+lb-671b58e8bb02136c067d5525,967,lb,Long-dialogue History Understanding,118912,1fb9c35fc32b252874670a562250c5ba57c046883e83296445bbda12f4ef35a5,True,False,True,7,stop,False,True,False,True,6,stop,False,False,0
+lb-671b3d9fbb02136c067d52b2,968,lb,Long-dialogue History Understanding,30336,56232a67c4635ddf62e5ff9fc5843fd1982ac5ad08b0474437b4171757d0f0c6,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-1141,969,gsm,math,131072,32a5f0384605bec716ad851577bc37707d0c492c35d1a666961430fc166ca362,True,False,True,172,stop,False,True,False,True,87,stop,False,False,0
+lb-66f6a14dbb02136c067c2453,970,lb,Long In-context Learning,34240,b997db2662cc8591859ee520ebd4253454e06dbeeb1192c91d8b2b73d6cea9a5,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66ef1a4d821e116aacb229d5,971,lb,Single-Document QA,71104,25c695e85a3b8fec618491768fb5fe2bc637bf9a935e81f4b7bb6a357ff786bf,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-198,972,records,chain,16384,22299571c25baf71ce07ad727e91c3e1744a00d7cf2764676e6e43f7846ccafa,True,False,True,226,stop,False,True,False,True,236,stop,False,False,0
+gsm-384,973,gsm,math,16384,75b061fae24ceb2fdbfcd70bf8bdf78518bd6fad69ec1ba904978a6dc9a32ff5,True,False,True,154,stop,False,True,False,True,146,stop,False,False,0
+gsm-558,974,gsm,math,131072,0bea9624396f2f23de1e1a49bdfbda9957b63e47411afe09c9d8c9b844b32116,True,False,True,165,stop,False,True,False,True,165,stop,False,True,0
+records-213,975,records,balance,49152,0d610feb3e7a183cd147edb88bb831711b566b006225e59d04c3def03992fa1e,True,False,True,258,stop,False,True,False,True,299,stop,False,False,0
+gsm-156,976,gsm,math,16384,126d4bb5cc63242c971c468987538b05db2c04d6fbea3114eb3380ee66846a4d,True,False,True,159,stop,False,True,False,True,172,stop,False,False,0
+gsm-61,977,gsm,math,32768,aaacc80ba4d442de06c5b8081c4f06e4242b4e9dabe2f951112d1960cfa26d95,True,False,True,163,stop,False,True,False,True,165,stop,False,False,0
+records-22,978,records,chain,49152,aa95e2eacc09c0ce7e4b14cf32fb2f9e4f2578d1ea8fce0e8c3376267a2cbeb9,True,False,True,235,stop,False,True,False,True,279,stop,False,False,0
+gsm-219,979,gsm,math,49152,67b3486274ef1e12ba3d9427bd9ffb0ce2caff6b619bd46e4f7c5570d72d71be,True,False,True,239,stop,False,True,False,True,260,stop,False,False,0
+records-357,980,records,balance,16384,0bb5ce8e55c8929eedf60ea46f9d3c065645a6d5ab70c7147800d49fb0c63843,True,False,True,145,stop,False,True,False,True,154,stop,False,False,0
+lb-66eefa2f821e116aacb2284f,981,lb,Single-Document QA,23744,54ca5c79f6a30f9f82db920ecc8abd940bbfb5c785a4ac1787543c5b8e5002d2,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-162,982,records,chain,16384,e01928ba6c87cff701803b73e0a0f12fe1b6abe1bc67329b3d60e3f1f41b88a1,True,False,True,245,stop,False,True,False,True,233,stop,False,False,0
+records-371,983,records,boxes,49152,5b4aaa5d45a2049dcbcebf6f271b1dadf38d11f756055dcc396142be3ea10231,True,False,True,180,stop,False,True,False,True,167,stop,False,False,0
+lb-66f120a9821e116aacb26d02,984,lb,Multi-Document QA,17472,5b14072555d8e719297616c26949fa9573a6ac47f7b6101a01973a63f870fd3d,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66f56630821e116aacb3392b,985,lb,Long In-context Learning,65792,81c6f66eaeb271a877f97bf98b19646379007c8f542b1b1a58520f844e4375f4,True,True,True,8,length,False,True,True,True,8,length,False,False,0
+records-76,986,records,link,32768,e0862724a667394ec86a8cc48ca21dfb87578bbba403593c3b837b1c999cde07,True,False,True,429,stop,False,True,False,True,425,stop,False,False,0
+records-249,987,records,balance,65536,c9522c6724781f05d27d76672293f3434445e266e0fd4983596d0e99eea6ab6f,True,False,True,326,stop,False,True,False,True,164,stop,False,False,0
+records-312,988,records,link,65536,9e4ab4ba060fe736a234f30e7ccb32e090f3db060ea065d36fc8af53240b9cc6,True,False,True,324,stop,False,True,False,True,442,stop,False,False,0
+lb-66f3918f821e116aacb2d8b7,989,lb,Single-Document QA,17088,04324fd5772452595e7b6f1ebbfc2c65c4d2fb9ec55d221779f2c5425c9cd1d2,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-354,990,records,chain,16384,51c43abcf424f37cd6ff8903af871b0ede6d901e88969e0cbdf5802a77dd3eec,True,False,True,267,stop,False,True,False,True,360,stop,False,False,0
+gsm-724,991,gsm,math,16384,dd605bb7fec59dd4e5c7d34b57cc3380d8c12d950b923e2989ba2727b5d25055,True,False,True,345,stop,False,True,False,True,346,stop,False,False,0
+lb-66f2c44e821e116aacb2b826,992,lb,Multi-Document QA,127744,c1778def4608b6b145febf1433f5b4c35ce6295fdbc597f1f2ee9ae0ed9c919d,True,True,True,8,length,False,True,True,True,8,length,False,False,0
+gsm-383,993,gsm,math,16384,174dc17bcf3e8b05ae59b726a384255dc24c9b359958a5368c7dff113e785048,True,False,True,157,stop,False,True,False,True,164,stop,False,False,0
+gsm-512,994,gsm,math,32768,e20d1ce32fd4536584f888c3917fd276b7f041494bb79c70280839274105f2b2,True,False,True,71,stop,False,True,False,True,71,stop,False,True,0
+records-28,995,records,link,131072,6da3bcdff461197994bf6b006a209a781da79ec51f4acb4151c461f8e615f5e1,False,True,False,512,length,False,False,True,False,512,length,False,False,0
+records-291,996,records,boxes,16384,ded5acdd11cd1ea16a9f8bc37e29e16723f317d64810e451e0f617aefff40b3a,True,False,True,179,stop,False,True,False,True,173,stop,False,False,0
+gsm-296,997,gsm,math,16384,7d41da85f170bc21a1c7f45460d37848371248930ef752888f2d25159a5adf16,True,False,True,161,stop,False,True,False,True,159,stop,False,False,0
+lb-66eecc45821e116aacb225c3,998,lb,Multi-Document QA,43584,436ea1b2b17ff65c7895577bd29319e28030d11a4cc868523a1c006e92966938,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-245,999,records,balance,49152,1b0f4bf921a6472b61a7100a1a2567e2f9809ae6586fb99ac7403a870a54d4b6,False,False,True,169,stop,False,False,True,False,512,length,False,False,0
+gsm-438,1000,gsm,math,49152,1edc271131332e7bf6d7f258f378cecd298153706fb093df8b0768585fe0d1cb,True,False,True,216,stop,False,True,False,True,273,stop,False,False,0
+gsm-1192,1001,gsm,math,16384,a9a8793d5135624eca24a0955919e2c43a200763a5ab97792344b5ecb6148e24,True,False,True,159,stop,False,True,False,True,165,stop,False,False,0
+lb-66ed910a821e116aacb2033b,1002,lb,Single-Document QA,16384,7ad56dfcbc2d66aeca7eec5f0b910444786f34344d6217378a37f5be04ac1959,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-152,1003,records,link,65536,2e3b2ca0c3bba89db320898ee1a8bfcea8ff400842d7c7bc30c53b29c3d51e0f,True,False,True,375,stop,False,True,False,True,370,stop,False,False,0
+records-71,1004,records,boxes,16384,df66309ef5e2ea0df856f50bce7f801ecdb1f1a347d81eed786fc6e71d306abf,True,False,True,133,stop,False,True,False,True,158,stop,False,False,0
+records-220,1005,records,link,131072,eb740258a2a66730a981c12bde0ec18d8e81094bf85890d01e85e9762d5c3d71,True,True,True,512,length,False,True,False,True,419,stop,False,False,0
+lb-66f2b676821e116aacb2b27a,1006,lb,Single-Document QA,12800,8042fb865a1f606fa976e5641ea7375c29de30846e87358b59d86b7902e65662,True,False,True,3,stop,False,True,False,True,3,stop,False,True,0
+records-46,1007,records,chain,32768,ec6c96062e865bd31d17104d162eb97f6d0cf918b9a22e680152ae686fa4a910,True,False,True,249,stop,False,True,False,True,236,stop,False,False,0
+gsm-1219,1008,gsm,math,49152,4da83247ff087c09c2d004964819cbe603593420667821b96e910b35571e6765,True,False,True,91,stop,False,True,False,True,77,stop,False,False,0
+records-217,1009,records,balance,65536,effd1dce7e1fb34b1cfc8d5cb8919c37fcc8096f70c9ded1ea82f2d57aadbffb,True,False,True,282,stop,False,True,False,True,145,stop,False,False,0
+gsm-633,1010,gsm,math,49152,5e05f67762f2f7136e00c24d57a90fa9976225b76ae4d4c0bc7d522e0f44f073,True,False,True,86,stop,False,True,False,True,86,stop,False,True,0
+lb-66ed211f821e116aacb1ee0d,1011,lb,Single-Document QA,93312,a1d14c54c39b4703d82deb41d3e0e99d5c106b5a74446e2848806066a5902273,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66ec052a5a08c7b9b35e29c7,1012,lb,Single-Document QA,34688,8e5889c0d4e11998eb1a063800bc3a5f0ddfacbc76ae6230212644dbbeb23a65,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-63,1013,records,boxes,131072,83da62eb476ef4ba1ffffcb5f6318d2c474da99023f651335c1788744bc1da04,True,False,True,145,stop,False,True,False,True,191,stop,False,False,0
+gsm-1252,1014,gsm,math,16384,4b1f0f73433e932967d38fc2b03f2d4efb9148ff3200cddcece0722950f2b4f1,True,False,True,125,stop,False,True,False,True,125,stop,False,True,0
+lb-66f3d2fc821e116aacb2f269,1015,lb,Single-Document QA,122304,cf85571f8dac40923b4dc39a3ee65d753549db1b6baf422b6847cbc0d039d2f3,False,True,True,8,length,False,False,False,True,3,stop,False,False,0
+gsm-896,1016,gsm,math,32768,e126f4a4ab1be81528b4b9fe0a74c39cb959718751af2cf977ac3b31c5bc8112,True,False,True,151,stop,False,True,False,True,128,stop,False,False,0
+records-351,1017,records,boxes,131072,1d6b632102c9e047c0361c22ef6a316908a6be256adf6aada38d275576a3d39e,False,False,True,183,stop,False,True,False,True,144,stop,False,False,1
+records-235,1018,records,boxes,16384,df0a423c027c97a37c993785419483ccd47199b5e50859ef2a6724dc073e7055,False,False,True,197,stop,False,False,False,True,195,stop,False,False,0
+lb-66f2b5ec821e116aacb2b1ec,1019,lb,Long Structured Data Understanding,103552,a3d5088f1b5b1cd13444cb4b6c74eae729b21d6cbb97b01b9111a0380a4fe6ab,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-931,1020,gsm,math,32768,36b0900f5209dd4295bb1acf1fe61ec6606d35294e370b44b6a40cafc49238b8,True,False,True,281,stop,False,True,False,True,167,stop,False,False,0
+records-303,1021,records,boxes,32768,cca3afc6f4cbfdad4dc2a25697386ae41ed07635140f443643c8fd6b797768e7,True,False,True,225,stop,False,True,False,True,196,stop,False,False,0
+gsm-287,1022,gsm,math,32768,1c4280375e240f52d9bf4097b6980d71280b4b891fa565f2614490d13588eac8,True,False,True,209,stop,False,True,False,True,214,stop,False,False,0
+gsm-381,1023,gsm,math,32768,f4018d16d3dad715a62ffa934215c249ff33c8ae2517afd012d2c2771ea02c27,True,False,True,84,stop,False,True,False,True,97,stop,False,False,0
+gsm-163,1024,gsm,math,16384,c3a90bbd75f717fcb6857bd5f24a08f4ed954c6d7854cf150a68a58d4dcfb4b2,False,False,True,155,stop,False,False,False,True,154,stop,False,False,0
+lb-66f4ce9e821e116aacb31731,1025,lb,Multi-Document QA,50560,2eba2233af742a864991ecb96b10aaf371854f2fe7359f356b23bf5346a3dce7,True,True,True,8,length,False,True,True,True,8,length,False,False,0
+records-382,1026,records,chain,131072,7ff430e11015a8793dcf72c395529550944bfa64432398244b2e38094fbe5109,False,True,False,512,length,False,True,False,True,347,stop,False,False,1
+gsm-480,1027,gsm,math,16384,d02c0e782591e13f0f4da4fbe88c876a10353f7da7eaf43d6285c4510b54ced0,True,False,True,98,stop,False,True,False,True,98,stop,False,False,0
+lb-6703a0ecbb02136c067cd11b,1028,lb,Long Structured Data Understanding,78528,8ba254f54cf49042234810547df398d94b785f4e7a0f8dcfb5dcdafc0426323a,True,True,True,8,length,False,True,True,True,8,length,False,False,0
+records-139,1029,records,boxes,16384,e0af95f282f7090b07cbfbee0aba00a973efe2e5f6bb5ceffef08974cbce8487,False,False,True,256,stop,False,False,False,True,169,stop,False,False,0
+records-0,1030,records,link,16384,eb92dda14dd9b44ebdb317d869b17b7e39224e587260393d9f46fca162640eac,True,False,True,431,stop,False,True,False,True,407,stop,False,False,0
+gsm-894,1031,gsm,math,131072,a78e561965af374ca0b634c5aceddd75872771023046bdd06a2933ad98473c8d,False,True,False,512,length,False,True,False,True,366,stop,False,False,1
+records-41,1032,records,balance,16384,e117a5a70a546f2db6423f22400604379c0c91d6ca64aa10ef4242e4faf875f5,True,False,True,145,stop,False,True,False,True,140,stop,False,False,0
+records-341,1033,records,balance,49152,b1050c60702deb4b0765015adcc2b0eef3202a794ea00c948f325b95d6ca54c1,True,False,True,164,stop,False,True,False,True,229,stop,False,False,0
+gsm-334,1034,gsm,math,65536,25f22998e6185f2bc8710bcfb3e839fb191dbb5929fdc99b3100fa4168ae7344,True,False,True,89,stop,False,True,False,True,82,stop,False,False,0
+lb-6725db46bb02136c067d84b4,1035,lb,Long In-context Learning,92096,19e8568742a4307cf97f998d93b0b614b639f08ec2ff11077eae25040f8c2640,True,False,True,6,stop,False,True,False,True,6,stop,False,True,0
+records-379,1036,records,boxes,65536,54df170512e23761541544922b6e466fb9ac14749d44cdfb455167bacf883ca5,True,False,True,102,stop,False,True,False,True,194,stop,False,False,0
+gsm-514,1037,gsm,math,131072,a612a7ef0aeaeabd703b65df3329d15bdfdbfcd5f90acbe23198ed07996b467b,True,False,True,132,stop,False,True,False,True,107,stop,False,False,0
+lb-66f95c18bb02136c067c52e1,1038,lb,Single-Document QA,33152,9f58eea0a97d2080ccf1cffe62864647494bb3a49d2eaf7bd1472e14a421f28a,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-80,1039,gsm,math,16384,393f1f7566833ecb4132c956f33f3bce51814e87e0fc6ec74588b0652efd4b9e,True,False,True,116,stop,False,True,False,True,161,stop,False,False,0
+lb-671b13f5bb02136c067d4ee3,1040,lb,Long-dialogue History Understanding,25856,7e22b9982b0384b476ab01045345c99404d3b11491f56fe13275cb8a5a076a0b,True,False,True,7,stop,False,True,False,True,7,stop,False,True,0
+records-115,1041,records,boxes,49152,ea1b7bd96e4c0e73f1f3353ba78780b3dbac3227348e6845899d1220404c9112,False,False,True,157,stop,False,False,False,True,198,stop,False,False,0
+records-86,1042,records,chain,49152,5b8d8673612e75b44d42b84ad68f8e17d4b4d724d3641e0f94913464ac51db58,True,False,True,234,stop,False,True,False,True,231,stop,False,False,0
+lb-66ed3ae5821e116aacb1f729,1043,lb,Single-Document QA,32512,d2a96a7e5ab587414a3b8ca591be2087ba4706389a7c568bd0191e3d10cb75f3,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66f2a7a9821e116aacb2a721,1044,lb,Multi-Document QA,90176,2932d60d59b633332ad18d904aa206b61efdba575a5d4a5444295c8f6233cf3f,True,True,True,8,length,False,False,True,True,8,length,False,False,-1
+lb-66ec0c4c821e116aacb1994a,1045,lb,Multi-Document QA,64512,5ccbb8c012531ba36a162d65e5e607925099f4c771cc066e9255a713001130d8,False,True,True,8,length,False,False,True,True,8,length,False,False,0
+records-363,1046,records,boxes,16384,323268094e20d7fb39a5202f4f008d42b570e9d029fc8782d387eacc005916f6,False,False,True,236,stop,False,True,False,True,227,stop,False,False,1
+records-67,1047,records,boxes,16384,ca945d02565eb448d13db59ea6db9de3195440ffc3def3d1d9f3164f6e705984,True,False,True,289,stop,False,False,False,True,189,stop,False,False,-1
+gsm-58,1048,gsm,math,65536,45e8807cc1b55b005c188fa928be34f8b13b8355dd014a1fb48dc07d5689bb22,True,False,True,138,stop,False,True,False,True,208,stop,False,False,0
+records-230,1049,records,chain,16384,30db39ec00d2ee63cf649c169f15cd98240a550ec705544d327b5d4e5d45da2b,True,False,True,237,stop,False,True,False,True,242,stop,False,False,0
+records-141,1050,records,balance,32768,0fa4fbb862e794efc15f71065209439c9bbf88e1fed4b2fdcd7b62416868277d,True,False,True,145,stop,False,True,False,True,187,stop,False,False,0
+records-248,1051,records,link,65536,851f2ab7c3ac95d0ea199d4abd2f1b552c10f6d5a7c4e251b2904854d1c71ced,False,True,False,512,length,False,False,True,False,512,length,False,False,0
+gsm-728,1052,gsm,math,65536,0e8f11788b6947d15b0957fe534d95316073b6f27e93faf502a8453b0181be10,True,False,True,103,stop,False,True,False,True,99,stop,False,False,0
+gsm-1264,1053,gsm,math,49152,e971ed1c5b8ddc220175287b0c0a46ada8f8d17216f70d72ed1e8ac91b5289d1,True,False,True,188,stop,False,True,False,True,169,stop,False,False,0
+records-222,1054,records,chain,131072,21098cc522e368a7125355133955aaa92a4c97dddfa9b8af4a45460b7bf3c305,True,False,True,386,stop,False,True,False,True,295,stop,False,False,0
+records-228,1055,records,link,16384,c90671c10ff70819c252da7831c471814a2e45e875cb21b4ba1dc2c67d1db265,True,False,True,420,stop,False,True,True,True,512,stop,False,False,0
+records-182,1056,records,chain,49152,647853ee50669f6c0691195e651008cf220aa4badca3fe7a6abaccb6271ab796,True,False,True,231,stop,False,True,False,True,235,stop,False,False,0
+records-13,1057,records,balance,32768,6d030d79213946005726597bdab525f49251227db50bcdce2755345e0d5431c0,False,True,False,512,length,False,True,False,True,400,stop,False,False,1
+gsm-520,1058,gsm,math,131072,3f440288ed5e68c50114e9621c3e3a01fe0e5993efb3d3598cbc71d230fffb24,True,False,True,250,stop,False,True,False,True,143,stop,False,False,0
+lb-66ebd3ba5a08c7b9b35e0446,1059,lb,Code Repository Understanding,120640,571b814415fbc72e7bb1617b0b2e7109a6ca48065a96a6d484d37e5ff6536c44,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66fcf2f2bb02136c067c9169,1060,lb,Multi-Document QA,22464,3e62eed6b485f17ba72f2e2a2b5e37e72104519d3b0998520a2f6bc0ffdcdac1,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+records-225,1061,records,balance,16384,7e52101068cac2c0b37473df896b3fca18df4020bee874a419d9be0381170c76,False,False,True,145,stop,False,False,False,True,314,stop,False,False,0
+lb-66f96115bb02136c067c541c,1062,lb,Multi-Document QA,21760,f42790a2c7d6735283483f42a1cfe0dff5470350cd8bed6e2d34a72a5127452f,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+gsm-421,1063,gsm,math,16384,f2b37159c4dcd2207dbdbe88e3fd60a4c45793912c17648ccae93d09caffc118,True,False,True,115,stop,False,True,False,True,153,stop,False,False,0
+gsm-1274,1064,gsm,math,16384,3776fff53825c389b4cf4d7422df59e09eb7b898ba78b2407bc596ddc3ce101f,True,False,True,158,stop,False,True,False,True,158,stop,False,True,0
+lb-66ec7ba6821e116aacb1d114,1065,lb,Multi-Document QA,35968,4396956a2aec3a4631bf1f36946b796141d6dbb2864fb3d0311be6a6b68b47b0,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+lb-66ed4274821e116aacb1f8f1,1066,lb,Multi-Document QA,108800,2d6ca492f7caee649364248dd7ed5dd7b6e48f5f01e58ea6095ef0e18093ab7d,True,True,True,8,length,False,True,True,True,8,length,False,True,0
+gsm-1092,1067,gsm,math,16384,0339ba46fd5d981ffba1837f418a80a3c5850beec26903d0148284b5b46d16e7,True,False,True,125,stop,False,True,False,True,175,stop,False,False,0
+records-179,1068,records,boxes,49152,99f3f128f1a28d549f27d101c36a3c4f169a0eaa28beab8145ea01317c6fc4bc,True,False,True,170,stop,False,True,False,True,171,stop,False,False,0
+records-149,1069,records,balance,49152,c07227f3f70d7fdb263183350f207840ff8e0485e6ae5d0f6e1a0305c9bb378c,True,False,True,145,stop,False,True,False,True,319,stop,False,False,0
+gsm-1004,1070,gsm,math,16384,58671b5c28ddab14f16c74a136e9d3d47d92960a98b40f486dfbe2f4d5e0c9d3,True,False,True,194,stop,False,True,False,True,194,stop,False,True,0
+records-277,1071,records,balance,49152,9bc1be89bd7dd4255f67a088e105e0e91f65acfe4a518ea50cf666a9f9f07af6,True,False,True,148,stop,False,True,False,True,147,stop,False,False,0
+records-111,1072,records,boxes,32768,36026e15a0593a7d68f1f15f62e1c43b64c3918de9a04ac1fa43be270e51e8fa,False,False,True,133,stop,False,True,False,True,225,stop,False,False,1
+records-227,1073,records,boxes,16384,695739a3868d04e088d81cdc39a6723d423d6dcc827a39205d02c2612ace81f7,False,False,True,188,stop,False,False,False,True,227,stop,False,False,0
+gsm-562,1074,gsm,math,49152,872e6299b948a19334733e87dda19935cf6d09619101828a8e0ae24ef29d2fca,True,False,True,264,stop,False,True,False,True,262,stop,False,False,0
+lb-66fa7c81bb02136c067c6e09,1075,lb,Code Repository Understanding,82624,35c9bf5fc2f7f5907349bf26fe6d601ca007c147b7bcf2765d281ddf0e750b5a,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+lb-66ebd5675a08c7b9b35e06bf,1076,lb,Single-Document QA,18944,38ec06ebc44089b1a544f81f978b42d1136c79b96459ccfe3f72a74a4fc95977,False,True,True,8,length,False,False,True,True,8,length,False,True,0
+records-51,1077,records,boxes,49152,ac1f7dca4eaff9f21bb14e89ba55df049325e01e444d1a6a5f7982c83b8cdbe8,True,False,True,133,stop,False,True,False,True,414,stop,False,False,0
+records-365,1078,records,balance,32768,cfb345338014b79f79b44d1b81d3a54b4ef720554402f4c31e8186dd5947fe5c,True,False,True,149,stop,False,True,False,True,211,stop,False,False,0
+lb-67192e81bb02136c067d427f,1079,lb,Long-dialogue History Understanding,120128,0f253ce3bb57c7c1671c3c4abd642f5aeab3f260c9bb4f30c363fa53c1b472bf,False,False,True,7,stop,False,False,False,True,7,stop,False,True,0
+records-84,1080,records,link,49152,001e4867010cf5c4ff45f3ebc39bd82534aa0d3e4b779c40dcdd4954602df6c2,True,False,True,471,stop,False,True,False,True,393,stop,False,False,0
+gsm-312,1081,gsm,math,16384,24961e62d5b3a2a431ea944cee056a78fa7d3f8f9639a9dbd12ae390b7660435,True,False,True,124,stop,False,True,False,True,124,stop,False,True,0
+records-378,1082,records,chain,65536,e4f264720bf20e89b29e0656ebeb7623661af28553753d774dd7d7187c592dd6,True,False,True,243,stop,False,True,False,True,250,stop,False,False,0
+records-39,1083,records,boxes,16384,e322b1dea10a2c4bf8f9cfd2f3f59b1b3ee75ed58fb63dfec9b266881574d2ee,True,False,True,157,stop,False,True,False,True,356,stop,False,False,0
