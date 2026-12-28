@@ -40,6 +40,11 @@ if [[ "${PD_P_DP:-1}" != 1 ]]; then
   fi
 fi
 if [ "$1" = decode ]; then
+ if [[ "${PD_D_WIDE:-0}" = 1 ]]; then
+   [[ "$PD_PROFILE" = direct ]] || exit 2
+   git apply --check ../wide.patch
+   git apply ../wide.patch
+ fi
  git apply --check ../rope.patch
  git apply ../rope.patch
  test "$(sha256sum python/sglang/srt/layers/attention/dsa/dsa_npu_indexer.py | cut -d' ' -f1)" = 25b0d35f2d2aff9a1f35cf64bcb7e717b0f1cee992bcf468cd66cbe6fb420dfc

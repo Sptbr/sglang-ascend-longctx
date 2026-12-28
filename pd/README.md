@@ -104,6 +104,26 @@ on the exact model and device. The default single-group path is unchanged.
 a mock transport. Test real handoffs and uneven prompt lengths on
 the cluster before any deployment. These flags are experimental.
 
+### Experimental longer verification on D
+
+Set `PD_D_WIDE=1` with `PD_PROFILE=direct` on both decode hosts to
+apply `wide.patch`. Keep the exact prefill configuration for an isolated
+comparison. The default 3/7 step controller is unchanged without this flag.
+The experiment switches between 3 and 15 speculative steps, verifies at
+most 16 tokens per sequence, and reserves dispatch for 4 × 16 tokens per
+rank. The draft model still takes two extra forward passes. The long tier
+uses repeated placeholders for the remaining proposals if suffix lookup
+misses. Skip 12 position increments in one operation to keep graph replay
+aligned. Each sequence looks up its own history and validates its own
+bonus token before replacing proposals. Only target verification can
+commit them. Greedy, top-k 1 only. No extra index pruning is enabled.
+
+This is a hypothesis about repetitive workloads. Unpredictable text may
+make the larger window slower. Check quality separately, including on
+natural answers. Run `python3 check_wide.py /path/to/stock/sglang` with
+CPU PyTorch to test the patch combinations, stale-anchor fallback,
+per-request isolation and switching thresholds.
+
 ### Paired quality study
 
 Keep all data and output directories outside this checkout. Use the

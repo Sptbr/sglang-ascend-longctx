@@ -123,9 +123,14 @@ if [[ "$ROLE" == "prefill" ]]; then
     --device npu
 
 elif [[ "$ROLE" == "decode" ]]; then
+  steps=7
+  if [[ "${PD_D_WIDE:-0}" = 1 ]]; then
+    [[ "${PD_PROFILE:-fr2}" = direct ]] || exit 2
+    steps=15
+  fi
   export DEEPEP_HCCL_BUFFSIZE=400
   export PD_SUFFIX_PROPOSALS=1 PD_SHORT_DRAFT=1 PD_SYNC_TIERS=1
-  export SGLANG_DEEPEP_NUM_MAX_DISPATCH_TOKENS_PER_RANK=32
+  export SGLANG_DEEPEP_NUM_MAX_DISPATCH_TOKENS_PER_RANK=$((DECODE_MAX_BS * (steps + 1)))
   export SGLANG_ENABLE_OVERLAP_PLAN_STREAM=1
   export SGLANG_SCHEDULER_SKIP_ALL_GATHER=1
   export SGLANG_NPU_USE_MULTI_STREAM=1
@@ -157,9 +162,9 @@ elif [[ "$ROLE" == "decode" ]]; then
     --deepep-mode low_latency \
     --quantization modelslim \
     --speculative-algorithm NEXTN \
-    --speculative-num-steps 7 \
+    --speculative-num-steps "$steps" \
     --speculative-eagle-topk 1 \
-    --speculative-num-draft-tokens 8 \
+    --speculative-num-draft-tokens "$((steps+1))" \
     --disaggregation-transfer-backend ascend \
     --trust-remote-code \
     --attention-backend ascend \
