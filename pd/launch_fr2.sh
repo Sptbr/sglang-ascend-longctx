@@ -11,7 +11,7 @@ export PD_P_DP="${PD_P_DP:-1}"
 dp_flags=()
 if [[ "$PD_P_DP" != 1 ]]; then
   [[ "${PD_PROFILE:-fr2}" = direct && "$PD_P_DP" =~ ^(2|4)$ ]] || exit 2
-  dp_flags=(--attn-dp-size "$PD_P_DP" --enable-dp-lm-head)
+  dp_flags=(--attn-dp-size "$PD_P_DP")
 fi
 : "${P_IPS:?two prefill IPs, space separated}" "${D_IPS:?two decode IPs, space separated}"
 : "${MODEL_PATH:?absolute model path}" "${NET_IFNAME:?interface for distributed jobs}"
@@ -53,7 +53,14 @@ export ASCEND_MF_STORE_URL="tcp://${P_IP[0]}:${MF_STORE_PORT}"
 
 if [[ "$ROLE" == "prefill" ]]; then
   chunk=49152
+  static=0.84
   extra=()
+  if [[ "$PD_P_DP" != 1 ]]; then
+    # Keep the output projection sharded. Bound the actual KV pool
+    # while allowing for uneven pre-allocation across the two hosts.
+    static=0.94
+    extra+=(--max-total-tokens 132608)
+  fi
   reuse=1
   if [[ "${PD_PROFILE:-fr2}" == stage || "${PD_PROFILE:-fr2}" == direct ]]; then
     export PD_P_PIPELINE=1 PD_P_MIDDLE_K="${PD_P_MIDDLE_K:-2048}"
@@ -92,7 +99,7 @@ if [[ "$ROLE" == "prefill" ]]; then
     --nnodes 2 \
     --tp 32 \
     --watchdog-timeout 9000 \
-    --mem-fraction-static 0.84 "${extra[@]}" \
+    --mem-fraction-static "$static" "${extra[@]}" \
     --context-length 163840 \
     --disable-radix-cache \
     --chunked-prefill-size "$chunk" \

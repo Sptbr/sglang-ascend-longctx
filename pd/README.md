@@ -86,12 +86,19 @@ contents on the CPU, including discontiguous pages.
 Start from the exact arm and set `PD_P_DP=2` on all four hosts for
 the two-group trial. The default of 1 leaves the patches disabled.
 With 2, the prefill TP32 instance uses two attention groups of CP16,
-one request slot per group and DP LM head. With an aggregate chunk
+one request slot per group and the TP-sharded output head. With an aggregate chunk
 budget of 49152, the parallel hook assigns 24576 tokens per group.
 Expert dispatch still spans both hosts. Each group registers local CP
 ranks 0, 4, 8 and 12 for the four receivers. The handoff checks both
 DP and CP sizes. The cache permutation uses 2 × CP pieces per group.
 The optional four-group geometry (CP8) is for offline testing.
+
+The first two-group launch with a DP LM head and static fraction 0.84
+reported 58624 cache slots, so the server rejected long inputs.
+The two-group trial uses static fraction 0.94 with a hard cap of 132608
+slots and removes the DP LM head on P. Check the P log for the allocated
+slot count and available memory before serving. Both settings depend
+on the exact model and device. The default single-group path is unchanged.
 
 `check.py` exercises sender registration and receiver mapping with
 a mock transport. Test real handoffs and uneven prompt lengths on
