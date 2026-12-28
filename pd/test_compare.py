@@ -1,7 +1,7 @@
 """Small, synthetic regression tests for the local benchmark comparison."""
 import unittest
 
-from compare import compare, slowest
+from compare import compare, slowest, pool
 
 
 class TimingTests(unittest.TestCase):
@@ -35,6 +35,19 @@ class TimingTests(unittest.TestCase):
                 self.assertAlmostEqual(pairs[0]["limit30_s"], 40)
                 self.assertAlmostEqual(pairs[0]["slack30_s"], 40-seconds)
                 self.assertAlmostEqual(pairs[0]["slack30_pct"], 100*(40-seconds)/seconds)
+
+    def test_pool_unequal_lengths_and_counts(self):
+        first = compare(self.run_for(52), self.run_for(40))[0][0]
+        second = dict(first, n=16, out=1024, base_seconds=100, opt_seconds=82,
+                      opt_e2e_s=45, pass30=0)
+        total, one, refill = pool([first, second])
+        self.assertAlmostEqual(total["gain_pct"], 100 * (152 / 122 - 1))
+        self.assertAlmostEqual(total["opt_rate"], (4096 + 16384) / 122)
+        self.assertEqual(total["opt_e2e_s"], 40)
+        self.assertEqual((one["requests"], refill["requests"]), (8, 16))
+        self.assertEqual(len(pool([first])), 2)
+        with self.assertRaises(ValueError):
+            pool([])
 
 
 if __name__ == "__main__":

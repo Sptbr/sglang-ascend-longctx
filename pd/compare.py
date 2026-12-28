@@ -126,10 +126,37 @@ def compare(ref, candidate):
     return pairs, groups
 
 
+def pool(pairs):
+    """Pool only measured batches. Throughput uses time, latencies use requests."""
+    require(pairs and all(0 < p["c"] <= p["n"] for p in pairs), "Bad concurrency")
+    result = []
+    for name, batch in (
+        ("all", pairs),
+        ("single", [p for p in pairs if p["n"] == p["c"]]),
+        ("refill", [p for p in pairs if p["n"] > p["c"]]),
+    ):
+        if not batch:
+            continue
+        n = sum(p["n"] for p in batch)
+        output = sum(p["n"] * p["out"] for p in batch)
+        row = dict(load=name, rounds=len(batch), passes=sum(p["pass30"] for p in batch),
+                   requests=n, output_tokens=output)
+        for side in ("base_", "opt_"):
+            total = math.fsum(p[side+"seconds"] for p in batch)
+            row[side+"rate"] = output / total
+            for field in ("e2e_s", "ttft_s", "tpot_ms"):
+                key = side+field
+                row[key] = math.fsum(p["n"] * p[key] for p in batch) / n
+        row["gain_pct"] = 100 * (row["opt_rate"] / row["base_rate"] - 1)
+        result.append(row)
+    return result
+
+
 def main(base, opt, output):
     pairs, groups = compare(read(base), read(opt))
     write(output, "pairs.csv", pairs)
     write(output, "summary.csv", groups)
+    write(output, "pooled.csv", pool(pairs))
     print("K out C N | passes | pooled% min% | base -> opt rate, E2E s, TTFT s, TPOT ms")
     for g in groups:
         print(*(g[k] for k in SHAPE), f"| {g['passes']}/{g['rounds']} |",

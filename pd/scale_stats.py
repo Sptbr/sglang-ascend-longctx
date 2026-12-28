@@ -13,7 +13,9 @@ from compare import write, require
 from scale_run import score
 
 GROUPS = ("fv", "exact", "reuse", "half", "both", "repeat")
+OPTIONAL = ("wideb",)
 PAIRS = (("fv","repeat"), ("fv","exact"), ("fv","both"),
+         ("fv","wideb"), ("exact","wideb"),
          ("exact","reuse"), ("exact","half"), ("exact","both"),
          ("reuse","both"), ("half","both"))
 PRIMARY = (("exact","reuse"), ("exact","half"), ("exact","both"))
@@ -165,6 +167,6 @@ if __name__=="__main__":
     p=argparse.ArgumentParser(description=__doc__)
     p.add_argument("root",type=Path)
     p.add_argument("output",type=Path)
-    p.add_argument("--groups",nargs="+",choices=GROUPS,default=GROUPS)
+    p.add_argument("--groups",nargs="+",choices=GROUPS+OPTIONAL,default=GROUPS)
     args=p.parse_args()
     main(args.root,args.groups,args.output)

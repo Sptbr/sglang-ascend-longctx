@@ -219,6 +219,17 @@ reports the worst individual batch P95. The three input seeds are not
 independent deployment restarts. The accuracy script pairs requests by
 hash. Some checks overlap, in particular the 128K and 24-question sets.
 
+`pooled.csv` separates a single wave (N=C) from batches that refill
+client slots (N>C). The experiment uses N=2C for the latter. Neither is
+a steady-state load test. Rates use summed output tokens and duration.
+Latencies are request-weighted. Always report the mix and the individual
+batches alongside the pooled result. Long repeated suffixes in generated
+text can strongly favor speculative verification.
+
+To compare a completed longer-window QA arm in `wideb/`, append
+`--groups fv exact reuse half both repeat wideb` to the scale_stats.py
+command. The three primary approximation comparisons stay unchanged.
+
 In `pairs.csv`, `limit30_s` is the baseline batch duration divided by
 1.30. Subtract the measured candidate duration to get `slack30_s`.
 A negative value means that the batch missed the throughput target.
