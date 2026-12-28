@@ -36,7 +36,7 @@ diff --git a/python/sglang/srt/speculative/eagle_worker_v2.py b/python/sglang/sr
 diff --git a/python/sglang/srt/speculative/pd_suffix.py b/python/sglang/srt/speculative/pd_suffix.py
 --- a/python/sglang/srt/speculative/pd_suffix.py
 +++ b/python/sglang/srt/speculative/pd_suffix.py
-@@ -58,23 +58,31 @@
+@@ -58,22 +58,31 @@
  def refine(batch, draft_input, tokens, probs, topk, steps):
      if (not ENABLED or topk != 1 or probs is not None or steps < 2
              or batch.forward_mode.is_idle() or not batch.forward_mode.is_decode()
@@ -78,7 +78,6 @@ diff --git a/python/sglang/srt/speculative/pd_suffix.py b/python/sglang/srt/spec
 -    # No D2H fences. A stale match falls back to MTP. Never modify graph storage.
 -    same = proposal[:1] == draft_input.bonus_tokens.view(-1)
 -    return torch.where(same.view(1, 1), proposal[1:].view(1, steps), tokens)
--
 +    anchors = proposal[:, 0]
 +    valid = (anchors >= 0) & (anchors == draft_input.bonus_tokens.view(-1))
 +    return torch.where(valid.view(-1, 1), proposal[:, 1:], tokens)

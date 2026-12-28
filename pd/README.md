@@ -5,6 +5,26 @@ These are independent patches for stock SGLang v1.0.0 at
 Do not combine with the repository's single-node overlay. Each phase
 runs on two 16-device hosts. Use the same profile on all four hosts.
 
+### Reproduce the archived comparison
+
+The [experiment archive](https://github.com/Sptbr/sglang-ascend-longctx/tree/archive/pd-experiments-20261228/data/PD_exact)
+records the exact code revision, fixed-length workloads and natural-answer
+results for the two configurations below. Start each arm in a fresh
+directory on each host. Use the same model, seeds and request plan.
+
+| Arm | PD_PROFILE | PD_P_REUSE | PD_P_MIDDLE_K | PD_P_DP | PD_D_WIDE |
+| --- | --- | ---: | ---: | ---: | ---: |
+| Corrected baseline (`fv`) | fv | 0 | 2048 | 1 | 0 |
+| Long verification window (`wideb`) | direct | 0 | 2048 | 1 | 1 |
+
+For `wideb`, keep `PD_P_CHUNK=49152` and `PD_P_SPREAD=0`. Both arms
+use the same decode RoPE fix. The comparison changes several parts of
+the serving stack. To compare decode policies with prefill held fixed,
+compare `wideb` with `exact`, the same direct profile with `PD_D_WIDE=0`.
+See [Running](#running) for the environment and launch order.
+
+### Profiles
+
 * `fv` applies the D-side graph RoPE refresh and retains the original
   CP32 prefill and 3-step NEXTN decoder. This is the comparison baseline.
 * `fr2` adds paired contiguous CP blocks, four independent KV senders,

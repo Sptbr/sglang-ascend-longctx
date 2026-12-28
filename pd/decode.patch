@@ -156,10 +156,10 @@ index 73bf40d65a..13823f0bb7 100644
              if batch.spec_info is None:
 diff --git a/python/sglang/srt/speculative/pd_suffix.py b/python/sglang/srt/speculative/pd_suffix.py
 new file mode 100644
-index 0000000000..59f2cbf17f
+index 0000000000..6e0a8191e3
 --- /dev/null
 +++ b/python/sglang/srt/speculative/pd_suffix.py
-@@ -0,0 +1,80 @@
+@@ -0,0 +1,79 @@
 +"""Bounded speculative proposals for low-concurrency disaggregated decode.
 +
 +No access to future output, other requests or prompt replays. The target
@@ -239,7 +239,6 @@ index 0000000000..59f2cbf17f
 +    # No D2H fences. A stale match falls back to MTP. Never modify graph storage.
 +    same = proposal[:1] == draft_input.bonus_tokens.view(-1)
 +    return torch.where(same.view(1, 1), proposal[1:].view(1, steps), tokens)
-+
 diff --git a/python/sglang/srt/speculative/pd_window.py b/python/sglang/srt/speculative/pd_window.py
 new file mode 100644
 index 0000000000..a7b1dbdd41
